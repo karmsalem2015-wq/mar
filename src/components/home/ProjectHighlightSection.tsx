@@ -4,10 +4,15 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { MapPin, Download, ArrowLeft, Building, Landmark } from 'lucide-react';
+import { MapPin, Download, ArrowLeft, Building, Building2, Landmark } from 'lucide-react';
 import { Project } from '@/lib/mockData';
 import RTLContinuousCarousel from '@/components/ui/RTLContinuousCarousel';
 import { SarPrice } from '@/components/ui/SaudiRiyalSymbol';
+import {
+  LUXURY_EASE,
+  RevealEyebrow,
+  RevealTitle,
+} from '@/components/motion/LuxuryMotion';
 
 const projectFallbackImage = '/projects/amal-stars-showcase.webp';
 const projectImage = (project: Project) => project.media.hero?.trim() || projectFallbackImage;
@@ -28,35 +33,39 @@ function FeaturedProjectCard({
   project: Project;
   shouldReduceMotion?: boolean | null;
 }) {
+  const tagline = project.tagline?.trim() ?? '';
+  const description = project.description?.trim() ?? '';
+
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: shouldReduceMotion ? 0.05 : 0.48, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative w-full bg-white rounded-3xl overflow-hidden border border-gray-200/90 shadow-[0_12px_40px_rgba(0,0,0,0.06)] hover:border-[#CAA048] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08),0_0_0_1px_rgba(202,160,72,0.4)] transition-[border-color,box-shadow] duration-300 mb-12"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 22, scale: 0.988 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
+      transition={{ duration: shouldReduceMotion ? 0.05 : 0.62, ease: LUXURY_EASE }}
+      className="group relative w-full mar-card-featured rounded-[1.5rem] sm:rounded-[1.75rem] overflow-hidden mb-10 sm:mb-12"
     >
       <div
-        className="absolute top-0 start-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#CAA048] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"
+        className="mar-card-hairline absolute top-0 start-0 w-full h-[2.5px] bg-gradient-to-r from-transparent via-[#C98A42]/90 to-transparent z-20"
         aria-hidden="true"
       />
 
       <div id="featured-project-split-grid" className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-        <div className="order-1 lg:order-2 lg:col-span-7 relative h-64 sm:h-80 md:h-[400px] lg:h-auto min-h-[260px] lg:min-h-[440px] overflow-hidden bg-[#14171D]">
+        <div className="order-1 lg:order-2 lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[450px] overflow-hidden bg-[#14171D]">
           <div
             data-pf-overlap-ok="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10"
+            className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/72 via-[#0B0D10]/14 to-transparent z-10"
             aria-hidden="true"
           />
 
-          <div className="absolute top-6 end-6 z-20 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-white bg-[#111315] border border-[#CAA048] rounded-full shadow-md font-cairo">
-              <span className="size-1.5 rounded-full bg-[#CAA048]" aria-hidden="true" />
-              مشروع مميز
+          <div className="absolute top-3.5 end-3.5 sm:top-5 sm:end-5 z-20 flex flex-wrap gap-2">
+            <span className="mar-glass-badge inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 text-xs font-bold border-[#C98A42]/60 rounded-full shadow-md font-cairo">
+              <span className="size-1.5 rounded-full bg-[#DA9A4E]" aria-hidden="true" />
+              <span>مشروع مميز</span>
             </span>
             {statusLabel(project.status) ? (
-              <span className="px-4 py-1.5 text-xs font-bold text-white bg-[#111315] rounded-full font-cairo">
-                {statusLabel(project.status)}
+              <span className="mar-glass-badge inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 text-xs font-bold rounded-full font-cairo">
+                <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span>{statusLabel(project.status)}</span>
               </span>
             ) : null}
           </div>
@@ -68,48 +77,61 @@ function FeaturedProjectCard({
             loading="lazy"
             sizes="(max-width: 1024px) 100vw, 60vw"
             data-pf-overlap-ok="true"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="object-cover mar-card-img-zoom"
           />
         </div>
 
-        <div className="order-2 lg:order-1 lg:col-span-5 p-6 sm:p-8 md:p-10 flex flex-col justify-between text-start">
+        <div className="order-2 lg:order-1 lg:col-span-5 p-4 sm:p-6 md:p-8 flex flex-col justify-between text-start">
           <div>
-            <div className="flex items-center gap-1.5 mb-3 text-xs font-bold text-[#8A6208] font-cairo">
-              <span className="w-2 h-2 rounded-full bg-[#CAA048]" aria-hidden="true" />
-              <span>{project.tagline}</span>
-            </div>
+            {tagline ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div className="inline-flex items-center gap-1.5 min-w-0 text-[12px] font-medium text-[#646B78] font-cairo">
+                  <Building2 className="w-3.5 h-3.5 text-[#945E24]/85 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="truncate">{tagline}</span>
+                </div>
+                <div className="inline-flex items-center gap-1 text-[12.5px] sm:text-[13px] mar-text-meta font-cairo">
+                  <MapPin className="w-3.5 h-3.5 text-[#945E24]/85 shrink-0" aria-hidden="true" />
+                  <span>{project.location.district}، {project.location.city}</span>
+                </div>
+              </div>
+            ) : null}
 
-            <Link href={`/projects/${project.slug}`} className="block min-h-[28px] mb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-brand-black leading-snug font-heading group-hover:text-[#8A6208] transition-colors duration-300">
-                {project.name}
+            <Link href={`/projects/${project.slug}`} className="block min-h-[28px] mb-1.5 sm:mb-2">
+              <h3 className="flex items-center gap-2 text-lg sm:text-[1.35rem] font-bold text-[#111315] leading-snug font-heading group-hover:text-[#945E24] transition-colors duration-300">
+                <Building2 className="w-5 h-5 text-[#945E24] shrink-0" strokeWidth={1.85} aria-hidden="true" />
+                <span>{project.name}</span>
               </h3>
             </Link>
 
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-gray-600 mb-5 font-cairo">
-              <MapPin className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
-              <span>{project.location.district}، {project.location.city}</span>
-            </div>
+            {!tagline ? (
+              <div className="flex items-center gap-1.5 text-[13px] sm:text-sm mar-text-meta mb-3 sm:mb-3.5 font-cairo">
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#945E24] shrink-0" aria-hidden="true" />
+                <span>{project.location.district}، {project.location.city}</span>
+              </div>
+            ) : null}
 
-            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6 line-clamp-4 font-cairo">
-              {project.description}
-            </p>
+            {description ? (
+              <p className="text-[15px] sm:text-base mar-text-body leading-[1.72] mb-3.5 sm:mb-4 line-clamp-3 font-cairo">
+                {description}
+              </p>
+            ) : null}
 
-            <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-200/80 mb-6 text-xs text-gray-700">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl mar-spec-tray mb-3.5 sm:mb-5 text-xs">
               <div>
-                <span className="block text-gray-600 mb-1.5 text-xs font-cairo">تاريخ التسليم</span>
-                <span className="font-bold text-brand-black text-xs sm:text-sm font-cairo">{deliveryLabel(project) || 'قريباً'}</span>
+                <span className="block mar-text-meta mb-0.5 text-xs font-cairo">تاريخ التسليم</span>
+                <span className="font-bold text-[#111315] text-xs sm:text-sm font-cairo">{deliveryLabel(project) || 'قريباً'}</span>
               </div>
               <div>
-                <span className="block text-gray-600 mb-1.5 text-xs font-cairo">إجمالي الوحدات</span>
-                <span className="font-bold text-brand-black font-cairo text-xs sm:text-sm tabular-nums">{project.specs.totalUnits} وحدة</span>
+                <span className="block mar-text-meta mb-0.5 text-xs font-cairo">إجمالي الوحدات</span>
+                <span className="font-bold text-[#111315] font-cairo text-xs sm:text-sm tabular-nums">{project.specs.totalUnits} وحدة</span>
               </div>
               <div>
-                <span className="block text-gray-600 mb-1.5 text-xs font-cairo">نطاق الأسعار</span>
-                <span className="font-bold text-brand-black font-cairo text-xs sm:text-sm inline-flex items-center gap-1 flex-wrap">
+                <span className="block mar-text-meta mb-0.5 text-xs font-cairo">نطاق الأسعار</span>
+                <span className="font-bold text-[#111315] font-cairo text-xs sm:text-sm inline-flex items-center gap-1 flex-wrap">
                   {project.priceRange.min > 0 ? (
                     <>
-                      <span>تبدأ من</span>
-                      <SarPrice amount={project.priceRange.min} />
+                      <span className="font-medium mar-text-meta">تبدأ من</span>
+                      <SarPrice amount={project.priceRange.min} symbolClassName="text-[#945E24]" />
                     </>
                   ) : (
                     <span>السعر غير محدد</span>
@@ -117,26 +139,34 @@ function FeaturedProjectCard({
                 </span>
               </div>
               <div>
-                <span className="block text-gray-600 mb-1.5 text-xs font-cairo">الوحدات المتاحة</span>
-                <span className="font-bold text-emerald-700 font-cairo text-xs sm:text-sm tabular-nums">{project.specs.availableUnits} وحدة</span>
+                <span className="block mar-text-meta mb-0.5 text-xs font-cairo">الوحدات المتاحة</span>
+                <span
+                  className={`font-bold font-cairo text-xs sm:text-sm tabular-nums ${
+                    project.specs.availableUnits > 0 ? 'text-emerald-700' : 'text-[#424750]'
+                  }`}
+                >
+                  {project.specs.availableUnits} وحدة
+                </span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2 w-full">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 pt-3.5 sm:pt-4 border-t border-[#EFE9DC] w-full">
             <a
               href={project.brochureUrl || `/brochure-${project.slug}.pdf`}
               target={project.brochureUrl ? '_blank' : undefined}
               rel={project.brochureUrl ? 'noopener noreferrer' : undefined}
               download={!project.brochureUrl}
-              className="flex-1 min-w-[12.5rem] py-3 px-4 text-xs sm:text-sm font-bold btn-premium-gold inline-flex items-center justify-center gap-2 cursor-pointer font-cairo min-h-[44px] rounded-full shadow-sm"
+              className="py-2.5 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-bold btn-premium-gold inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer font-cairo min-h-[42px] sm:min-h-[44px] rounded-full shadow-sm whitespace-nowrap"
             >
-              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>تحميل البروفايل (PDF)</span>
+              <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+              <span>
+                تحميل البروفايل <span className="hidden sm:inline">(PDF)</span>
+              </span>
             </a>
             <Link
               href={`/projects/${project.slug}`}
-              className="flex-1 min-w-[10rem] py-3 px-4 text-xs sm:text-sm font-bold btn-mar-outline inline-flex items-center justify-center text-center gap-2 cursor-pointer font-cairo min-h-[44px] rounded-full"
+              className="py-2.5 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-bold btn-mar-outline inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 cursor-pointer font-cairo min-h-[42px] sm:min-h-[44px] rounded-full whitespace-nowrap"
             >
               <span>استعرض المشروع</span>
             </Link>
@@ -152,14 +182,14 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
   const delivery = deliveryLabel(project);
 
   return (
-    <div className="group relative flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-gray-200/90 transition-[transform,border-color,box-shadow] duration-300 hover:border-[#CAA048] hover:shadow-xl hover:-translate-y-1 w-[min(86vw,21rem)] shrink-0">
+    <div className="group relative flex flex-col h-full mar-card-luxury rounded-[1.5rem] overflow-hidden hover:-translate-y-1.5 w-[min(86vw,21rem)] shrink-0">
       <div
-        className="absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#CAA048] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+        className="mar-card-hairline absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#C98A42]/90 to-transparent z-20"
         aria-hidden="true"
       />
 
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#14171D]">
-        <div data-pf-overlap-ok="true" className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10" aria-hidden="true" />
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#14171D] border-b border-[#ECE5D8]">
+        <div data-pf-overlap-ok="true" className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/70 via-[#0B0D10]/14 to-transparent z-10" aria-hidden="true" />
         <Image
           src={projectImage(project)}
           alt={project.name}
@@ -167,45 +197,50 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
           loading="lazy"
           sizes="(max-width: 768px) 280px, 336px"
           data-pf-overlap-ok="true"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover mar-card-img-zoom"
         />
         {badge ? (
           <div className="absolute top-3 end-3 z-20">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-white bg-[#111315] border border-[#CAA048]/60 rounded-md font-cairo shadow-sm">
-              <span className="size-1 rounded-full bg-[#CAA048]" aria-hidden="true" />
-              {badge}
+            <span className="mar-glass-badge inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full font-cairo shadow-sm">
+              <span className="size-1.5 rounded-full bg-[#DA9A4E]" aria-hidden="true" />
+              <span>{badge}</span>
             </span>
           </div>
         ) : null}
       </div>
 
       <div className="p-4 sm:p-5 flex flex-col flex-1 text-start">
-        <Link href={`/projects/${project.slug}`} prefetch={false} className="block min-h-[28px] mb-2">
-          <h4 className="text-sm sm:text-base font-semibold text-brand-black line-clamp-1 group-hover:text-[#8A6208] transition-colors duration-300 font-heading">
-            {project.name}
+        <Link href={`/projects/${project.slug}`} prefetch={false} className="block min-h-[28px] mb-1.5">
+          <h4 className="flex items-center gap-1.5 text-sm sm:text-[15px] font-bold text-[#111315] group-hover:text-[#945E24] transition-colors duration-300 font-heading min-w-0">
+            <Building2 className="w-4 h-4 text-[#945E24] shrink-0" strokeWidth={1.85} aria-hidden="true" />
+            <span className="truncate">{project.name}</span>
           </h4>
         </Link>
 
-        <div className="flex items-center gap-1 text-xs text-gray-600 mb-3 font-cairo">
-          <MapPin className="w-3.5 h-3.5 text-[#8A6208] shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-1.5 text-xs mar-text-meta mb-3.5 font-cairo">
+          <MapPin className="w-3.5 h-3.5 text-[#945E24] shrink-0" aria-hidden="true" />
           <span className="line-clamp-1">{project.location.district}، {project.location.city}</span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-gray-600 border-t border-gray-100 pt-2 mb-4 font-cairo tabular-nums">
-          <span className="font-semibold">{project.specs.totalUnits} وحدة</span>
+        <div className="flex items-center justify-between gap-2 mar-spec-tray rounded-xl px-3 py-2 mb-4 text-xs font-cairo tabular-nums">
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#111315]">
+            <Building className="w-3.5 h-3.5 text-[#945E24] shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span>{project.specs.totalUnits} وحدة</span>
+          </span>
           {delivery ? (
-            <>
-              <span className="w-1 h-1 rounded-full bg-gray-300" aria-hidden="true" />
-              <span className="font-cairo font-medium truncate">{delivery}</span>
-            </>
-          ) : null}
+            <span className="mar-text-meta font-medium truncate">{delivery}</span>
+          ) : project.specs.availableUnits > 0 ? (
+            <span className="text-emerald-700 font-semibold">{project.specs.availableUnits} متاح</span>
+          ) : (
+            <span className="mar-text-meta font-medium truncate">{project.location.city}</span>
+          )}
         </div>
 
-        <div className="mt-auto pt-3 border-t border-gray-100 flex items-center justify-between gap-2 flex-nowrap">
+        <div className="mt-auto pt-3 border-t border-[#EFE9DC] flex items-center justify-between gap-2 flex-nowrap">
           <div className="min-w-0">
-            <span className="block text-xs text-gray-600 font-cairo">يبدأ من</span>
-            <div className="text-sm font-bold text-brand-black font-heading">
-              <SarPrice amount={project.priceRange.min} />
+            <span className="block text-xs mar-text-meta font-cairo">يبدأ من</span>
+            <div className="text-sm sm:text-[15px] font-bold text-[#111315] font-heading">
+              <SarPrice amount={project.priceRange.min} symbolClassName="text-[#945E24]" />
             </div>
           </div>
 
@@ -217,17 +252,17 @@ function SimplifiedProjectCard({ project }: { project: Project }) {
               download={!project.brochureUrl}
               title="تحميل البروفايل PDF"
               aria-label="تحميل البروفايل PDF"
-              className="p-2 rounded-xl bg-gray-50 hover:bg-[#111315] hover:text-[#FDE36E] hover:border-[#CAA048] border border-gray-200 text-gray-700 transition-colors cursor-pointer min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
+              className="p-2 rounded-full mar-spec-tray hover:bg-[#111315] hover:text-[#DA9A4E] hover:border-[#C98A42] text-[#2E333B] transition-colors cursor-pointer min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
             </a>
             <Link
               href={`/projects/${project.slug}`}
               prefetch={false}
-              className="py-2 px-3.5 text-xs font-bold btn-premium-gold inline-flex items-center gap-1 cursor-pointer font-cairo text-center min-h-[40px] whitespace-nowrap shrink-0"
+              className="py-2 px-3.5 text-xs font-bold btn-premium-gold rounded-full inline-flex items-center gap-1 cursor-pointer font-cairo text-center min-h-[40px] whitespace-nowrap shrink-0 group/btn"
             >
               <span>التفاصيل</span>
-              <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/btn:-translate-x-1" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -250,15 +285,6 @@ export default function ProjectHighlightSection({
   const shouldReduceMotion = useReducedMotion();
   const [projectsViewMode, setProjectsViewMode] = useState<'grid' | 'table'>('grid');
   const projectsTableRef = useRef<HTMLDivElement>(null);
-
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.3, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
 
   const featuredProject = useMemo(() => {
     return projects.find((p) => p.featured) || projects[0];
@@ -286,28 +312,18 @@ export default function ProjectHighlightSection({
   return (
     <section id="projects-section" className="bg-[#F7F7F7] border-y border-gray-200/80 mar-section-space scroll-mt-24">
       <div className="mar-container">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 'some' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.04 } },
-          }}
-          className="flex flex-col items-center text-center mb-12 sm:mb-16"
-        >
-          <motion.div variants={fadeUpVariants} className="mb-3">
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <RevealEyebrow className="mb-3">
             <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
-              <Landmark className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
+              <Landmark className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>مشاريعنا العقارية الكبرى</span>
             </span>
-          </motion.div>
-          <motion.h2
-            variants={fadeUpVariants}
-            className="mar-section-title font-bold text-brand-black mt-1 font-heading heading-engraved"
-          >
-            نسعى لإيجاد مجتمعات سكنية متكاملة
-          </motion.h2>
+          </RevealEyebrow>
+          <RevealTitle accentLine="center">
+            <h2 className="mar-section-title font-bold text-brand-black mt-1 font-heading heading-engraved">
+              نسعى لإيجاد مجتمعات سكنية متكاملة
+            </h2>
+          </RevealTitle>
 
           <div className="flex justify-center mt-6">
             <div className="flex items-center bg-gray-200/70 border border-gray-300 rounded-xl p-1 shrink-0">
@@ -316,7 +332,7 @@ export default function ProjectHighlightSection({
                 onClick={() => setProjectsViewMode('grid')}
                 className={`px-4 py-2 rounded-lg transition-[background-color,color,border-color,box-shadow] duration-200 cursor-pointer text-xs sm:text-sm font-bold font-cairo min-h-[40px] flex items-center ${
                   projectsViewMode === 'grid'
-                    ? 'bg-[#111315] text-white border border-[#CAA048]/60 shadow-sm'
+                    ? 'bg-[#111315] text-white border border-[#C98A42]/60 shadow-sm'
                     : 'text-gray-700 hover:text-brand-black'
                 }`}
               >
@@ -327,7 +343,7 @@ export default function ProjectHighlightSection({
                 onClick={() => setProjectsViewMode('table')}
                 className={`px-4 py-2 rounded-lg transition-[background-color,color,border-color,box-shadow] duration-200 cursor-pointer text-xs sm:text-sm font-bold font-cairo min-h-[40px] flex items-center ${
                   projectsViewMode === 'table'
-                    ? 'bg-[#111315] text-white border border-[#CAA048]/60 shadow-sm'
+                    ? 'bg-[#111315] text-white border border-[#C98A42]/60 shadow-sm'
                     : 'text-gray-700 hover:text-brand-black'
                 }`}
               >
@@ -335,7 +351,7 @@ export default function ProjectHighlightSection({
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {projectsViewMode === 'table' ? (
           <div
@@ -357,7 +373,7 @@ export default function ProjectHighlightSection({
               </thead>
               <tbody className="divide-y divide-gray-200 text-gray-800 bg-white">
                 {projects.map((project) => (
-                  <tr key={project.id} className="odd:bg-white even:bg-gray-50/50 hover:bg-[#CAA048]/[0.05] transition-colors duration-150 border-b border-gray-100">
+                  <tr key={project.id} className="odd:bg-white even:bg-gray-50/50 hover:bg-[#C98A42]/[0.05] transition-colors duration-150 border-b border-gray-100">
                     <td className="py-3 px-5 border-x border-gray-200/60 text-start">
                       <div className="relative w-14 h-10 rounded-lg overflow-hidden border border-gray-200 shadow-sm shrink-0">
                         <Image src={projectImage(project)} alt={project.name} fill sizes="56px" className="object-cover" />
@@ -374,7 +390,7 @@ export default function ProjectHighlightSection({
                     </td>
                     <td className="py-3 px-5 text-gray-600 border-x border-gray-200/60 text-start whitespace-nowrap font-cairo tabular-nums">{project.specs.totalUnits} وحدة</td>
                     <td className="py-3 px-5 text-brand-black font-bold border-x border-gray-200/60 text-start whitespace-nowrap tabular-nums">
-                      <span className="inline-block py-1 px-3 text-xs font-semibold text-white bg-[#111315] border border-[#CAA048]/50 rounded-full font-cairo">
+                      <span className="inline-block py-1 px-3 text-xs font-semibold text-white bg-[#111315] border border-[#C98A42]/50 rounded-full font-cairo">
                         {project.specs.availableUnits} متاح
                       </span>
                     </td>
@@ -404,7 +420,7 @@ export default function ProjectHighlightSection({
                           download={!project.brochureUrl}
                           title="تحميل البروفايل PDF"
                           aria-label="تحميل البروفايل PDF"
-                          className="p-2.5 rounded-xl bg-gray-50 hover:bg-[#111315] hover:text-[#FDE36E] hover:border-[#CAA048] border border-gray-200 text-gray-700 transition-colors cursor-pointer min-w-[42px] min-h-[42px] flex items-center justify-center"
+                          className="p-2.5 rounded-xl bg-gray-50 hover:bg-[#111315] hover:text-[#DA9A4E] hover:border-[#C98A42] border border-gray-200 text-gray-700 transition-colors cursor-pointer min-w-[42px] min-h-[42px] flex items-center justify-center"
                         >
                           <Download className="w-4 h-4" aria-hidden="true" />
                         </a>
@@ -445,7 +461,7 @@ export default function ProjectHighlightSection({
               <motion.div
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
                 transition={{ duration: shouldReduceMotion ? 0.05 : 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="w-full mt-6 mb-8 relative"
               >

@@ -82,12 +82,12 @@ export default function BrandMark({
       {withArabicText && !compact && (
         <div
           className={`flex flex-col border-r pr-2 sm:pr-2.5 text-right justify-center select-none ${
-            isWhite ? 'border-[#E6A821]/35' : 'border-gray-200'
+            isWhite ? 'border-[#C98A42]/35' : 'border-gray-200'
           }`}
         >
           <span
             className={`font-heading text-sm sm:text-base xl:text-lg font-bold leading-tight whitespace-nowrap transition-colors duration-200 ${
-              isWhite ? 'text-[#FDE36E]' : 'text-brand-black'
+              isWhite ? 'text-[#DA9A4E]' : 'text-brand-black'
             }`}
           >
             {BRAND.nameAr}
@@ -95,7 +95,7 @@ export default function BrandMark({
           {showSubtitle && (
             <span
               className={`hidden xl:block font-cairo text-xs font-semibold leading-none mt-1 whitespace-nowrap transition-colors ${
-                isWhite ? 'text-white/85' : 'text-[#8A6208]'
+                isWhite ? 'text-white/85' : 'text-[#945E24]'
               }`}
             >
               {BRAND.promiseAr}

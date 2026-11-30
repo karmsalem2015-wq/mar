@@ -86,13 +86,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-600 justify-start font-cairo">
             <li>
-              <Link href="/" className="inline-flex min-h-[28px] items-center hover:text-[#8A6208] transition-colors">
+              <Link href="/" className="inline-flex min-h-[28px] items-center hover:text-[#945E24] transition-colors">
                 الرئيسية
               </Link>
             </li>
             <ChevronLeft className="w-3.5 h-3.5 text-gray-500" aria-hidden="true" />
             <li>
-              <Link href="/projects" className="inline-flex min-h-[28px] items-center hover:text-[#8A6208] transition-colors">
+              <Link href="/projects" className="inline-flex min-h-[28px] items-center hover:text-[#945E24] transition-colors">
                 مشاريعنا
               </Link>
             </li>
@@ -111,14 +111,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 <Building2 className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
                 <span>مشروع سكني فاخر</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold rounded-full bg-[#111315] border border-[#CAA048]/45 text-white shadow-sm font-cairo">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold rounded-full bg-[#111315] border border-[#C98A42]/45 text-white shadow-sm font-cairo">
                 <span
                   className={`size-1.5 rounded-full ${
                     project.status === 'under_construction'
-                      ? 'bg-amber-400'
+                      ? 'bg-[#DA9A4E]'
                       : project.status === 'completed'
                         ? 'bg-emerald-400'
-                        : 'bg-[#FDE36E]'
+                        : 'bg-[#DA9A4E]'
                   }`}
                   aria-hidden="true"
                 />
@@ -129,7 +129,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.name}
             </h1>
             <div className="flex items-center gap-1.5 mt-2 text-xs sm:text-sm text-gray-600 font-cairo">
-              <MapPin className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+              <MapPin className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
               <span>
                 حي {project.location.district}، {project.location.city}، المملكة العربية السعودية
               </span>
@@ -163,14 +163,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         {/* 4. Split Layout Section: Pricing & Inquiry vs Map */}
         <div id="project-detail-split-grid" className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           <div className="flex flex-col gap-6 justify-between h-full">
-            <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden flex-1 flex flex-col justify-center transition-colors duration-300">
+            <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden flex-1 flex flex-col justify-center transition-colors duration-300">
               <div
-                className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#CAA048] to-transparent"
+                className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#C98A42] to-transparent"
                 aria-hidden="true"
               />
 
               <span className="text-xs text-gray-600 block mb-1 font-cairo">نطاق أسعار وحدات المشروع السكنية</span>
-              <div className="text-xl sm:text-2xl font-bold text-[#8A6208] font-heading leading-tight">
+              <div className="text-xl sm:text-2xl font-bold text-[#945E24] font-heading leading-tight">
                 <span className="font-cairo text-xs block text-gray-600 font-normal mb-1">تبدأ من:</span>
                 <span className="font-mono text-2xl sm:text-3xl font-bold">
                   <SarPrice amount={minimumPrice} />
@@ -186,17 +186,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </div>
             </section>
 
-            <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl flex-1 flex flex-col justify-center transition-colors duration-300">
+            <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl flex-1 flex flex-col justify-center transition-colors duration-300">
               <h3 className="text-base font-bold text-brand-black mb-4 font-heading">استفسر عن المشروع</h3>
               <ProjectSidebarInquiry whatsappLink={whatsappLink} />
             </section>
           </div>
 
-          <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between h-full min-h-[340px] transition-colors duration-300">
+          <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between h-full min-h-[340px] transition-colors duration-300">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-brand-black font-heading flex items-center gap-2">
-                  <Map className="w-5 h-5 text-[#8A6208]" aria-hidden="true" />
+                  <Map className="w-5 h-5 text-[#945E24]" aria-hidden="true" />
                   <span>موقع المشروع</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1 font-cairo">
@@ -218,34 +218,34 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* 5. Project Highlights / Specifications */}
-        <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl transition-colors duration-300">
+        <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl transition-colors duration-300">
           <h2 className="text-xl sm:text-2xl font-bold text-brand-black mb-6 font-heading flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#8A6208]" aria-hidden="true" />
+            <Sparkles className="w-5 h-5 text-[#945E24]" aria-hidden="true" />
             <span>مميزات ومواصفات المجمع السكني</span>
           </h2>
 
           <div id="project-detail-specs-grid" className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#CAA048]/40 flex flex-col items-center shadow-sm transition-colors">
-              <Building2 className="w-6 h-6 text-[#8A6208] mb-2" aria-hidden="true" />
+            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#C98A42]/40 flex flex-col items-center shadow-sm transition-colors">
+              <Building2 className="w-6 h-6 text-[#945E24] mb-2" aria-hidden="true" />
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">إجمالي الوحدات</span>
               <span className="text-sm font-bold text-brand-black font-cairo tabular-nums">{totalUnits} وحدة</span>
             </div>
-            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#CAA048]/40 flex flex-col items-center shadow-sm transition-colors">
-              <LayoutGrid className="w-6 h-6 text-[#8A6208] mb-2" aria-hidden="true" />
+            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#C98A42]/40 flex flex-col items-center shadow-sm transition-colors">
+              <LayoutGrid className="w-6 h-6 text-[#945E24] mb-2" aria-hidden="true" />
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">الوحدات المتاحة</span>
-              <span className="text-sm font-bold text-[#8A6208] font-cairo tabular-nums">{availableUnits} وحدة</span>
+              <span className="text-sm font-bold text-[#945E24] font-cairo tabular-nums">{availableUnits} وحدة</span>
             </div>
-            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#CAA048]/40 flex flex-col items-center shadow-sm transition-colors">
-              <Calendar className="w-6 h-6 text-[#8A6208] mb-2" aria-hidden="true" />
+            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#C98A42]/40 flex flex-col items-center shadow-sm transition-colors">
+              <Calendar className="w-6 h-6 text-[#945E24] mb-2" aria-hidden="true" />
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">تاريخ الاستلام</span>
               <span className="text-sm font-bold text-brand-black font-cairo">
                 {project.specs.completionDate?.trim() || 'غير محدد'}
               </span>
             </div>
-            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#CAA048]/40 flex flex-col items-center shadow-sm transition-colors">
-              <Tag className="w-6 h-6 text-[#8A6208] mb-2" aria-hidden="true" />
+            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#C98A42]/40 flex flex-col items-center shadow-sm transition-colors">
+              <Tag className="w-6 h-6 text-[#945E24] mb-2" aria-hidden="true" />
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">الحد الأدنى للسعر</span>
-              <span className="text-xs sm:text-sm font-bold text-[#8A6208] font-mono">
+              <span className="text-xs sm:text-sm font-bold text-[#945E24] font-mono">
                 <SarPrice amount={minimumPrice} />
               </span>
             </div>
@@ -254,7 +254,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* 6. Description */}
         {project.description?.trim() && (
-          <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl transition-colors duration-300">
+          <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl transition-colors duration-300">
             <h2 className="text-xl sm:text-2xl font-bold text-brand-black mb-4 font-heading">عن المشروع</h2>
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-cairo whitespace-pre-line">
               {project.description}
@@ -267,7 +267,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
             <div>
               <h2 className="mar-section-title font-bold text-brand-black font-heading">
-                وحدات المشروع في <span className="text-[#8A6208]">{project.name}</span>
+                وحدات المشروع في <span className="text-[#945E24]">{project.name}</span>
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 mt-1 font-cairo">
                 تصفح الوحدات المرتبطة بهذا المشروع وحالتها الحالية
@@ -276,7 +276,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
             <Link
               href={`/properties?project=${project.slug}`}
-              className="min-h-[42px] px-5 py-2.5 text-xs font-bold bg-[#111315] hover:bg-[#CAA048] hover:text-[#111315] text-[#FDE36E] border border-[#CAA048]/30 hover:border-[#CAA048] rounded-xl transition-colors text-center self-start sm:self-center font-cairo shadow-sm inline-flex items-center"
+              className="min-h-[42px] px-5 py-2.5 text-xs font-bold bg-[#111315] hover:bg-[#C98A42] hover:text-[#111315] text-[#DA9A4E] border border-[#C98A42]/30 hover:border-[#C98A42] rounded-xl transition-colors text-center self-start sm:self-center font-cairo shadow-sm inline-flex items-center"
             >
               عرض كافة الوحدات
             </Link>
@@ -285,8 +285,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {associatedProperties.length > 0 ? (
             <UnitsCarousel properties={associatedProperties} />
           ) : (
-            <div className="p-12 rounded-3xl bg-gray-50 border border-gray-200/90 hover:border-[#CAA048] text-center flex flex-col items-center justify-center max-w-2xl mx-auto font-cairo transition-colors">
-              <Info className="w-10 h-10 text-[#8A6208] mb-3" aria-hidden="true" />
+            <div className="p-12 rounded-3xl bg-gray-50 border border-gray-200/90 hover:border-[#C98A42] text-center flex flex-col items-center justify-center max-w-2xl mx-auto font-cairo transition-colors">
+              <Info className="w-10 h-10 text-[#945E24] mb-3" aria-hidden="true" />
               <h3 className="text-base font-bold text-brand-black mb-1 font-heading">
                 لا توجد وحدات مرتبطة بهذا المشروع حالياً
               </h3>

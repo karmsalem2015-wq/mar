@@ -28,7 +28,7 @@ export function PropertyFavoriteShare({ title }: FavoriteShareProps) {
         className={`p-3 min-w-[44px] min-h-[44px] rounded-full border transition-[background-color,border-color,color] duration-200 cursor-pointer flex items-center justify-center ${
           isFavorite
             ? 'bg-rose-50 text-rose-700 border-rose-200 shadow-sm'
-            : 'bg-white border-gray-200 text-gray-700 hover:text-[#8A6208] hover:border-[#CAA048]'
+            : 'bg-white border-gray-200 text-gray-700 hover:text-[#945E24] hover:border-[#C98A42]'
         }`}
       >
         <Heart className={`w-5 h-5 ${isFavorite ? 'fill-current' : ''}`} aria-hidden="true" />
@@ -38,7 +38,7 @@ export function PropertyFavoriteShare({ title }: FavoriteShareProps) {
         onClick={handleShare}
         aria-label="مشاركة رابط العقار"
         title="مشاركة رابط العقار"
-        className="p-3 min-w-[44px] min-h-[44px] rounded-full bg-white border border-gray-200 hover:border-[#CAA048] text-gray-700 hover:text-[#8A6208] transition-[border-color,color] duration-200 cursor-pointer shadow-sm flex items-center justify-center"
+        className="p-3 min-w-[44px] min-h-[44px] rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#945E24] transition-[border-color,color] duration-200 cursor-pointer shadow-sm flex items-center justify-center"
       >
         <Share2 className="w-5 h-5" aria-hidden="true" />
       </button>
@@ -60,7 +60,7 @@ export function PropertySidebarInquiry({ whatsappLink }: SidebarInquiryProps) {
         onClick={openInquiry}
         className="w-full min-h-[46px] py-3.5 text-xs sm:text-sm font-bold btn-mar-black rounded-full flex items-center justify-center gap-2 cursor-pointer font-cairo shadow-md"
       >
-        <Phone className="w-4 h-4 shrink-0 text-[#FDE36E]" aria-hidden="true" />
+        <Phone className="w-4 h-4 shrink-0 text-[#DA9A4E]" aria-hidden="true" />
         <span>حجز موعد للمعاينة</span>
       </button>
 
@@ -75,7 +75,7 @@ export function PropertySidebarInquiry({ whatsappLink }: SidebarInquiryProps) {
       </a>
 
       <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-gray-50 border border-gray-200 text-xs text-gray-700 font-cairo">
-        <Info className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+        <Info className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
         <span>يرجى كتابة اسم العقار عند التواصل لتسهيل خدمتكم.</span>
       </div>
     </div>

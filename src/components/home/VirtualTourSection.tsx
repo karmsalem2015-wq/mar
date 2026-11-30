@@ -4,6 +4,12 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ScanEye } from 'lucide-react';
+import {
+  LUXURY_EASE,
+  RevealEyebrow,
+  RevealTitle,
+  RevealText,
+} from '@/components/motion/LuxuryMotion';
 
 const PanoramaViewer = dynamic(() => import('@/components/ui/PanoramaViewer'), {
   ssr: false,
@@ -44,52 +50,35 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
     return () => observer.disconnect();
   }, []);
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.3, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   return (
     <section
       ref={sectionRef}
       className="relative w-full overflow-hidden mar-section-space bg-white border-y border-gray-200/80"
     >
       <div
-        className="absolute top-1/2 inset-x-0 mx-auto -translate-y-1/2 w-[min(460px,80vw)] h-[460px] bg-[#E6A821]/5 rounded-full blur-3xl -z-10 pointer-events-none"
+        className="absolute top-1/2 inset-x-0 mx-auto -translate-y-1/2 w-[min(460px,80vw)] h-[460px] bg-[#C98A42]/5 rounded-full blur-3xl -z-10 pointer-events-none"
         aria-hidden="true"
       />
 
       <div id="virtual-tour-split-grid" className="relative mar-container z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 'some' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.04 } },
-          }}
-          className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-start space-y-4 lg:space-y-6 z-10"
-        >
-          <motion.div variants={fadeUpVariants} className="mb-1">
+        <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-start space-y-4 lg:space-y-6 z-10">
+          <RevealEyebrow className="mb-1">
             <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
-              <ScanEye className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
+              <ScanEye className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>تجربة غامرة فريدة</span>
             </span>
-          </motion.div>
-          <motion.h2
-            variants={fadeUpVariants}
-            className="mar-section-title font-bold text-brand-black font-heading heading-engraved"
-          >
-            جولة افتراضية تفاعلية 360°
-          </motion.h2>
-          <motion.p variants={fadeUpVariants} className="mar-section-lead text-gray-600 max-w-md font-cairo">
-            عش تجربة التواجد الفعلي داخل أرقى مشاريعنا السكنية. اسحب الصورة البانورامية للمشاهدة حولك واكتشف التفاصيل الهندسية والتشطيبات الفاخرة للغرف المزدوجة والصالات الواسعة.
-          </motion.p>
-          <div className="flex flex-wrap gap-4 pt-2">
+          </RevealEyebrow>
+          <RevealTitle delay={0.08} accentLine="start">
+            <h2 className="mar-section-title font-bold text-brand-black font-heading heading-engraved">
+              جولة افتراضية تفاعلية 360°
+            </h2>
+          </RevealTitle>
+          <RevealText delay={0.18}>
+            <p className="mar-section-lead max-w-md font-cairo">
+              عش تجربة التواجد الفعلي داخل أرقى مشاريعنا السكنية. اسحب الصورة البانورامية للمشاهدة حولك واكتشف التفاصيل الهندسية والتشطيبات الفاخرة للغرف المزدوجة والصالات الواسعة.
+            </p>
+          </RevealText>
+          <RevealText delay={0.24} className="flex flex-wrap gap-4 pt-2">
             <button
               type="button"
               className="py-3.5 px-8 text-xs sm:text-sm font-bold btn-premium-gold min-w-[200px] min-h-[44px] font-cairo shadow-sm cursor-pointer rounded-full"
@@ -97,15 +86,15 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
             >
               احجز جولة حضورية خاصة
             </button>
-          </div>
-        </motion.div>
+          </RevealText>
+        </div>
 
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: shouldReduceMotion ? 0.05 : 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-8 w-full z-10 rounded-3xl overflow-hidden border border-gray-200 shadow-[0_15px_45px_rgba(0,0,0,0.08)] bg-gray-50 p-1.5 hover:border-[#E6A821] hover:shadow-[0_15px_45px_rgba(0,0,0,0.08),0_0_0_1px_rgba(230,168,33,0.3)] transition-[border-color,box-shadow] duration-300"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.985 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
+          transition={{ duration: shouldReduceMotion ? 0.05 : 0.62, ease: LUXURY_EASE }}
+          className="lg:col-span-8 w-full z-10 rounded-3xl overflow-hidden border border-gray-200 shadow-[0_15px_45px_rgba(0,0,0,0.08)] bg-gray-50 p-1.5 hover:border-[#C98A42] hover:shadow-[0_15px_45px_rgba(0,0,0,0.08),0_0_0_1px_rgba(201,138,66,0.3)] transition-[border-color,box-shadow] duration-300"
         >
           {shouldLoadViewer ? (
             <PanoramaViewer

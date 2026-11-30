@@ -5,6 +5,12 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
+  LUXURY_EASE,
+  RevealEyebrow,
+  RevealTitle,
+  RevealText,
+} from '@/components/motion/LuxuryMotion';
+import {
   MapPin,
   Building,
   Phone,
@@ -136,45 +142,38 @@ export default function ContactPage() {
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/74 via-black/48 to-black/82 z-10" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(0,0,0,0.5)_100%)] z-10" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,10,14,0.56)_0%,rgba(8,10,14,0.35)_55%,rgba(8,10,14,0.68)_100%)] z-10" />
         </div>
 
         <div className="relative z-20 mar-container text-center flex flex-col items-center">
-          <motion.span
-            initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-bold text-white bg-black/65 border border-[#E6A821]/45 rounded-full font-cairo shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-sm mb-5"
-          >
-            <PhoneCall className="w-4 h-4 text-[#FDE36E] shrink-0" aria-hidden="true" />
-            <span>الريادة والخدمة الاستثنائية • شركة مار العقارية</span>
-          </motion.span>
-
-          <motion.h1
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            className="mar-page-title font-bold font-heading mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] text-center"
-          >
-            <span className="block text-white">قنوات الاتصال المباشر لـ</span>
-            <span className="block text-[#FDE36E] drop-shadow-md font-bold mt-1 sm:mt-2">
-              نخبة المستثمرين العقاريين
+          <RevealEyebrow immediate delay={0.02} className="mb-5">
+            <span className="inline-flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-bold text-white bg-black/65 border border-[#C98A42]/45 rounded-full font-cairo shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+              <PhoneCall className="w-4 h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
+              <span>الريادة والخدمة الاستثنائية • شركة مار العقارية</span>
             </span>
-          </motion.h1>
+          </RevealEyebrow>
 
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="text-sm sm:text-base md:text-lg text-white/95 leading-relaxed mb-9 max-w-2xl sm:max-w-3xl mx-auto text-center font-cairo text-pretty drop-shadow-md"
-          >
-            نقدّم تجربة استشارية متكاملة تتوافق مع تطلعاتكم. تواصلوا معنا مباشرة عبر قنوات الاتصال الهاتفي والمراسلة الرقمية السريعة.
-          </motion.p>
+          <h1 className="mar-page-title font-bold font-heading mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] text-center">
+            <RevealTitle immediate delay={0.08}>
+              <span className="block text-white">قنوات الاتصال المباشر لـ</span>
+            </RevealTitle>
+            <RevealTitle immediate delay={0.2}>
+              <span className="block text-[#DA9A4E] drop-shadow-md font-bold mt-1 sm:mt-2">
+                نخبة المستثمرين العقاريين
+              </span>
+            </RevealTitle>
+          </h1>
+
+          <RevealText immediate delay={0.28}>
+            <p className="text-sm sm:text-base md:text-lg text-[#E2E6EE] font-medium leading-[1.8] mb-9 max-w-2xl sm:max-w-3xl mx-auto text-center font-cairo text-pretty drop-shadow-sm">
+              نقدّم تجربة استشارية متكاملة تتوافق مع تطلعاتكم. تواصلوا معنا مباشرة عبر قنوات الاتصال الهاتفي والمراسلة الرقمية السريعة.
+            </p>
+          </RevealText>
 
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.54, delay: 0.36, ease: LUXURY_EASE }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md sm:max-w-none mb-10 sm:mb-12"
           >
             <a
@@ -205,7 +204,7 @@ export default function ContactPage() {
               <span>فريق استشاري متاح ومستعد للرد</span>
             </div>
             <div className="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-white/95 text-xs font-cairo">
-              <span className="w-2 h-2 rounded-full bg-[#FDE36E] shrink-0" aria-hidden="true" />
+              <span className="w-2 h-2 rounded-full bg-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>استشارات تملك واستثمار معتمدة</span>
             </div>
             <div className="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-white/95 text-xs font-cairo">
@@ -224,13 +223,13 @@ export default function ContactPage() {
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
               variants={fadeUpVariants}
               className="lg:col-span-7"
             >
-              <div className="p-6 sm:p-9 bg-white border border-gray-200 hover:border-[#E6A821]/40 transition-colors rounded-3xl shadow-sm h-full flex flex-col justify-between relative overflow-hidden">
+              <div className="p-6 sm:p-9 bg-white border border-gray-200 hover:border-[#C98A42]/40 transition-colors rounded-3xl shadow-sm h-full flex flex-col justify-between relative overflow-hidden">
                 <div
-                  className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#CB841B] via-[#E6A821] to-[#FDE36E]"
+                  className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#A66B2B] via-[#C98A42] to-[#DA9A4E]"
                   aria-hidden="true"
                 />
 
@@ -253,7 +252,7 @@ export default function ContactPage() {
                               onClick={() => setResidentType('citizen')}
                               className={`min-h-[40px] py-2 rounded-lg text-xs font-bold transition-colors font-cairo cursor-pointer text-center ${
                                 residentType === 'citizen'
-                                  ? 'bg-[#111315] text-[#FDE36E] border border-[#E6A821]/40 shadow-sm'
+                                  ? 'bg-[#111315] text-[#DA9A4E] border border-[#C98A42]/40 shadow-sm'
                                   : 'text-gray-700 hover:text-black bg-transparent border border-transparent'
                               }`}
                             >
@@ -264,7 +263,7 @@ export default function ContactPage() {
                               onClick={() => setResidentType('resident')}
                               className={`min-h-[40px] py-2 rounded-lg text-xs font-bold transition-colors font-cairo cursor-pointer text-center ${
                                 residentType === 'resident'
-                                  ? 'bg-[#111315] text-[#FDE36E] border border-[#E6A821]/40 shadow-sm'
+                                  ? 'bg-[#111315] text-[#DA9A4E] border border-[#C98A42]/40 shadow-sm'
                                   : 'text-gray-700 hover:text-black bg-transparent border border-transparent'
                               }`}
                             >
@@ -277,7 +276,7 @@ export default function ContactPage() {
                           <label htmlFor="contact-name" className="block text-xs font-bold text-gray-700 mb-1.5 font-cairo">
                             الاسم بالكامل
                           </label>
-                          <div className="relative text-gray-600 focus-within:text-[#8A6208] transition-colors">
+                          <div className="relative text-gray-600 focus-within:text-[#945E24] transition-colors">
                             <User className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" aria-hidden="true" />
                             <input
                               id="contact-name"
@@ -285,18 +284,18 @@ export default function ContactPage() {
                               required
                               value={name}
                               onChange={(e) => setName(e.target.value)}
-                              className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#E6A821] focus:bg-white rounded-xl ps-10 pe-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E6A821]/20 transition-[border-color,background-color] font-cairo"
+                              className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl ps-10 pe-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,background-color] font-cairo"
                               placeholder="الاسم الثلاثي"
                             />
                           </div>
                         </div>
 
-                        <div id="contact-phone-email-grid" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div id="contact-phone-email-grid" className="grid grid-cols-2 gap-2.5 sm:gap-4">
                           <div className="text-right">
                             <label htmlFor="contact-phone" className="block text-xs font-bold text-gray-700 mb-1.5 font-cairo">
                               رقم الجوال
                             </label>
-                            <div className="relative text-gray-600 focus-within:text-[#8A6208] transition-colors">
+                            <div className="relative text-gray-600 focus-within:text-[#945E24] transition-colors">
                               <Phone className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" aria-hidden="true" />
                               <input
                                 id="contact-phone"
@@ -305,7 +304,7 @@ export default function ContactPage() {
                                 pattern="^(05|009665|\+9665)\d{8}$"
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
-                                className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#E6A821] focus:bg-white rounded-xl ps-10 pe-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E6A821]/20 transition-[border-color,background-color] text-left font-mono"
+                                className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl ps-10 pe-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,background-color] text-left font-mono"
                                 placeholder="05xxxxxxxx"
                                 dir="ltr"
                               />
@@ -316,14 +315,14 @@ export default function ContactPage() {
                             <label htmlFor="contact-email" className="block text-xs font-bold text-gray-700 mb-1.5 font-cairo">
                               البريد الإلكتروني (اختياري)
                             </label>
-                            <div className="relative text-gray-600 focus-within:text-[#8A6208] transition-colors">
+                            <div className="relative text-gray-600 focus-within:text-[#945E24] transition-colors">
                               <Mail className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" aria-hidden="true" />
                               <input
                                 id="contact-email"
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#E6A821] focus:bg-white rounded-xl ps-10 pe-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E6A821]/20 transition-[border-color,background-color] text-left font-mono"
+                                className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl ps-10 pe-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,background-color] text-left font-mono"
                                 placeholder="username@domain.com"
                                 dir="ltr"
                               />
@@ -335,20 +334,20 @@ export default function ContactPage() {
                           <label htmlFor="contact-subject" className="block text-xs font-bold text-gray-700 mb-1.5 font-cairo">
                             موضوع الاستفسار
                           </label>
-                          <div className="relative text-gray-600 focus-within:text-[#8A6208] transition-colors">
+                          <div className="relative text-gray-600 focus-within:text-[#945E24] transition-colors">
                             <HelpCircle className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" aria-hidden="true" />
                             <select
                               id="contact-subject"
                               value={subject}
                               onChange={(e) => setSubject(e.target.value)}
-                              className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#E6A821] focus:bg-white rounded-xl ps-10 pe-10 py-3 text-xs sm:text-sm text-brand-black focus:outline-none focus:ring-2 focus:ring-[#E6A821]/20 transition-[border-color,background-color] appearance-none cursor-pointer font-cairo"
+                              className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl ps-10 pe-10 py-3 text-xs sm:text-sm text-brand-black focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,background-color] appearance-none cursor-pointer font-cairo"
                             >
                               <option value="general">استفسار عام</option>
                               <option value="buy">شراء وحدة سكنية فاخرة</option>
                               <option value="invest">فرص ومشاريع استثمارية</option>
                               <option value="visit">طلب حجز موعد معاينة ميدانية</option>
                             </select>
-                            <div className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#8A6208]" aria-hidden="true">
+                            <div className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#945E24]" aria-hidden="true">
                               <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                 <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                               </svg>
@@ -360,7 +359,7 @@ export default function ContactPage() {
                           <label htmlFor="contact-message" className="block text-xs font-bold text-gray-700 mb-1.5 font-cairo">
                             تفاصيل الرسالة
                           </label>
-                          <div className="relative text-gray-600 focus-within:text-[#8A6208] transition-colors">
+                          <div className="relative text-gray-600 focus-within:text-[#945E24] transition-colors">
                             <MessageCircle className="absolute start-3.5 top-3.5 w-4 h-4 pointer-events-none" aria-hidden="true" />
                             <textarea
                               id="contact-message"
@@ -368,7 +367,7 @@ export default function ContactPage() {
                               rows={3}
                               value={message}
                               onChange={(e) => setMessage(e.target.value)}
-                              className="w-full bg-gray-50 border border-gray-200 focus:border-[#E6A821] focus:bg-white rounded-xl ps-10 pe-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E6A821]/20 transition-[border-color,background-color] resize-none font-cairo"
+                              className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl ps-10 pe-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,background-color] resize-none font-cairo"
                               placeholder="اكتب استفسارك بالتفصيل للمشروع أو المواصفات..."
                             />
                           </div>
@@ -401,8 +400,8 @@ export default function ContactPage() {
                       transition={{ duration: 0.3 }}
                       className="py-12 flex flex-col items-center justify-center text-center space-y-5 font-cairo"
                     >
-                      <div className="w-16 h-16 rounded-full bg-[#E6A821]/10 border-2 border-[#E6A821] flex items-center justify-center">
-                        <CheckCircle className="w-8 h-8 text-[#8A6208]" aria-hidden="true" />
+                      <div className="w-16 h-16 rounded-full bg-[#C98A42]/10 border-2 border-[#C98A42] flex items-center justify-center">
+                        <CheckCircle className="w-8 h-8 text-[#945E24]" aria-hidden="true" />
                       </div>
                       <div className="space-y-2 max-w-md">
                         <h3 className="text-xl font-bold text-brand-black font-heading">تم استلام رسالتكم بنجاح</h3>
@@ -420,13 +419,13 @@ export default function ContactPage() {
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
               variants={fadeUpVariants}
               className="lg:col-span-5"
             >
-              <div className="p-6 sm:p-9 bg-white border border-gray-200 hover:border-[#E6A821]/40 transition-colors rounded-3xl shadow-sm h-full flex flex-col justify-between gap-6 relative overflow-hidden">
+              <div className="p-6 sm:p-9 bg-white border border-gray-200 hover:border-[#C98A42]/40 transition-colors rounded-3xl shadow-sm h-full flex flex-col justify-between gap-6 relative overflow-hidden">
                 <div className="space-y-4">
-                  <h2 className="text-sm font-bold text-[#8A6208] font-heading text-right">
+                  <h2 className="text-sm font-bold text-[#945E24] font-heading text-right">
                     تواصل مع مار العقارية
                   </h2>
 
@@ -436,7 +435,7 @@ export default function ContactPage() {
                       onClick={() => setActiveBranch('jeddah')}
                       className={`flex-1 min-w-0 basis-[min(100%,8.5rem)] min-h-[40px] py-2 px-2 rounded-lg text-xs font-bold transition-colors font-cairo cursor-pointer text-center ${
                         activeBranch === 'jeddah'
-                          ? 'bg-[#111315] text-[#FDE36E] border border-[#E6A821]/40 shadow-sm'
+                          ? 'bg-[#111315] text-[#DA9A4E] border border-[#C98A42]/40 shadow-sm'
                           : 'text-gray-700 hover:text-black bg-transparent border border-transparent'
                       }`}
                     >
@@ -447,7 +446,7 @@ export default function ContactPage() {
                       onClick={() => setActiveBranch('riyadh')}
                       className={`flex-1 min-w-0 basis-[min(100%,8.5rem)] min-h-[40px] py-2 px-2 rounded-lg text-xs font-bold transition-colors font-cairo cursor-pointer text-center ${
                         activeBranch === 'riyadh'
-                          ? 'bg-[#111315] text-[#FDE36E] border border-[#E6A821]/40 shadow-sm'
+                          ? 'bg-[#111315] text-[#DA9A4E] border border-[#C98A42]/40 shadow-sm'
                           : 'text-gray-700 hover:text-black bg-transparent border border-transparent'
                       }`}
                     >
@@ -468,27 +467,27 @@ export default function ContactPage() {
                         className="space-y-4 text-right"
                       >
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
-                          <Building className="w-5 h-5 text-[#8A6208] shrink-0" aria-hidden="true" />
+                          <Building className="w-5 h-5 text-[#945E24] shrink-0" aria-hidden="true" />
                           <h3 className="font-bold text-brand-black text-base font-heading">الاتصال الهاتفي المباشر</h3>
                         </div>
 
                         <div className="space-y-3 text-xs sm:text-sm text-gray-700 font-cairo">
                           <p className="flex items-start gap-2.5">
-                            <MapPin className="w-4 h-4 text-[#8A6208] shrink-0 mt-0.5" aria-hidden="true" />
+                            <MapPin className="w-4 h-4 text-[#945E24] shrink-0 mt-0.5" aria-hidden="true" />
                             <span>{addressText}</span>
                           </p>
                           <p className="flex items-center gap-2.5">
-                            <Phone className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+                            <Phone className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                             <span className="font-mono text-sm font-bold text-brand-black tabular-nums" dir="ltr">
                               {unifiedDisplay}
                             </span>
                           </p>
                           <p className="flex items-center gap-2.5">
-                            <Mail className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+                            <Mail className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                             <span className="font-mono text-xs break-all" dir="ltr">{companyEmail}</span>
                           </p>
                           <p className="flex items-center gap-2.5">
-                            <Clock className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+                            <Clock className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                             <span>فريق مستشاري مار العقارية متاح للإجابة على استفساراتكم.</span>
                           </p>
                         </div>
@@ -496,9 +495,9 @@ export default function ContactPage() {
                         <div className="pt-2 flex flex-wrap gap-3">
                           <a
                             href={`tel:${unifiedTel}`}
-                            className="btn-mar-black min-h-[44px] py-2.5 px-6 text-xs font-bold rounded-full flex items-center gap-2 shadow-sm font-cairo text-white hover:text-[#FDE36E]"
+                            className="btn-mar-black min-h-[44px] py-2.5 px-6 text-xs font-bold rounded-full flex items-center gap-2 shadow-sm font-cairo text-white hover:text-[#DA9A4E]"
                           >
-                            <Phone className="w-3.5 h-3.5 text-[#FDE36E]" aria-hidden="true" /> اتصل بنا الآن
+                            <Phone className="w-3.5 h-3.5 text-[#DA9A4E]" aria-hidden="true" /> اتصل بنا الآن
                           </a>
                           <a
                             href={dynamicWhatsappUrl}
@@ -520,27 +519,27 @@ export default function ContactPage() {
                         className="space-y-4 text-right"
                       >
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
-                          <Building className="w-5 h-5 text-[#8A6208] shrink-0" aria-hidden="true" />
+                          <Building className="w-5 h-5 text-[#945E24] shrink-0" aria-hidden="true" />
                           <h3 className="font-bold text-brand-black text-base font-heading">خدمة المراسلة عبر واتساب</h3>
                         </div>
 
                         <div className="space-y-3 text-xs sm:text-sm text-gray-700 font-cairo">
                           <p className="flex items-start gap-2.5">
-                            <MapPin className="w-4 h-4 text-[#8A6208] shrink-0 mt-0.5" aria-hidden="true" />
+                            <MapPin className="w-4 h-4 text-[#945E24] shrink-0 mt-0.5" aria-hidden="true" />
                             <span>خدمة فورية لاستلام بروشورات المشاريع والمخططات الهندسية.</span>
                           </p>
                           <p className="flex items-center gap-2.5">
-                            <Phone className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+                            <Phone className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                             <span className="font-mono text-sm font-bold text-brand-black tabular-nums" dir="ltr">
                               {unifiedDisplay}
                             </span>
                           </p>
                           <p className="flex items-center gap-2.5">
-                            <Mail className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+                            <Mail className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                             <span className="font-mono text-xs break-all" dir="ltr">{companyEmail}</span>
                           </p>
                           <p className="flex items-center gap-2.5">
-                            <Clock className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+                            <Clock className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                             <span>متابعة وتحديث فوري للوحدات المتاحة وحجز المعاينات.</span>
                           </p>
                         </div>
@@ -556,9 +555,9 @@ export default function ContactPage() {
                           </a>
                           <a
                             href={`tel:${unifiedTel}`}
-                            className="btn-mar-black min-h-[44px] py-2.5 px-6 text-xs font-bold rounded-full flex items-center gap-2 shadow-sm font-cairo text-white hover:text-[#FDE36E]"
+                            className="btn-mar-black min-h-[44px] py-2.5 px-6 text-xs font-bold rounded-full flex items-center gap-2 shadow-sm font-cairo text-white hover:text-[#DA9A4E]"
                           >
-                            <Phone className="w-3.5 h-3.5 text-[#FDE36E]" aria-hidden="true" /> اتصال هاتفي
+                            <Phone className="w-3.5 h-3.5 text-[#DA9A4E]" aria-hidden="true" /> اتصال هاتفي
                           </a>
                         </div>
                       </motion.div>
@@ -585,7 +584,7 @@ export default function ContactPage() {
                         href="https://maps.google.com/?q=MAR+Real+Estate+Jeddah"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-8 items-center gap-1 text-[#8A6208] hover:text-[#6B4B06] text-xs font-bold transition-colors font-cairo underline underline-offset-4"
+                        className="inline-flex min-h-8 items-center gap-1 text-[#945E24] hover:text-[#7A4B1B] text-xs font-bold transition-colors font-cairo underline underline-offset-4"
                       >
                         <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>عرض الاتجاهات على خرائط Google</span>
@@ -604,7 +603,7 @@ export default function ContactPage() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.07 } },
@@ -629,9 +628,9 @@ export default function ContactPage() {
             className="mt-4 flex items-center justify-center gap-2"
             aria-hidden="true"
           >
-            <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#E6A821]/50" />
-            <div className="w-2 h-2 rotate-45 border border-[#E6A821]/60 bg-white" />
-            <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#E6A821]/50" />
+            <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#C98A42]/50" />
+            <div className="w-2 h-2 rotate-45 border border-[#C98A42]/60 bg-white" />
+            <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#C98A42]/50" />
           </motion.div>
         </motion.div>
 
@@ -639,7 +638,7 @@ export default function ContactPage() {
           id="contact-social-grid"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.06 } },
@@ -648,14 +647,14 @@ export default function ContactPage() {
         >
           <motion.div
             variants={fadeUpVariants}
-            className="p-6 bg-[#F7F7F7] border border-gray-200 hover:border-[#E6A821] hover:-translate-y-1 rounded-3xl shadow-sm flex flex-col justify-between items-start text-right transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden group min-h-[250px] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06),0_0_0_1px_rgba(230,168,33,0.3)]"
+            className="p-6 bg-[#F7F7F7] border border-gray-200 hover:border-[#C98A42] hover:-translate-y-1 rounded-3xl shadow-sm flex flex-col justify-between items-start text-right transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden group min-h-[250px] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06),0_0_0_1px_rgba(201,138,66,0.3)]"
           >
             <div className="w-full">
-              <div className="w-12 h-12 rounded-2xl bg-[#111315] border border-[#E6A821]/30 flex items-center justify-center text-[#FDE36E] mb-4 transition-transform duration-300 group-hover:scale-105 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-4 transition-transform duration-300 group-hover:scale-105 shadow-sm">
                 <Instagram className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="font-bold text-brand-black text-base font-heading">إنستغرام</h3>
-              <span className="text-xs text-[#8A6208] font-mono font-bold" dir="ltr">@mar.realestate</span>
+              <span className="text-xs text-[#945E24] font-mono font-bold" dir="ltr">@mar.realestate</span>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-2.5 mb-5 font-cairo">
                 تابع تغطياتنا الميدانية وجولاتنا الحية لمشاريعنا الفاخرة أولاً بأول.
               </p>
@@ -664,7 +663,7 @@ export default function ContactPage() {
               href={activeSocial.instagram || BRAND.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[42px] py-2.5 px-4 bg-white hover:bg-[#111315] text-brand-black hover:text-[#FDE36E] border border-gray-200 hover:border-[#E6A821]/40 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs font-cairo mt-auto"
+              className="w-full min-h-[42px] py-2.5 px-4 bg-white hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42]/40 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs font-cairo mt-auto"
             >
               <span>متابعة الآن</span>
               <ArrowUpLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -673,14 +672,14 @@ export default function ContactPage() {
 
           <motion.div
             variants={fadeUpVariants}
-            className="p-6 bg-[#F7F7F7] border border-gray-200 hover:border-[#E6A821] hover:-translate-y-1 rounded-3xl shadow-sm flex flex-col justify-between items-start text-right transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden group min-h-[250px] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06),0_0_0_1px_rgba(230,168,33,0.3)]"
+            className="p-6 bg-[#F7F7F7] border border-gray-200 hover:border-[#C98A42] hover:-translate-y-1 rounded-3xl shadow-sm flex flex-col justify-between items-start text-right transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden group min-h-[250px] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06),0_0_0_1px_rgba(201,138,66,0.3)]"
           >
             <div className="w-full">
-              <div className="w-12 h-12 rounded-2xl bg-[#111315] border border-[#E6A821]/30 flex items-center justify-center text-[#FDE36E] mb-4 transition-transform duration-300 group-hover:scale-105 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-4 transition-transform duration-300 group-hover:scale-105 shadow-sm">
                 <Youtube className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="font-bold text-brand-black text-base font-heading">يوتيوب</h3>
-              <span className="text-xs text-[#8A6208] font-mono font-bold" dir="ltr">Mar Real Estate</span>
+              <span className="text-xs text-[#945E24] font-mono font-bold" dir="ltr">Mar Real Estate</span>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-2.5 mb-5 font-cairo">
                 شاهد العروض السينمائية وجولات الفيديو عالية الدقة لوحداتنا ومشاريعنا.
               </p>
@@ -689,7 +688,7 @@ export default function ContactPage() {
               href={activeSocial.youtube || BRAND.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[42px] py-2.5 px-4 bg-white hover:bg-[#111315] text-brand-black hover:text-[#FDE36E] border border-gray-200 hover:border-[#E6A821]/40 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs font-cairo mt-auto"
+              className="w-full min-h-[42px] py-2.5 px-4 bg-white hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42]/40 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs font-cairo mt-auto"
             >
               <span>زيارة القناة</span>
               <ArrowUpLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -698,14 +697,14 @@ export default function ContactPage() {
 
           <motion.div
             variants={fadeUpVariants}
-            className="p-6 bg-[#F7F7F7] border border-gray-200 hover:border-[#E6A821] hover:-translate-y-1 rounded-3xl shadow-sm flex flex-col justify-between items-start text-right transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden group min-h-[250px] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06),0_0_0_1px_rgba(230,168,33,0.3)]"
+            className="p-6 bg-[#F7F7F7] border border-gray-200 hover:border-[#C98A42] hover:-translate-y-1 rounded-3xl shadow-sm flex flex-col justify-between items-start text-right transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden group min-h-[250px] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06),0_0_0_1px_rgba(201,138,66,0.3)]"
           >
             <div className="w-full">
-              <div className="w-12 h-12 rounded-2xl bg-[#111315] border border-[#E6A821]/30 flex items-center justify-center text-[#FDE36E] mb-4 transition-transform duration-300 group-hover:scale-105 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-4 transition-transform duration-300 group-hover:scale-105 shadow-sm">
                 <Facebook className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="font-bold text-brand-black text-base font-heading">فيسبوك</h3>
-              <span className="text-xs text-[#8A6208] font-mono font-bold" dir="ltr">Mar1RealEstate</span>
+              <span className="text-xs text-[#945E24] font-mono font-bold" dir="ltr">Mar1RealEstate</span>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-2.5 mb-5 font-cairo">
                 تابع أخبار مار العقارية وأحدث المشاريع والعروض المنشورة.
               </p>
@@ -714,7 +713,7 @@ export default function ContactPage() {
               href={activeSocial.facebook || BRAND.social.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[42px] py-2.5 px-4 bg-white hover:bg-[#111315] text-brand-black hover:text-[#FDE36E] border border-gray-200 hover:border-[#E6A821]/40 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs font-cairo mt-auto"
+              className="w-full min-h-[42px] py-2.5 px-4 bg-white hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42]/40 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs font-cairo mt-auto"
             >
               <span>زيارة الصفحة</span>
               <ArrowUpLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -723,16 +722,16 @@ export default function ContactPage() {
 
           <motion.div
             variants={fadeUpVariants}
-            className="p-6 bg-[#F7F7F7] border border-gray-200 hover:border-[#E6A821] hover:-translate-y-1 rounded-3xl shadow-sm flex flex-col justify-between items-start text-right transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden group min-h-[250px] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06),0_0_0_1px_rgba(230,168,33,0.3)]"
+            className="p-6 bg-[#F7F7F7] border border-gray-200 hover:border-[#C98A42] hover:-translate-y-1 rounded-3xl shadow-sm flex flex-col justify-between items-start text-right transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden group min-h-[250px] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06),0_0_0_1px_rgba(201,138,66,0.3)]"
           >
             <div className="w-full">
-              <div className="w-12 h-12 rounded-2xl bg-[#111315] border border-[#E6A821]/30 flex items-center justify-center text-[#FDE36E] mb-4 transition-transform duration-300 group-hover:scale-105 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-4 transition-transform duration-300 group-hover:scale-105 shadow-sm">
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </div>
               <h3 className="font-bold text-brand-black text-base font-heading">منصة إكس</h3>
-              <span className="text-xs text-[#8A6208] font-mono font-bold" dir="ltr">@Mar_Real_Estate</span>
+              <span className="text-xs text-[#945E24] font-mono font-bold" dir="ltr">@Mar_Real_Estate</span>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-2.5 mb-5 font-cairo">
                 ابق على اطلاع بآخر أخبار التطوير العقاري وتحديثات مشاريعنا.
               </p>
@@ -741,7 +740,7 @@ export default function ContactPage() {
               href={activeSocial.x || BRAND.social.x}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[42px] py-2.5 px-4 bg-white hover:bg-[#111315] text-brand-black hover:text-[#FDE36E] border border-gray-200 hover:border-[#E6A821]/40 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs font-cairo mt-auto"
+              className="w-full min-h-[42px] py-2.5 px-4 bg-white hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42]/40 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs font-cairo mt-auto"
             >
               <span>آخر التحديثات</span>
               <ArrowUpLeft className="w-3.5 h-3.5" aria-hidden="true" />

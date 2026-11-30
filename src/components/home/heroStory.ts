@@ -28,7 +28,7 @@ export type HeroStoryStop = {
 
 export const HERO_MEDIA = {
   desktop: {
-    src: '/media/hero/mar-hero-desktop-v3.mp4',
+    src: '/media/hero/mar-hero-desktop-v3.mp4?hq=2',
     poster: '/media/hero/mar-hero-desktop-poster.jpg',
     framesPath: '/media/hero/frames/desktop',
     totalFrames: 381,
@@ -36,7 +36,7 @@ export const HERO_MEDIA = {
     fps: 30,
   },
   mobile: {
-    src: '/media/hero/mar-hero-mobile-v3.mp4',
+    src: '/media/hero/mar-hero-mobile-v3.mp4?hq=2',
     poster: '/media/hero/mar-hero-mobile-poster.jpg',
     framesPath: '/media/hero/frames/mobile',
     totalFrames: 379,

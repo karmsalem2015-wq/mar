@@ -14,6 +14,12 @@ import RTLContinuousCarousel from '@/components/ui/RTLContinuousCarousel';
 import { SarPrice } from '@/components/ui/SaudiRiyalSymbol';
 import { useInquiryStore } from '@/store/useInquiryStore';
 import {
+  LUXURY_EASE,
+  RevealEyebrow,
+  RevealTitle,
+  RevealText,
+} from '@/components/motion/LuxuryMotion';
+import {
   Search,
   MapPin,
   Building2,
@@ -44,10 +50,10 @@ const DetailedProjectCard = ({ project, openInquiry, index = 0 }: { project: Pro
   let statusClass = '';
   if (project.status === 'completed') {
     statusLabel = 'جاهز للتسليم';
-    statusClass = 'bg-[#111315] border border-[#CAA048]/50 text-[#FDE36E] shadow-sm';
+    statusClass = 'bg-[#111315] border border-[#C98A42]/50 text-[#DA9A4E] shadow-sm';
   } else if (project.status === 'under_construction') {
     statusLabel = 'تحت الإنشاء';
-    statusClass = 'bg-[#111315] border border-[#CAA048]/50 text-[#FDE36E] shadow-sm';
+    statusClass = 'bg-[#111315] border border-[#C98A42]/50 text-[#DA9A4E] shadow-sm';
   } else if (project.status === 'upcoming') {
     statusLabel = 'قريباً';
     statusClass = 'bg-[#111315] border border-white/25 text-white shadow-sm';
@@ -59,16 +65,21 @@ const DetailedProjectCard = ({ project, openInquiry, index = 0 }: { project: Pro
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
       transition={{ duration: 0.42, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col lg:flex-row bg-white border border-gray-200/90 rounded-3xl overflow-hidden shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-[#CAA048] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08),0_0_0_1px_rgba(202,160,72,0.3)] font-cairo"
+      className="group relative flex flex-col lg:flex-row mar-card-featured rounded-[1.75rem] overflow-hidden transition-[border-color,box-shadow] duration-300 font-cairo"
     >
       <div
-        className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#CAA048] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
+        className="mar-card-hairline absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C98A42]/90 to-transparent z-10"
         aria-hidden="true"
       />
 
-      <div className="relative w-full lg:w-[35%] aspect-[16/10] lg:aspect-auto min-h-[240px] overflow-hidden bg-[#14171D]">
+      <div className="relative w-full lg:w-[35%] aspect-[16/10] lg:aspect-auto lg:min-h-[280px] overflow-hidden bg-[#14171D]">
+        <div
+          data-pf-overlap-ok="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/70 via-[#0B0D10]/14 to-transparent z-10"
+          aria-hidden="true"
+        />
         <Image
           src={project.media.hero || '/properties/apartment.webp'}
           alt={project.name}
@@ -80,72 +91,76 @@ const DetailedProjectCard = ({ project, openInquiry, index = 0 }: { project: Pro
         />
         {statusLabel ? (
           <div className="absolute top-4 start-4 z-20">
-            <span className={`px-3 py-1 text-xs font-bold rounded-full font-cairo ${statusClass}`}>
-              {statusLabel}
+            <span className="mar-glass-badge inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full font-cairo">
+              <span className="size-1.5 rounded-full bg-[#DA9A4E]" aria-hidden="true" />
+              <span>{statusLabel}</span>
             </span>
           </div>
         ) : null}
       </div>
 
-      <div className="flex-1 p-6 sm:p-8 flex flex-col text-right justify-between">
+      <div className="flex-1 p-4 sm:p-6 md:p-8 flex flex-col text-right justify-between">
         <div>
-          <div className="flex flex-wrap justify-between items-start gap-4 mb-3">
+          <div className="flex flex-wrap justify-between items-start gap-3 sm:gap-4 mb-3">
             <div>
-              <div className="flex items-center gap-1.5 mb-1.5 text-xs text-gray-600">
-                <MapPin className="w-3.5 h-3.5 text-[#8A6208] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 mb-1.5 text-[13px] sm:text-sm mar-text-meta">
+                <MapPin className="w-3.5 h-3.5 text-[#945E24] shrink-0" aria-hidden="true" />
                 <span>{project.location.city} • {project.location.district}</span>
               </div>
               <Link href={`/projects/${project.slug}`} prefetch={false} className="block min-h-[28px]">
-                <h3 className="text-base sm:text-lg font-bold text-brand-black leading-tight font-heading group-hover:text-[#8A6208] transition-colors">
-                  {project.name}
+                <h3 className="flex items-center gap-1.5 text-base sm:text-lg font-bold text-[#111315] leading-tight font-heading group-hover:text-[#945E24] transition-colors">
+                  <Building2 className="w-4.5 h-4.5 text-[#945E24] shrink-0" strokeWidth={1.85} aria-hidden="true" />
+                  <span>{project.name}</span>
                 </h3>
               </Link>
             </div>
             <div className="text-right lg:text-left">
-              <span className="text-xs text-gray-600 block mb-0.5 font-cairo">نطاق الأسعار</span>
-              <span className="text-lg sm:text-xl font-bold text-[#8A6208] font-heading inline-flex items-center gap-1.5 flex-wrap">
+              <span className="text-xs mar-text-meta block mb-0.5 font-cairo">نطاق الأسعار</span>
+              <span className="text-lg sm:text-xl font-bold text-[#111315] font-heading inline-flex items-center gap-1.5 flex-wrap">
                 {project.priceRange.min > 0 && project.priceRange.max > project.priceRange.min ? (
                   <>
-                    <SarPrice amount={project.priceRange.min} />
-                    <span>-</span>
-                    <SarPrice amount={project.priceRange.max} />
+                    <SarPrice amount={project.priceRange.min} symbolClassName="text-[#945E24]" />
+                    <span className="mar-text-meta font-normal">-</span>
+                    <SarPrice amount={project.priceRange.max} symbolClassName="text-[#945E24]" />
                   </>
                 ) : (
-                  <SarPrice amount={project.priceRange.min} />
+                  <SarPrice amount={project.priceRange.min} symbolClassName="text-[#945E24]" />
                 )}
               </span>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-5 font-cairo">
-            {project.description}
-          </p>
+          {project.description?.trim() ? (
+            <p className="text-[15px] sm:text-base mar-text-body leading-[1.72] mb-4 font-cairo">
+              {project.description}
+            </p>
+          ) : null}
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-3 rounded-2xl bg-gray-50 border border-gray-100 mb-6 text-xs text-gray-700 text-center font-cairo">
-            <div className="flex flex-col items-center justify-center gap-1">
-              <span className="text-xs text-gray-600">المنطقة</span>
-              <span className="font-bold text-brand-black">{project.location.district}</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8E0D1] p-3.5 rounded-2xl mar-spec-tray mb-6 text-xs text-center font-cairo">
+            <div className="flex flex-col items-center justify-center gap-1 py-1 sm:py-0">
+              <span className="text-xs mar-text-meta">المنطقة</span>
+              <span className="font-bold text-[#111315]">{project.location.district}</span>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 border-s sm:border-s-0 sm:border-x border-gray-200">
-              <span className="text-xs text-gray-600">إجمالي الوحدات</span>
-              <span className="font-bold text-brand-black font-mono tabular-nums">{project.specs.totalUnits} شقة</span>
+            <div className="flex flex-col items-center justify-center gap-1 py-1 sm:py-0">
+              <span className="text-xs mar-text-meta">إجمالي الوحدات</span>
+              <span className="font-bold text-[#111315] font-mono tabular-nums">{project.specs.totalUnits} شقة</span>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 border-s border-gray-200">
-              <span className="text-xs text-gray-600">الوحدات المتاحة</span>
-              <span className="font-bold text-[#8A6208] font-mono tabular-nums">{project.specs.availableUnits} شقة</span>
+            <div className="flex flex-col items-center justify-center gap-1 py-1 sm:py-0">
+              <span className="text-xs mar-text-meta">الوحدات المتاحة</span>
+              <span className="font-bold text-[#945E24] font-mono tabular-nums">{project.specs.availableUnits} شقة</span>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 border-s border-gray-200">
-              <span className="text-xs text-gray-600">تاريخ التسليم</span>
-              <span className="font-bold text-brand-black">{project.specs.completionDate}</span>
+            <div className="flex flex-col items-center justify-center gap-1 py-1 sm:py-0">
+              <span className="text-xs mar-text-meta">تاريخ التسليم</span>
+              <span className="font-bold text-[#111315]">{project.specs.completionDate || 'قريباً'}</span>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-end gap-3 border-t border-gray-100 pt-5">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-end gap-3 border-t border-[#EFE9DC] pt-5">
           <Link
             href={`/properties?project=${project.slug}`}
             prefetch={false}
-            className="w-full sm:w-auto min-h-[42px] py-2.5 px-5 text-xs font-bold bg-gray-100 hover:bg-[#111315] hover:text-white border border-gray-200 hover:border-[#111315] rounded-xl flex items-center justify-center gap-1.5 transition-colors text-center font-cairo"
+            className="w-full sm:w-auto min-h-[42px] py-2.5 px-5 text-xs font-bold mar-spec-tray hover:bg-[#111315] hover:text-white text-[#111315] rounded-full flex items-center justify-center gap-1.5 transition-colors text-center font-cairo"
           >
             <span>استعراض وحدات المشروع</span>
             <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -156,9 +171,9 @@ const DetailedProjectCard = ({ project, openInquiry, index = 0 }: { project: Pro
             target={project.brochureUrl ? '_blank' : undefined}
             rel={project.brochureUrl ? 'noopener noreferrer' : undefined}
             download={!project.brochureUrl}
-            className="w-full sm:w-auto min-h-[42px] py-2.5 px-5 text-xs font-bold bg-white hover:bg-[#111315] hover:text-[#FDE36E] text-[#111315] border border-[#CAA048]/50 hover:border-[#CAA048] rounded-xl flex items-center justify-center gap-1.5 transition-colors text-center font-cairo"
+            className="w-full sm:w-auto min-h-[42px] py-2.5 px-5 text-xs font-bold bg-white hover:bg-[#111315] hover:text-[#DA9A4E] text-[#111315] border border-[#C98A42]/55 hover:border-[#C98A42] rounded-full flex items-center justify-center gap-1.5 transition-colors text-center font-cairo"
           >
-            <Download className="w-3.5 h-3.5 text-[#8A6208]" aria-hidden="true" />
+            <Download className="w-3.5 h-3.5 text-[#945E24]" aria-hidden="true" />
             <span>تحميل البروفايل PDF</span>
           </a>
 
@@ -166,7 +181,7 @@ const DetailedProjectCard = ({ project, openInquiry, index = 0 }: { project: Pro
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto min-h-[42px] py-2.5 px-5 text-xs font-bold bg-[#117A42] hover:bg-[#0D6235] text-white rounded-xl flex items-center justify-center gap-1.5 transition-colors text-center font-cairo shadow-sm"
+            className="w-full sm:w-auto min-h-[42px] py-2.5 px-5 text-xs font-bold bg-[#117A42] hover:bg-[#0D6235] text-white rounded-full flex items-center justify-center gap-1.5 transition-colors text-center font-cairo shadow-sm"
           >
             <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
             <span>استفسار واتساب</span>
@@ -175,7 +190,7 @@ const DetailedProjectCard = ({ project, openInquiry, index = 0 }: { project: Pro
           <button
             type="button"
             onClick={openInquiry}
-            className="w-full sm:w-auto min-h-[42px] py-2.5 px-6 text-xs font-bold bg-[#111315] hover:bg-[#CAA048] hover:text-[#111315] text-[#FDE36E] border border-[#CAA048]/40 hover:border-[#CAA048] rounded-xl flex items-center justify-center gap-1.5 cursor-pointer font-cairo transition-colors shadow-sm"
+            className="w-full sm:w-auto min-h-[42px] py-2.5 px-6 text-xs font-bold btn-premium-gold rounded-full flex items-center justify-center gap-1.5 cursor-pointer font-cairo shadow-sm"
           >
             <Phone className="w-3.5 h-3.5" aria-hidden="true" />
             <span>طلب تفاصيل المشروع</span>
@@ -189,32 +204,33 @@ const DetailedProjectCard = ({ project, openInquiry, index = 0 }: { project: Pro
 // Sub-component for standard project card (grid/carousel)
 const ProjectCard = ({ project, openInquiry, index = 0 }: { project: Project; openInquiry: () => void; index?: number }) => {
   let statusLabel = '';
-  let statusClass = '';
   if (project.status === 'completed') {
     statusLabel = 'جاهز للتسليم';
-    statusClass = 'bg-[#111315] border border-[#CAA048]/50 text-[#FDE36E] shadow-sm';
   } else if (project.status === 'under_construction') {
     statusLabel = 'تحت الإنشاء';
-    statusClass = 'bg-[#111315] border border-[#CAA048]/50 text-[#FDE36E] shadow-sm';
   } else if (project.status === 'upcoming') {
     statusLabel = 'قريباً';
-    statusClass = 'bg-[#111315] border border-white/25 text-white shadow-sm';
   }
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.42, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative bg-white border border-gray-200/90 rounded-3xl overflow-hidden shadow-sm transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#CAA048] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08),0_0_0_1px_rgba(202,160,72,0.3)] flex flex-col h-full text-right font-cairo"
+      initial={{ opacity: 0, y: 20, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
+      transition={{ duration: 0.56, delay: (index % 3) * 0.065, ease: LUXURY_EASE }}
+      className="group relative mar-card-luxury rounded-[1.5rem] overflow-hidden hover:-translate-y-1.5 flex flex-col h-full text-right font-cairo"
     >
       <div
-        className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#CAA048] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
+        className="mar-card-hairline absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C98A42]/90 to-transparent z-20"
         aria-hidden="true"
       />
 
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#14171D] shrink-0">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#14171D] shrink-0 border-b border-[#ECE5D8]">
+        <div
+          data-pf-overlap-ok="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/70 via-[#0B0D10]/14 to-transparent z-10"
+          aria-hidden="true"
+        />
         <Image
           src={project.media.hero || '/properties/apartment.webp'}
           alt={project.name}
@@ -222,12 +238,13 @@ const ProjectCard = ({ project, openInquiry, index = 0 }: { project: Project; op
           loading="lazy"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           data-pf-overlap-ok="true"
-          className="object-cover transition-transform duration-700 group-hover:scale-105 z-0"
+          className="object-cover mar-card-img-zoom z-0"
         />
         {statusLabel ? (
-          <div className="absolute top-4 start-4 z-20">
-            <span className={`px-3 py-1 text-xs font-bold rounded-full font-cairo ${statusClass}`}>
-              {statusLabel}
+          <div className="absolute top-3.5 start-3.5 z-20">
+            <span className="mar-glass-badge inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full font-cairo">
+              <span className="size-1.5 rounded-full bg-[#DA9A4E]" aria-hidden="true" />
+              <span>{statusLabel}</span>
             </span>
           </div>
         ) : null}
@@ -235,40 +252,41 @@ const ProjectCard = ({ project, openInquiry, index = 0 }: { project: Project; op
 
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex items-center gap-1.5 mb-2 text-xs text-gray-600">
-            <MapPin className="w-3.5 h-3.5 text-[#8A6208] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 mb-2 text-xs mar-text-meta">
+            <MapPin className="w-3.5 h-3.5 text-[#945E24] shrink-0" aria-hidden="true" />
             <span>{project.location.city} • {project.location.district}</span>
           </div>
 
-          <Link href={`/projects/${project.slug}`} prefetch={false} className="block min-h-[28px] mb-2">
-            <h3 className="text-base sm:text-lg font-bold text-brand-black leading-tight font-heading group-hover:text-[#8A6208] transition-colors">
-              {project.name}
+          <Link href={`/projects/${project.slug}`} prefetch={false} className="block min-h-[28px] mb-1.5">
+            <h3 className="flex items-center gap-1.5 text-[15px] sm:text-lg font-bold text-[#111315] leading-snug font-heading group-hover:text-[#945E24] transition-colors min-w-0">
+              <Building2 className="w-4 h-4 text-[#945E24] shrink-0" strokeWidth={1.85} aria-hidden="true" />
+              <span className="truncate">{project.name}</span>
             </h3>
           </Link>
 
-          <p className="text-xs text-gray-600 leading-relaxed mb-4 line-clamp-2 font-cairo">
+          <p className="text-xs mar-text-body leading-[1.75] mb-4 line-clamp-2 font-cairo">
             {project.tagline || project.description}
           </p>
 
-          <div className="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-gray-50 border border-gray-100 mb-4 text-xs text-gray-700 text-center font-cairo">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-xs text-gray-600">تاريخ التسليم</span>
-              <span className="font-bold text-brand-black">{project.specs.completionDate || 'قريباً'}</span>
+          <div className="grid grid-cols-2 divide-x divide-[#E8E0D1] py-2.5 px-2 rounded-2xl mar-spec-tray mb-4 text-xs text-center font-cairo">
+            <div className="flex flex-col gap-0.5 px-1">
+              <span className="text-xs mar-text-meta">تاريخ التسليم</span>
+              <span className="font-bold text-[#111315]">{project.specs.completionDate || 'قريباً'}</span>
             </div>
-            <div className="flex flex-col gap-0.5 flex-1">
-              <span className="text-xs text-gray-600">الوحدات المتاحة</span>
-              <span className="font-bold text-[#8A6208] font-mono tabular-nums">
+            <div className="flex flex-col gap-0.5 px-1">
+              <span className="text-xs mar-text-meta">الوحدات المتاحة</span>
+              <span className="font-bold text-[#945E24] font-mono tabular-nums">
                 {project.specs.availableUnits} من {project.specs.totalUnits}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-gray-100 pt-4 flex items-center justify-between gap-2 flex-nowrap">
+        <div className="border-t border-[#EFE9DC] pt-3.5 flex items-center justify-between gap-2 flex-nowrap">
           <div className="text-right min-w-0">
-            <span className="text-xs text-gray-600 block font-cairo">تبدأ الأسعار من</span>
-            <div className="text-base font-bold text-[#8A6208] font-heading">
-              <SarPrice amount={project.priceRange.min} />
+            <span className="text-xs mar-text-meta block font-cairo mb-0.5">تبدأ الأسعار من</span>
+            <div className="text-base font-bold text-[#111315] font-heading">
+              <SarPrice amount={project.priceRange.min} symbolClassName="text-[#945E24]" />
             </div>
           </div>
 
@@ -280,17 +298,17 @@ const ProjectCard = ({ project, openInquiry, index = 0 }: { project: Project; op
               download={!project.brochureUrl}
               title="تحميل البروفايل PDF"
               aria-label="تحميل البروفايل PDF"
-              className="min-w-[40px] min-h-[40px] p-2 rounded-xl bg-gray-100 hover:bg-[#111315] border border-gray-200 hover:border-[#CAA048] text-gray-700 hover:text-[#FDE36E] transition-colors cursor-pointer flex items-center justify-center shrink-0"
+              className="min-w-[40px] min-h-[40px] p-2 rounded-full mar-spec-tray hover:bg-[#111315] hover:border-[#C98A42] text-[#2E333B] hover:text-[#DA9A4E] transition-colors cursor-pointer flex items-center justify-center shrink-0"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
             </a>
             <Link
               href={`/projects/${project.slug}`}
               prefetch={false}
-              className="min-h-[40px] py-2 px-3.5 text-xs font-bold btn-premium-gold rounded-xl cursor-pointer font-cairo shadow-sm inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0"
+              className="min-h-[40px] py-2 px-3.5 text-xs font-bold btn-premium-gold rounded-full cursor-pointer font-cairo shadow-sm inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 group/btn"
             >
               <span>التفاصيل</span>
-              <ChevronLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <ChevronLeft className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/btn:-translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -520,45 +538,38 @@ export default function ProjectsPage() {
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/72 via-black/48 to-black/80" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,rgba(0,0,0,0.45)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,10,14,0.56)_0%,rgba(8,10,14,0.35)_55%,rgba(8,10,14,0.68)_100%)]" />
         </div>
 
         <div className="relative z-10 mar-container text-center flex flex-col items-center justify-center">
-          <motion.span
-            initial={isReducedMotion ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-bold text-white bg-black/65 border border-[#CAA048]/45 rounded-full font-cairo shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-sm mb-5"
-          >
-            <Building2 className="w-4 h-4 text-[#FDE36E] shrink-0" aria-hidden="true" />
-            <span>مشاريع مار المعمارية الكبرى</span>
-          </motion.span>
-
-          <motion.h1
-            initial={isReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            className="mar-page-title font-bold font-heading mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] text-center"
-          >
-            <span className="block text-white">استكشف مشاريعنا</span>
-            <span className="block text-[#FDE36E] drop-shadow-md font-bold mt-1 sm:mt-2">
-              المعمارية الفاخرة
+          <RevealEyebrow immediate delay={0.02} className="mb-5">
+            <span className="inline-flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-bold text-white bg-black/65 border border-[#C98A42]/45 rounded-full font-cairo shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+              <Building2 className="w-4 h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
+              <span>مشاريع مار المعمارية الكبرى</span>
             </span>
-          </motion.h1>
+          </RevealEyebrow>
 
-          <motion.p
-            initial={isReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="text-sm sm:text-base md:text-lg text-white/95 leading-relaxed mb-9 max-w-2xl sm:max-w-3xl mx-auto text-center font-cairo text-pretty drop-shadow-md"
-          >
-            نصنع مجتمعات سكنية متكاملة تواكب تطلعاتكم، ونقدم رؤية هندسية مبتكرة تجمع الأصالة بالحداثة في مواقع استراتيجية متميزة.
-          </motion.p>
+          <h1 className="mar-page-title font-bold font-heading mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] text-center">
+            <RevealTitle immediate delay={0.08}>
+              <span className="block text-white">استكشف مشاريعنا</span>
+            </RevealTitle>
+            <RevealTitle immediate delay={0.2}>
+              <span className="block text-[#DA9A4E] drop-shadow-md font-bold mt-1 sm:mt-2">
+                المعمارية الفاخرة
+              </span>
+            </RevealTitle>
+          </h1>
+
+          <RevealText immediate delay={0.28}>
+            <p className="text-sm sm:text-base md:text-lg text-[#E2E6EE] font-medium leading-[1.8] mb-9 max-w-2xl sm:max-w-3xl mx-auto text-center font-cairo text-pretty drop-shadow-sm">
+              نصنع مجتمعات سكنية متكاملة تواكب تطلعاتكم، ونقدم رؤية هندسية مبتكرة تجمع الأصالة بالحداثة في مواقع استراتيجية متميزة.
+            </p>
+          </RevealText>
 
           <motion.div
-            initial={isReducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={isReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.54, delay: 0.36, ease: LUXURY_EASE }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md sm:max-w-none"
           >
             <button
@@ -572,9 +583,9 @@ export default function ProjectsPage() {
 
             <a
               href="#projects-listings-section"
-              className="w-full sm:w-auto min-h-[46px] py-3.5 px-8 text-xs sm:text-sm font-bold bg-black/55 hover:bg-black/80 text-white border border-white/25 hover:border-[#CAA048] rounded-full flex items-center justify-center gap-2.5 transition-[background-color,border-color] duration-200 backdrop-blur-sm font-cairo text-center shadow-lg"
+              className="w-full sm:w-auto min-h-[46px] py-3.5 px-8 text-xs sm:text-sm font-bold bg-black/55 hover:bg-black/80 text-white border border-white/25 hover:border-[#C98A42] rounded-full flex items-center justify-center gap-2.5 transition-[background-color,border-color] duration-200 backdrop-blur-sm font-cairo text-center shadow-lg"
             >
-              <Compass className="w-4 h-4 shrink-0 text-[#FDE36E]" aria-hidden="true" />
+              <Compass className="w-4 h-4 shrink-0 text-[#DA9A4E]" aria-hidden="true" />
               <span>تصفح كافة المشاريع</span>
             </a>
           </motion.div>
@@ -585,7 +596,7 @@ export default function ProjectsPage() {
               <span>مشاريع بمواقع استراتيجية حيوية</span>
             </div>
             <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 border border-white/15 backdrop-blur-sm">
-              <span className="size-1.5 rounded-full bg-[#FDE36E]" aria-hidden="true" />
+              <span className="size-1.5 rounded-full bg-[#DA9A4E]" aria-hidden="true" />
               <span>معايير بناء وجودة هندسية معتمدة</span>
             </div>
             <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 border border-white/15 backdrop-blur-sm">
@@ -601,7 +612,7 @@ export default function ProjectsPage() {
         <motion.section
           initial={isReducedMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
           transition={{ duration: isReducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white border border-gray-200/90 rounded-3xl p-5 sm:p-7 shadow-sm mb-10"
         >
@@ -616,7 +627,7 @@ export default function ProjectsPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="ابحث باسم المشروع، الحي، أو المدينة..."
-                    className="w-full min-h-[44px] bg-gray-50 border border-gray-200 hover:border-[#CAA048]/40 focus:border-[#CAA048] focus:bg-white rounded-xl ps-12 pe-4 py-3 text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#CAA048]/20 transition-[border-color,background-color] duration-200 font-cairo"
+                    className="w-full min-h-[44px] bg-gray-50 border border-gray-200 hover:border-[#C98A42]/40 focus:border-[#C98A42] focus:bg-white rounded-xl ps-12 pe-4 py-3 text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,background-color] duration-200 font-cairo"
                   />
                   <Search className="w-5 h-5 text-gray-600 absolute top-1/2 start-4 -translate-y-1/2" aria-hidden="true" />
                 </div>
@@ -707,8 +718,8 @@ export default function ProjectsPage() {
                   type="button"
                   onClick={() => setShowAdvanced(!showAdvanced)}
                   className={`px-4 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors duration-200 font-cairo ${showAdvanced
-                      ? 'bg-[#111315] border-[#CAA048] text-[#CAA048]'
-                      : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-[#CAA048]/40 hover:text-brand-black'
+                      ? 'bg-[#111315] border-[#C98A42] text-[#C98A42]'
+                      : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-[#C98A42]/40 hover:text-brand-black'
                     }`}
                 >
                   <Filter className="w-4 h-4" />
@@ -728,7 +739,7 @@ export default function ProjectsPage() {
               </div>
 
               <div className="text-xs sm:text-sm text-gray-600 font-cairo tabular-nums">
-                تم العثور على <strong className="text-[#8A6208] font-mono text-sm font-bold">{filteredProjects.length}</strong> مشروع مطروح
+                تم العثور على <strong className="text-[#945E24] font-mono text-sm font-bold">{filteredProjects.length}</strong> مشروع مطروح
               </div>
             </div>
           </div>
@@ -736,11 +747,11 @@ export default function ProjectsPage() {
 
         {/* Display modes switcher row */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <h2 className="mar-section-title font-bold text-[#181A1B] font-heading border-s-2 border-[#CAA048] ps-3">
+          <h2 className="mar-section-title font-bold text-[#181A1B] font-heading border-s-2 border-[#C98A42] ps-3">
             مشاريعنا العقارية
           </h2>
 
-          <div className="flex items-center gap-1 bg-[#111315] border border-[#CAA048]/30 p-1 rounded-xl shadow-xs">
+          <div className="flex items-center gap-1 bg-[#111315] border border-[#C98A42]/30 p-1 rounded-xl shadow-xs">
             <button
               type="button"
               title="عرض الشبكة"
@@ -748,7 +759,7 @@ export default function ProjectsPage() {
               onClick={() => setViewMode('grid')}
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg cursor-pointer transition-colors flex items-center justify-center ${
                 viewMode === 'grid'
-                  ? 'bg-gradient-to-r from-[#CAA048] to-[#DFC07A] text-[#111315] shadow-xs'
+                  ? 'bg-gradient-to-r from-[#C98A42] to-[#E5AD68] text-[#111315] shadow-xs'
                   : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -762,7 +773,7 @@ export default function ProjectsPage() {
               onClick={() => setViewMode('detailed')}
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg cursor-pointer transition-colors flex items-center justify-center ${
                 viewMode === 'detailed'
-                  ? 'bg-gradient-to-r from-[#CAA048] to-[#DFC07A] text-[#111315] shadow-xs'
+                  ? 'bg-gradient-to-r from-[#C98A42] to-[#E5AD68] text-[#111315] shadow-xs'
                   : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -776,7 +787,7 @@ export default function ProjectsPage() {
               onClick={() => setViewMode('carousel')}
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg cursor-pointer transition-colors flex items-center justify-center ${
                 viewMode === 'carousel'
-                  ? 'bg-gradient-to-r from-[#CAA048] to-[#DFC07A] text-[#111315] shadow-xs'
+                  ? 'bg-gradient-to-r from-[#C98A42] to-[#E5AD68] text-[#111315] shadow-xs'
                   : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -790,7 +801,7 @@ export default function ProjectsPage() {
               onClick={() => setViewMode('table')}
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg cursor-pointer transition-colors flex items-center justify-center ${
                 viewMode === 'table'
-                  ? 'bg-gradient-to-r from-[#CAA048] to-[#DFC07A] text-[#111315] shadow-xs'
+                  ? 'bg-gradient-to-r from-[#C98A42] to-[#E5AD68] text-[#111315] shadow-xs'
                   : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -929,7 +940,7 @@ export default function ProjectsPage() {
                         return (
                           <tr
                             key={project.id}
-                            className="odd:bg-white even:bg-gray-50/50 hover:bg-[#CAA048]/[0.05] transition-colors duration-150 border-b border-gray-100 last:border-b-0"
+                            className="odd:bg-white even:bg-gray-50/50 hover:bg-[#C98A42]/[0.05] transition-colors duration-150 border-b border-gray-100 last:border-b-0"
                           >
                             {/* Project Name & Thumbnail */}
                             <td className="py-3 px-5 border-x border-gray-100 first:border-s-0 last:border-e-0 text-right">
@@ -956,12 +967,12 @@ export default function ProjectsPage() {
 
                             {/* Specs */}
                             <td className="py-3 px-5 text-xs sm:text-sm border-x border-gray-100 first:border-s-0 last:border-e-0 text-right whitespace-nowrap text-gray-700">{project.specs.completionDate || 'قريباً'}</td>
-                            <td className="py-3 px-5 font-mono text-xs sm:text-sm text-[#8A6208] font-bold border-x border-gray-100 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
+                            <td className="py-3 px-5 font-mono text-xs sm:text-sm text-[#945E24] font-bold border-x border-gray-100 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
                               {project.specs.availableUnits} / {project.specs.totalUnits}
                             </td>
 
                             {/* Price */}
-                            <td className="py-3 px-5 font-bold text-[#8A6208] text-xs sm:text-sm font-cairo border-x border-gray-100 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
+                            <td className="py-3 px-5 font-bold text-[#945E24] text-xs sm:text-sm font-cairo border-x border-gray-100 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
                               {project.priceRange.min > 0 && project.priceRange.max > project.priceRange.min ? (
                                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                                   <SarPrice amount={project.priceRange.min} />
@@ -982,7 +993,7 @@ export default function ProjectsPage() {
                                   rel={project.brochureUrl ? "noopener noreferrer" : undefined}
                                   download={!project.brochureUrl}
                                   title="تحميل البروفايل PDF"
-                                  className="p-2 rounded-lg bg-gray-100 hover:bg-[#111315] border border-gray-200 hover:border-[#CAA048] text-gray-700 hover:text-[#FDE36E] transition-colors cursor-pointer"
+                                  className="p-2 rounded-lg bg-gray-100 hover:bg-[#111315] border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] transition-colors cursor-pointer"
                                 >
                                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                                 </a>
@@ -994,7 +1005,7 @@ export default function ProjectsPage() {
                                 </Link>
                                 <Link
                                   href={`/projects/${project.slug}`}
-                                  className="py-1.5 px-3 rounded-lg bg-[#111315] hover:bg-[#CAA048] hover:text-[#111315] text-[#FDE36E] border border-[#CAA048]/40 hover:border-[#CAA048] text-xs font-bold transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+                                  className="py-1.5 px-3 rounded-lg bg-[#111315] hover:bg-[#C98A42] hover:text-[#111315] text-[#DA9A4E] border border-[#C98A42]/40 hover:border-[#C98A42] text-xs font-bold transition-colors shadow-sm cursor-pointer whitespace-nowrap"
                                 >
                                   تفاصيل
                                 </Link>
@@ -1018,7 +1029,7 @@ export default function ProjectsPage() {
                 exit={{ opacity: 0, y: 10 }}
                 className="text-center py-20 bg-gray-50 border border-gray-200 rounded-3xl"
               >
-                <Building className="w-12 h-12 text-[#8A6208]/40 mx-auto mb-4" aria-hidden="true" />
+                <Building className="w-12 h-12 text-[#945E24]/40 mx-auto mb-4" aria-hidden="true" />
                 <h3 className="text-base sm:text-lg font-bold text-brand-black mb-2 font-cairo">لم نجد مشاريع مطابقة</h3>
                 <p className="text-xs text-gray-600 mb-6 max-w-sm mx-auto leading-relaxed">
                   جرب تعديل خيارات التصفية أو تغيير كلمات البحث للعثور على النتائج المتاحة.
@@ -1026,7 +1037,7 @@ export default function ProjectsPage() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="py-2.5 px-6 rounded-xl bg-[#111315] hover:bg-[#CAA048] text-[#FDE36E] hover:text-[#111315] border border-[#CAA048]/30 text-xs font-bold transition-colors shadow-sm cursor-pointer"
+                  className="py-2.5 px-6 rounded-xl bg-[#111315] hover:bg-[#C98A42] text-[#DA9A4E] hover:text-[#111315] border border-[#C98A42]/30 text-xs font-bold transition-colors shadow-sm cursor-pointer"
                 >
                   إعادة تعيين كافة الفلاتر
                 </button>

@@ -234,10 +234,10 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
             type="button"
             data-hero-interactive="true"
             onClick={startDesktopPlayback}
-            className="pointer-events-auto flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#E6A821]/45 bg-black/78 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-[#FDE36E] hover:bg-black/88 active:scale-[0.98] font-cairo"
+            className="pointer-events-auto flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#C98A42]/45 bg-black/78 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-[#DA9A4E] hover:bg-black/88 active:scale-[0.98] font-cairo"
           >
             <span
-              className="flex size-7 items-center justify-center rounded-full border border-[#E6A821]/45 bg-[#E6A821]/18 text-[#FDE36E]"
+              className="flex size-7 items-center justify-center rounded-full border border-[#C98A42]/45 bg-[#C98A42]/18 text-[#DA9A4E]"
               aria-hidden="true"
             >
               <span className="text-sm leading-none">↓</span>

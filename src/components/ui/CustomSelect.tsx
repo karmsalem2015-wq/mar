@@ -114,12 +114,12 @@ export default function CustomSelect({
         aria-haspopup="listbox"
         aria-label={title}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full min-h-[44px] flex items-center justify-between bg-white border border-gray-200 hover:border-[#CAA048] rounded-xl px-4 py-3 text-sm text-[#111315] font-semibold shadow-sm focus:outline-none focus:border-[#CAA048] focus:ring-2 focus:ring-[#CAA048]/20 transition-[border-color,box-shadow] duration-200 cursor-pointer"
+        className="w-full min-h-[44px] flex items-center justify-between bg-white border border-gray-200 hover:border-[#C98A42] rounded-xl px-4 py-3 text-sm text-[#111315] font-semibold shadow-sm focus:outline-none focus:border-[#C98A42] focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,box-shadow] duration-200 cursor-pointer"
       >
         <span className="truncate">{activeOption.label}</span>
         <ChevronDown
           className={`w-4 h-4 text-gray-600 shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-[#8A6208]' : ''
+            isOpen ? 'rotate-180 text-[#945E24]' : ''
           }`}
           aria-hidden="true"
         />
@@ -154,10 +154,10 @@ export default function CustomSelect({
                       id={id + '-opt-' + opt.value}
                       role="option"
                       onClick={() => { onChange(opt.value); setIsOpen(false); }}
-                      className={'flex items-center justify-between px-4 py-3 text-xs sm:text-sm cursor-pointer transition-colors duration-200 ' + (isSelected ? 'bg-[#111315] text-[#CAA048] font-bold' : 'text-gray-700 hover:bg-[#FAF8F5] hover:text-[#111315]')}
+                      className={'flex items-center justify-between px-4 py-3 text-xs sm:text-sm cursor-pointer transition-colors duration-200 ' + (isSelected ? 'bg-[#111315] text-[#C98A42] font-bold' : 'text-gray-700 hover:bg-[#FAF8F5] hover:text-[#111315]')}
                     >
                       <span className="truncate">{opt.label}</span>
-                      {isSelected && <Check className="w-3.5 h-3.5 text-[#CAA048] shrink-0 ms-2" />}
+                      {isSelected && <Check className="w-3.5 h-3.5 text-[#C98A42] shrink-0 ms-2" />}
                     </li>
                   );
                 })}

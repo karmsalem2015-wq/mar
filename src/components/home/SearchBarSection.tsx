@@ -105,12 +105,12 @@ export default function SearchBarSection({
     >
       <form ref={formRef} onSubmit={handleSearch} className="relative w-full">
         {/* Fully rounded (pill) search bar container */}
-        <div className="p-2 sm:p-2.5 bg-white/95 backdrop-blur-md border border-gray-200/90 rounded-full shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#CAA048]/50 relative z-50 transition-colors duration-250">
-          <div className="w-full bg-[#EAEAEA] hover:bg-[#E5E5E5] focus-within:bg-white border border-gray-300/90 focus-within:border-[#CAA048] focus-within:ring-2 focus-within:ring-[#CAA048]/25 rounded-full p-1.5 sm:p-2 flex items-center justify-between gap-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.07)] transition-[background-color,border-color,box-shadow] duration-200">
+        <div className="p-2 sm:p-2.5 bg-white/95 backdrop-blur-md border border-gray-200/90 rounded-full shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#C98A42]/50 relative z-50 transition-colors duration-250">
+          <div className="w-full bg-[#EAEAEA] hover:bg-[#E5E5E5] focus-within:bg-white border border-gray-300/90 focus-within:border-[#C98A42] focus-within:ring-2 focus-within:ring-[#C98A42]/25 rounded-full p-1.5 sm:p-2 flex items-center justify-between gap-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.07)] transition-[background-color,border-color,box-shadow] duration-200">
             {/* Search Input */}
             <div className="flex-1 flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 min-w-0">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white shadow-xs border border-gray-200/80 flex items-center justify-center shrink-0">
-                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#945E24] shrink-0" aria-hidden="true" />
               </div>
               <input
                 id={`${idPrefix}hero-search-input`}
@@ -150,8 +150,8 @@ export default function SearchBarSection({
               onClick={() => setShowMobileFilters(!showMobileFilters)}
               className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border transition-[background-color,border-color,color,transform] duration-200 cursor-pointer shrink-0 ${
                 showMobileFilters
-                  ? 'bg-[#111315] text-[#FDE36E] border-[#CAA048] shadow-md scale-95'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-[#CAA048] hover:text-[#8A6208] shadow-xs'
+                  ? 'bg-[#111315] text-[#DA9A4E] border-[#C98A42] shadow-md scale-95'
+                  : 'bg-white text-gray-700 border-gray-300 hover:border-[#C98A42] hover:text-[#945E24] shadow-xs'
               }`}
               title={showMobileFilters ? "إغلاق التصفية" : "تصفية متقدمة"}
               aria-label={showMobileFilters ? "إغلاق التصفية" : "تصفية متقدمة"}
@@ -183,7 +183,7 @@ export default function SearchBarSection({
                   {/* City */}
                   <div className="space-y-1.5">
                     <label htmlFor={`${idPrefix}filter-city`} className="block text-xs font-bold text-gray-700 mb-2 flex items-center gap-1 font-cairo">
-                      <MapPin className="w-3.5 h-3.5 text-[#CAA048]" /> المدينة
+                      <MapPin className="w-3.5 h-3.5 text-[#C98A42]" /> المدينة
                     </label>
                     <CustomSelect
                       id={`${idPrefix}filter-city`}
@@ -197,7 +197,7 @@ export default function SearchBarSection({
                   {/* Type */}
                   <div className="space-y-1.5">
                     <label htmlFor={`${idPrefix}filter-type`} className="block text-xs font-bold text-gray-700 mb-2 flex items-center gap-1 font-cairo">
-                      <Building className="w-3.5 h-3.5 text-[#CAA048]" /> نوع العقار
+                      <Building className="w-3.5 h-3.5 text-[#C98A42]" /> نوع العقار
                     </label>
                     <CustomSelect
                       id={`${idPrefix}filter-type`}
@@ -211,7 +211,7 @@ export default function SearchBarSection({
                   {/* Rooms */}
                   <div className="space-y-1.5">
                     <label htmlFor={`${idPrefix}filter-rooms`} className="block text-xs font-bold text-gray-700 mb-2 flex items-center gap-1 font-cairo">
-                      <Layers className="w-3.5 h-3.5 text-[#CAA048]" /> عدد الغرف
+                      <Layers className="w-3.5 h-3.5 text-[#C98A42]" /> عدد الغرف
                     </label>
                     <CustomSelect
                       id={`${idPrefix}filter-rooms`}
@@ -225,7 +225,7 @@ export default function SearchBarSection({
                   {/* Max Price */}
                   <div className="space-y-1.5">
                     <label htmlFor={`${idPrefix}filter-price`} className="text-xs font-bold text-gray-700 mb-2 flex items-center gap-1 font-cairo">
-                      <SaudiRiyalSymbol className="w-3.5 h-3.5 text-[#8A6208]" /> السعر الأقصى
+                      <SaudiRiyalSymbol className="w-3.5 h-3.5 text-[#945E24]" /> السعر الأقصى
                     </label>
                     <CustomSelect
                       id={`${idPrefix}filter-price`}
@@ -260,7 +260,7 @@ export default function SearchBarSection({
                         setSelectedRooms('all');
                         setMaxPrice('all');
                       }}
-                      className="text-xs text-gray-500 hover:text-[#CAA048] transition-colors duration-200 underline cursor-pointer font-cairo min-h-[44px] px-2 flex items-center"
+                      className="text-xs text-gray-500 hover:text-[#C98A42] transition-colors duration-200 underline cursor-pointer font-cairo min-h-[44px] px-2 flex items-center"
                     >
                       إعادة تعيين الفلاتر
                     </button>

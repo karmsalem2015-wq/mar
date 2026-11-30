@@ -4,6 +4,11 @@ import React from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Handshake } from 'lucide-react';
+import {
+  LUXURY_EASE,
+  RevealEyebrow,
+  RevealTitle,
+} from '@/components/motion/LuxuryMotion';
 
 const PARTNERS = [
   { id: 1, src: '/1.png', alt: 'شركة الحالي للتطوير العقاري والمقاولات' },
@@ -33,15 +38,6 @@ export default function PartnersMarquee() {
     return () => observer.disconnect();
   }, []);
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.3, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   const MARQUEE_ITEMS = [...PARTNERS, ...PARTNERS, ...PARTNERS, ...PARTNERS];
 
   return (
@@ -50,40 +46,32 @@ export default function PartnersMarquee() {
       className="relative w-full overflow-x-clip py-12 sm:py-16 bg-white border-b border-gray-200/70 z-10"
     >
       <div className="relative mar-container z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 'some' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.04 } },
-          }}
-          className="flex flex-col items-center text-center mb-8 sm:mb-10"
-        >
-          <motion.span
-            variants={fadeUpVariants}
-            className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm mb-3.5"
-          >
-            <Handshake className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
-            <span>شركاء النجاح</span>
-          </motion.span>
-          <motion.h2
-            variants={fadeUpVariants}
-            className="mar-section-title font-bold leading-tight font-heading heading-engraved"
-          >
-            نعتز بثقتهم لبناء مستقبل واعد
-          </motion.h2>
+        <div className="flex flex-col items-center text-center mb-8 sm:mb-10">
+          <RevealEyebrow className="mb-3.5">
+            <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
+              <Handshake className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
+              <span>شركاء النجاح</span>
+            </span>
+          </RevealEyebrow>
+          <RevealTitle>
+            <h2 className="mar-section-title font-bold leading-tight font-heading heading-engraved">
+              نعتز بثقتهم لبناء مستقبل واعد
+            </h2>
+          </RevealTitle>
 
           <motion.div
-            variants={fadeUpVariants}
-            className="mt-4 flex items-center justify-center gap-2"
+            initial={shouldReduceMotion ? false : { scaleX: 0, opacity: 0 }}
+            whileInView={{ scaleX: 1, opacity: 1 }}
+            viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
+            transition={{ duration: shouldReduceMotion ? 0.05 : 0.7, delay: 0.16, ease: LUXURY_EASE }}
+            className="mt-4 flex items-center justify-center gap-2 origin-center"
             aria-hidden="true"
           >
-            <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#B28932]/50" />
-            <div className="w-2.5 h-2.5 rotate-45 border border-[#B28932]/60 bg-white shadow-xs" />
-            <div className="w-16 h-[1px] bg-gradient-to-l from-transparent to-[#B28932]/50" />
+            <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#B87B36]/55" />
+            <div className="w-2.5 h-2.5 rotate-45 border border-[#B87B36]/65 bg-white shadow-xs" />
+            <div className="w-16 h-[1px] bg-gradient-to-l from-transparent to-[#B87B36]/55" />
           </motion.div>
-        </motion.div>
+        </div>
 
         <div
           className="w-full relative overflow-x-auto scrollbar-none py-3 sm:py-4 select-none [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
@@ -98,7 +86,7 @@ export default function PartnersMarquee() {
               <div
                 key={`${partner.id}-marquee-${idx}`}
                 dir="rtl"
-                className="group relative flex items-center justify-center p-3 sm:p-4 bg-gray-50/70 border border-gray-200/80 hover:border-[#CAA048] rounded-2xl w-[170px] sm:w-[200px] md:w-[220px] h-[110px] sm:h-[125px] md:h-[136px] transition-[transform,border-color,box-shadow] duration-300 overflow-hidden shrink-0 shadow-sm hover:shadow-md hover:-translate-y-1"
+                className="group relative flex items-center justify-center p-3 sm:p-4 bg-gray-50/70 border border-gray-200/80 hover:border-[#C98A42] rounded-2xl w-[170px] sm:w-[200px] md:w-[220px] h-[110px] sm:h-[125px] md:h-[136px] transition-[transform,border-color,box-shadow] duration-300 overflow-hidden shrink-0 shadow-sm hover:shadow-md hover:-translate-y-1"
               >
                 <div className="relative w-full h-full bg-white rounded-xl p-2 sm:p-3 flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-transform duration-300 group-hover:scale-105">
                   <Image

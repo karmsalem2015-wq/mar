@@ -12,12 +12,12 @@ export default function NotFound() {
       dir="rtl"
     >
       <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#CAA048]/5 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#C98A42]/5 rounded-full blur-3xl pointer-events-none -z-10"
         aria-hidden="true"
       />
 
       <div className="relative z-10 text-center max-w-md mx-auto space-y-6">
-        <h1 className="text-7xl sm:text-9xl font-bold text-[#8A6208] font-mono tabular-nums" dir="ltr">
+        <h1 className="text-7xl sm:text-9xl font-bold text-[#945E24] font-mono tabular-nums" dir="ltr">
           404
         </h1>
 

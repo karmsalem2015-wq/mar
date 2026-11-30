@@ -48,7 +48,7 @@ function StoryAction({
   const content = (
     <>
       {action.kind === 'inquiry' ? (
-        <MessageCircle className="size-3.5 shrink-0 text-[#FDE36E]" aria-hidden="true" />
+        <MessageCircle className="size-3.5 shrink-0 text-[#DA9A4E]" aria-hidden="true" />
       ) : (
         <Building2 className="size-3.5 shrink-0" aria-hidden="true" />
       )}
@@ -89,13 +89,13 @@ function StoryCardBody({
   return (
     <>
       <div
-        className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E6A821] to-transparent opacity-85"
+        className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C98A42] to-transparent opacity-85"
         aria-hidden="true"
       />
 
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6A821]/35 bg-[#E6A821]/18 px-2.5 py-0.5 text-xs font-bold text-[#FDE36E] font-cairo">
-          <span className="size-1.5 rounded-full bg-[#E6A821]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C98A42]/35 bg-[#C98A42]/18 px-2.5 py-0.5 text-xs font-bold text-[#DA9A4E] font-cairo">
+          <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
           <span>{stop.eyebrow}</span>
         </span>
         <span className="font-mono text-xs font-bold tabular-nums text-white/75" dir="ltr">
@@ -125,7 +125,7 @@ function StoryCardBody({
       {stop.sceneNumber === '01' && !shouldReduceMotion && (
         <div className="mt-2 flex items-center gap-1.5 border-t border-white/15 pt-1.5 text-xs text-white/80 font-cairo">
           <span
-            className="flex size-4 shrink-0 items-center justify-center rounded-full border border-[#E6A821]/40 bg-[#E6A821]/20 text-[#FDE36E]"
+            className="flex size-4 shrink-0 items-center justify-center rounded-full border border-[#C98A42]/40 bg-[#C98A42]/20 text-[#DA9A4E]"
             aria-hidden="true"
           >
             <ArrowDown className="size-2.5 rotate-180" aria-hidden="true" />
@@ -480,6 +480,7 @@ export default function HeroMobileCinematicSection({
             alt="واجهة مشروع سكني من مار العقارية"
             fill
             priority
+            quality={95}
             sizes="100vw"
             data-pf-overlap-ok="true"
             className="object-cover"
@@ -555,9 +556,9 @@ export default function HeroMobileCinematicSection({
         />
 
         {!isVideoReady && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
-          <div className="absolute right-4 top-20 z-30 min-w-40 rounded-full border border-[#E6A821]/35 bg-[#111315]/90 px-3.5 py-1.5 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
+          <div className="absolute right-4 top-20 z-30 min-w-40 rounded-full border border-[#C98A42]/35 bg-[#111315]/90 px-3.5 py-1.5 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
             <div className="flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-[#E6A821]" aria-hidden="true" />
+              <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
               <span>جارٍ تحميل الجولة السينمائية…</span>
             </div>
           </div>
@@ -584,10 +585,10 @@ export default function HeroMobileCinematicSection({
                     type="button"
                     data-hero-interactive="true"
                     onClick={startPlayback}
-                    className="pointer-events-auto flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-[#E6A821]/45 bg-black/80 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md active:scale-[0.98] transition-transform duration-150 font-cairo"
+                    className="pointer-events-auto flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-[#C98A42]/45 bg-black/80 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md active:scale-[0.98] transition-transform duration-150 font-cairo"
                   >
                     <span
-                      className="flex size-6 items-center justify-center rounded-full border border-[#E6A821]/45 bg-[#E6A821]/18 text-[#FDE36E]"
+                      className="flex size-6 items-center justify-center rounded-full border border-[#C98A42]/45 bg-[#C98A42]/18 text-[#DA9A4E]"
                       aria-hidden="true"
                     >
                       <ArrowDown className="size-3 rotate-180" aria-hidden="true" />
@@ -644,7 +645,7 @@ export default function HeroMobileCinematicSection({
           >
             <div
               ref={progressBarRef}
-              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#CB841B] via-[#E6A821] to-[#FDE36E] will-change-transform"
+              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#B87B36] via-[#C98A42] to-[#DA9A4E] will-change-transform"
             />
           </div>
         )}

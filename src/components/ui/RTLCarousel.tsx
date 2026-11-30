@@ -271,7 +271,7 @@ export default function RTLCarousel({
           {/* Title and Badge */}
           <div className="flex items-center gap-3">
             {badgeText && (
-              <span className="py-1 px-3 text-xs font-bold text-[#CAA048] bg-[#CAA048]/10 border border-[#CAA048]/25 rounded-full font-cairo">
+              <span className="py-1 px-3 text-xs font-bold text-[#C98A42] bg-[#C98A42]/10 border border-[#C98A42]/25 rounded-full font-cairo">
                 {badgeText}
               </span>
             )}
@@ -287,7 +287,7 @@ export default function RTLCarousel({
             {/* Live Numeric Counter */}
             {showCounter && count > 0 && (
               <div className="px-3 py-1.5 rounded-xl bg-gray-100/90 border border-gray-200/80 text-xs font-mono font-bold text-gray-700 flex items-center gap-1">
-                <span className="text-[#CAA048]">
+                <span className="text-[#C98A42]">
                   {String(currentIndex + 1).padStart(2, '0')}
                 </span>
                 <span className="text-gray-400">/</span>
@@ -300,7 +300,7 @@ export default function RTLCarousel({
               <button
                 type="button"
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="p-2 rounded-xl bg-white border border-gray-200 hover:border-[#CAA048] text-gray-600 hover:text-[#CAA048] shadow-xs transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-600 hover:text-[#C98A42] shadow-xs transition-colors cursor-pointer"
                 title={isPlaying ? 'إيقاف التشغيل التلقائي' : 'تشغيل العرض التلقائي'}
                 aria-label={isPlaying ? 'إيقاف العرض التلقائي' : 'تشغيل العرض التلقائي'}
               >
@@ -318,7 +318,7 @@ export default function RTLCarousel({
                   disabled={!canScrollPrev}
                   aria-label="العنصر السابق"
                   title="السابق"
-                  className="p-2.5 rounded-xl bg-white border border-gray-200 hover:border-[#CAA048] text-gray-700 hover:text-[#CAA048] hover:bg-[#111315] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-95 min-w-[40px] min-h-[40px] flex items-center justify-center"
+                  className="p-2.5 rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#C98A42] hover:bg-[#111315] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-95 min-w-[40px] min-h-[40px] flex items-center justify-center"
                 >
                   <ChevronRight className="w-4 h-4 stroke-[2.5]" />
                 </button>
@@ -330,7 +330,7 @@ export default function RTLCarousel({
                   disabled={!canScrollNext}
                   aria-label="العنصر التالي"
                   title="التالي"
-                  className="p-2.5 rounded-xl bg-white border border-gray-200 hover:border-[#CAA048] text-gray-700 hover:text-[#CAA048] hover:bg-[#111315] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-95 min-w-[40px] min-h-[40px] flex items-center justify-center"
+                  className="p-2.5 rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#C98A42] hover:bg-[#111315] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-95 min-w-[40px] min-h-[40px] flex items-center justify-center"
                 >
                   <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
                 </button>
@@ -349,7 +349,7 @@ export default function RTLCarousel({
             onClick={handlePrev}
             disabled={!canScrollPrev}
             aria-label="السابق"
-            className="hidden lg:flex absolute top-1/2 -start-5 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 hover:bg-[#111315] text-[#111315] hover:text-[#E6A821] border border-gray-200 hover:border-[#E6A821] shadow-lg hover:shadow-xl items-center justify-center transition-all duration-300 cursor-pointer hover:scale-110 active:scale-95 disabled:opacity-0 disabled:pointer-events-none backdrop-blur-md"
+            className="hidden lg:flex absolute top-1/2 -start-5 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 hover:bg-[#111315] text-[#111315] hover:text-[#C98A42] border border-gray-200 hover:border-[#C98A42] shadow-lg hover:shadow-xl items-center justify-center transition-all duration-300 cursor-pointer hover:scale-110 active:scale-95 disabled:opacity-0 disabled:pointer-events-none backdrop-blur-md"
           >
             <ChevronRight className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -360,7 +360,7 @@ export default function RTLCarousel({
             onClick={handleNext}
             disabled={!canScrollNext}
             aria-label="التالي"
-            className="hidden lg:flex absolute top-1/2 -end-5 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 hover:bg-[#111315] text-[#111315] hover:text-[#E6A821] border border-gray-200 hover:border-[#E6A821] shadow-lg hover:shadow-xl items-center justify-center transition-all duration-300 cursor-pointer hover:scale-110 active:scale-95 disabled:opacity-0 disabled:pointer-events-none backdrop-blur-md"
+            className="hidden lg:flex absolute top-1/2 -end-5 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 hover:bg-[#111315] text-[#111315] hover:text-[#C98A42] border border-gray-200 hover:border-[#C98A42] shadow-lg hover:shadow-xl items-center justify-center transition-all duration-300 cursor-pointer hover:scale-110 active:scale-95 disabled:opacity-0 disabled:pointer-events-none backdrop-blur-md"
           >
             <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -420,8 +420,8 @@ export default function RTLCarousel({
                     }}
                     className={`block rounded-full transition-colors duration-300 ${
                       isActive
-                        ? 'h-2 w-7 bg-[#CAA048] shadow-xs'
-                        : 'size-2 bg-gray-300 group-hover:bg-[#CAA048]/50'
+                        ? 'h-2 w-7 bg-[#C98A42] shadow-xs'
+                        : 'size-2 bg-gray-300 group-hover:bg-[#C98A42]/50'
                     }`}
                   />
                 </button>

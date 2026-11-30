@@ -5,6 +5,13 @@ import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Compass } from 'lucide-react';
 import { Property } from '@/lib/mockData';
+import {
+  LUXURY_EASE,
+  RevealEyebrow,
+  RevealTitle,
+  RevealText,
+  SmoothNumber,
+} from '@/components/motion/LuxuryMotion';
 
 interface CitiesSectionProps {
   selectedCity: string;
@@ -22,15 +29,6 @@ export default function CitiesSection({
   isLoading = false,
 }: CitiesSectionProps) {
   const shouldReduceMotion = useReducedMotion();
-
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.3, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
 
   const getCityCount = (city: string) => {
     return cityCounts[city] ?? properties.filter((p) => p.location.city === city).length;
@@ -69,35 +67,24 @@ export default function CitiesSection({
   return (
     <div className="relative z-10 w-full bg-[#FAF8F5] mar-section-space md:border-t md:border-gray-200/80">
       <section className="mar-container">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 'some' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.04 } },
-          }}
-          className="flex flex-col items-center text-center mb-10 sm:mb-14"
-        >
-          <motion.div variants={fadeUpVariants} className="mb-3 sm:mb-4">
+        <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
+          <RevealEyebrow className="mb-3 sm:mb-4">
             <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
-              <Compass className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
+              <Compass className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>وجهاتنا الرئيسية</span>
             </span>
-          </motion.div>
-          <motion.h2
-            variants={fadeUpVariants}
-            className="mar-section-title font-bold text-brand-black mb-3.5 font-heading heading-engraved"
-          >
-            اختر وجهتك المفضلة في المملكة
-          </motion.h2>
-          <motion.p
-            variants={fadeUpVariants}
-            className="mar-section-lead text-gray-600 max-w-2xl sm:max-w-3xl mx-auto font-cairo leading-relaxed text-pretty"
-          >
-            نساعدك على امتلاك منزل أحلامك في أرقى أحياء المدن الرئيسية
-          </motion.p>
-        </motion.div>
+          </RevealEyebrow>
+          <RevealTitle accentLine="center" className="mb-3.5">
+            <h2 className="mar-section-title font-bold text-brand-black font-heading heading-engraved">
+              اختر وجهتك المفضلة في المملكة
+            </h2>
+          </RevealTitle>
+          <RevealText delay={0.18}>
+            <p className="mar-section-lead max-w-2xl sm:max-w-3xl mx-auto font-cairo text-pretty">
+              نساعدك على امتلاك منزل أحلامك في أرقى أحياء المدن الرئيسية
+            </p>
+          </RevealText>
+        </div>
 
         <div id="cities-destinations-grid" className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {CITIES.map((city) => {
@@ -106,46 +93,46 @@ export default function CitiesSection({
               <motion.button
                 type="button"
                 key={city.id}
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20, scale: shouldReduceMotion ? 1 : 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
                 transition={{
-                  duration: shouldReduceMotion ? 0.05 : 0.45,
+                  duration: shouldReduceMotion ? 0.05 : 0.58,
                   delay: shouldReduceMotion ? 0 : city.delay,
-                  ease: [0.22, 1, 0.36, 1],
+                  ease: LUXURY_EASE,
                 }}
                 aria-pressed={isSelected}
-                className={`group relative block w-full h-44 sm:h-56 md:h-72 rounded-2xl overflow-hidden bg-[#0E1116] border text-start cursor-pointer transition-[transform,border-color,box-shadow,opacity] duration-300 shadow-sm ${
+                className={`group relative block w-full h-44 sm:h-56 md:h-72 rounded-[1.5rem] overflow-hidden bg-[#0E1116] border text-start cursor-pointer transition-[transform,border-color,box-shadow,opacity] duration-400 shadow-[0_12px_32px_-12px_rgba(17,19,21,0.22)] ${
                   isSelected
-                    ? 'ring-2 ring-[#CAA048] border-[#CAA048] scale-[1.015] shadow-[0_12px_35px_rgba(202,160,72,0.25)] z-20'
+                    ? 'ring-2 ring-[#C98A42] border-[#C98A42] scale-[1.015] shadow-[0_16px_40px_rgba(201,138,66,0.28)] z-20'
                     : selectedCity !== 'all'
-                      ? 'opacity-50 scale-[0.98] border-gray-200'
-                      : 'border-gray-200/90 hover:border-[#CAA048] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)]'
+                      ? 'opacity-55 scale-[0.985] border-[#E6E0D4]'
+                      : 'border-[#E6E0D4] hover:-translate-y-1.5 hover:border-[#C98A42] hover:shadow-[0_22px_48px_-14px_rgba(17,19,21,0.3)]'
                 }`}
                 onClick={() => setSelectedCity(isSelected ? 'all' : city.id)}
               >
                 {isSelected && (
                   <span
-                    className="absolute top-3 end-3 z-30 bg-[#111315] text-[#FDE36E] border border-[#CAA048] p-1.5 rounded-full shadow-lg flex items-center justify-center"
+                    className="absolute top-3.5 end-3.5 z-30 bg-[#111315] text-[#DA9A4E] border border-[#C98A42] p-1.5 rounded-full shadow-lg flex items-center justify-center"
                     aria-hidden="true"
                   >
-                    <svg className="w-3.5 h-3.5 text-[#FDE36E] stroke-[3.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-3.5 h-3.5 text-[#DA9A4E] stroke-[3.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </span>
                 )}
 
                 <div
-                  className={`absolute inset-0 bg-[#CAA048]/10 transition-opacity duration-300 z-15 ${isSelected ? 'opacity-100' : 'opacity-0'}`}
+                  className={`absolute inset-0 bg-[#C98A42]/10 transition-opacity duration-300 z-15 ${isSelected ? 'opacity-100' : 'opacity-0'}`}
                   aria-hidden="true"
                 />
 
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/40 to-black/10 z-10"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B0E]/92 via-[#090B0E]/42 to-[#090B0E]/10 z-10"
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="pointer-events-none absolute inset-0 mar-card-img-zoom"
                   aria-hidden="true"
                 >
                   <Image
@@ -158,15 +145,17 @@ export default function CitiesSection({
                   />
                 </div>
 
-                <div className="absolute bottom-4 start-4 sm:bottom-6 sm:start-6 z-20 text-start">
-                  <h3 className="text-base sm:text-lg font-bold text-white mb-1 font-heading">{city.name}</h3>
-                  <p className="text-xs text-[#FDE36E] font-semibold font-cairo">{city.subtitle}</p>
+                <div className="absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-6 z-20 flex items-end justify-between gap-2 text-start">
+                  <div className="transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <h3 className="text-base sm:text-lg font-bold text-white mb-0.5 font-heading drop-shadow-sm">{city.name}</h3>
+                    <p className="text-xs text-[#DA9A4E] font-medium font-cairo">{city.subtitle}</p>
+                  </div>
                   {isLoading ? (
-                    <span className="inline-block h-3.5 w-16 rounded skeleton-luxury mt-1.5" />
+                    <span className="inline-block h-6 w-20 rounded-full skeleton-luxury" />
                   ) : (
-                    <p className="text-xs text-white/90 font-bold mt-1.5 font-cairo tabular-nums">
-                      {city.count} عقار متاح
-                    </p>
+                    <span className="mar-glass-badge px-3 py-1 rounded-full text-xs font-semibold font-cairo tabular-nums shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
+                      <SmoothNumber value={city.count} /> عقار متاح
+                    </span>
                   )}
                 </div>
               </motion.button>

@@ -61,11 +61,11 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
           onClick={() => setActiveTab('photos')}
           className={`flex min-h-[40px] items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
             activeTab === 'photos'
-              ? 'bg-[#111315] text-white border border-[#E6A821] shadow-md'
+              ? 'bg-[#111315] text-white border border-[#C98A42] shadow-md'
               : 'text-gray-700 hover:text-brand-black hover:bg-gray-100 border border-transparent'
           }`}
         >
-          <Camera className={`w-4 h-4 ${activeTab === 'photos' ? 'text-[#FDE36E]' : 'text-gray-600'}`} aria-hidden="true" />
+          <Camera className={`w-4 h-4 ${activeTab === 'photos' ? 'text-[#DA9A4E]' : 'text-gray-600'}`} aria-hidden="true" />
           <span>معرض الصور ({images.length})</span>
         </button>
 
@@ -75,11 +75,11 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
             onClick={() => setActiveTab('video')}
             className={`flex min-h-[40px] items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
               activeTab === 'video'
-                ? 'bg-[#111315] text-white border border-[#E6A821] shadow-md'
+                ? 'bg-[#111315] text-white border border-[#C98A42] shadow-md'
                 : 'text-gray-700 hover:text-brand-black hover:bg-gray-100 border border-transparent'
             }`}
           >
-            <Video className={`w-4 h-4 ${activeTab === 'video' ? 'text-[#FDE36E]' : 'text-gray-600'}`} aria-hidden="true" />
+            <Video className={`w-4 h-4 ${activeTab === 'video' ? 'text-[#DA9A4E]' : 'text-gray-600'}`} aria-hidden="true" />
             <span>فيديو العرض</span>
           </button>
         )}
@@ -90,11 +90,11 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
             onClick={() => setActiveTab('tour')}
             className={`flex min-h-[40px] items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
               activeTab === 'tour'
-                ? 'bg-[#111315] text-white border border-[#E6A821] shadow-md'
+                ? 'bg-[#111315] text-white border border-[#C98A42] shadow-md'
                 : 'text-gray-700 hover:text-brand-black hover:bg-gray-100 border border-transparent'
             }`}
           >
-            <Rotate3d className={`w-4 h-4 ${activeTab === 'tour' ? 'text-[#FDE36E]' : 'text-gray-600'}`} aria-hidden="true" />
+            <Rotate3d className={`w-4 h-4 ${activeTab === 'tour' ? 'text-[#DA9A4E]' : 'text-gray-600'}`} aria-hidden="true" />
             <span>جولة افتراضية 3D</span>
           </button>
         )}
@@ -163,7 +163,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
               type="button"
               onClick={handlePrevImage}
               aria-label="الصورة السابقة"
-              className="absolute top-1/2 -translate-y-1/2 start-4 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/95 hover:bg-[#111315] text-brand-black hover:text-[#FDE36E] border border-gray-200 hover:border-[#E6A821] shadow-lg transition-[background-color,color,border-color] duration-200 cursor-pointer z-20"
+              className="absolute top-1/2 -translate-y-1/2 start-4 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/95 hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42] shadow-lg transition-[background-color,color,border-color] duration-200 cursor-pointer z-20"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -171,7 +171,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
               type="button"
               onClick={handleNextImage}
               aria-label="الصورة التالية"
-              className="absolute top-1/2 -translate-y-1/2 end-4 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/95 hover:bg-[#111315] text-brand-black hover:text-[#FDE36E] border border-gray-200 hover:border-[#E6A821] shadow-lg transition-[background-color,color,border-color] duration-200 cursor-pointer z-20"
+              className="absolute top-1/2 -translate-y-1/2 end-4 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/95 hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42] shadow-lg transition-[background-color,color,border-color] duration-200 cursor-pointer z-20"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -181,7 +181,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
         {/* Image Counter & Optional Note Labels */}
         {activeTab === 'photos' && (
           <>
-            <div className="absolute bottom-4 left-4 bg-[#111315] px-3 py-1.5 rounded-lg border border-[#E6A821]/45 text-xs text-white font-bold z-20 font-mono tabular-nums shadow-sm" dir="ltr">
+            <div className="absolute bottom-4 left-4 bg-[#111315] px-3 py-1.5 rounded-lg border border-[#C98A42]/45 text-xs text-white font-bold z-20 font-mono tabular-nums shadow-sm" dir="ltr">
               {currentPhotoIndex + 1} / {images.length}
             </div>
             {badgeNote && (
@@ -204,7 +204,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
                 type="button"
                 onClick={() => setCurrentPhotoIndex(idx)}
                 className={`relative w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-[transform,border-color,opacity] duration-200 cursor-pointer ${
-                  isSelected ? 'border-[#E6A821] scale-105 shadow-md shadow-black/20' : 'border-gray-200 opacity-70 hover:opacity-100'
+                  isSelected ? 'border-[#C98A42] scale-105 shadow-md shadow-black/20' : 'border-gray-200 opacity-70 hover:opacity-100'
                 }`}
               >
                 <Image
@@ -231,10 +231,10 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
                 type="button"
                 onClick={() => setCurrentVideoIndex(idx)}
                 className={`relative w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-[transform,border-color,opacity] duration-200 cursor-pointer flex items-center justify-center bg-gray-100 ${
-                  isSelected ? 'border-[#E6A821] scale-105 shadow-md shadow-black/20' : 'border-gray-200 opacity-70 hover:opacity-100'
+                  isSelected ? 'border-[#C98A42] scale-105 shadow-md shadow-black/20' : 'border-gray-200 opacity-70 hover:opacity-100'
                 }`}
               >
-                <Video className="w-6 h-6 text-[#8A6208]" aria-hidden="true" />
+                <Video className="w-6 h-6 text-[#945E24]" aria-hidden="true" />
                 <span className="absolute bottom-1 right-1 bg-[#111315]/90 text-xs text-white px-1.5 py-0.5 rounded font-mono font-bold">
                   فيديو {idx + 1}
                 </span>

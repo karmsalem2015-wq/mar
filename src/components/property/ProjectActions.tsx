@@ -19,7 +19,7 @@ export function ProjectSidebarInquiry({ whatsappLink }: ProjectInquiryProps) {
         onClick={openInquiry}
         className="w-full min-h-[46px] py-3.5 text-xs sm:text-sm font-bold btn-mar-black rounded-full flex items-center justify-center gap-2 cursor-pointer font-cairo shadow-md"
       >
-        <Phone className="w-4 h-4 shrink-0 text-[#FDE36E]" aria-hidden="true" />
+        <Phone className="w-4 h-4 shrink-0 text-[#DA9A4E]" aria-hidden="true" />
         <span>حجز استشارة أو موعد زيارة</span>
       </button>
 

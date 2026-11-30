@@ -4,6 +4,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Star, Quote, ChevronRight, ChevronLeft } from 'lucide-react';
 import AvatarSvg from '@/components/common/AvatarSvg';
+import {
+  LUXURY_EASE,
+  RevealEyebrow,
+  RevealTitle,
+} from '@/components/motion/LuxuryMotion';
 
 const TESTIMONIALS = [
   {
@@ -125,15 +130,6 @@ export default function TestimonialsSection() {
     else if (distance < -minSwipeDistance) handlePrev();
   };
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.3, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   const cardVariants = {
     enter: (dir: number) => ({
       x: shouldReduceMotion ? 0 : dir > 0 ? -24 : 24,
@@ -144,13 +140,13 @@ export default function TestimonialsSection() {
       x: 0,
       opacity: 1,
       scale: 1,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.35, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: shouldReduceMotion ? 0.05 : 0.42, ease: LUXURY_EASE },
     },
     exit: (dir: number) => ({
       x: shouldReduceMotion ? 0 : dir > 0 ? 24 : -24,
       opacity: 0,
       scale: 0.985,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.22, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: shouldReduceMotion ? 0.05 : 0.24, ease: LUXURY_EASE },
     }),
   };
 
@@ -160,33 +156,29 @@ export default function TestimonialsSection() {
       className="relative w-full overflow-x-clip mar-section-space bg-[#F7F7F7] border-y border-gray-200/80 z-10"
     >
       <div className="relative mar-container z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 'some' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.04 } },
-          }}
-          className="flex flex-col items-center text-center mb-12 sm:mb-16"
-        >
-          <motion.div variants={fadeUpVariants} className="mb-3.5">
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <RevealEyebrow className="mb-3.5">
             <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
-              <Quote className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
+              <Quote className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>آراء عملائنا</span>
             </span>
-          </motion.div>
-          <motion.h2
-            variants={fadeUpVariants}
-            className="mar-section-title font-bold text-brand-black font-heading heading-engraved"
-          >
-            تجارب حقيقية لشركاء النجاح
-          </motion.h2>
-        </motion.div>
+          </RevealEyebrow>
+          <RevealTitle accentLine="center">
+            <h2 className="mar-section-title font-bold text-brand-black font-heading heading-engraved">
+              تجارب حقيقية لشركاء النجاح
+            </h2>
+          </RevealTitle>
+        </div>
 
-        <div className="relative max-w-4xl mx-auto px-2 sm:px-12">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.988 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
+          transition={{ duration: shouldReduceMotion ? 0.05 : 0.6, ease: LUXURY_EASE }}
+          className="relative max-w-4xl mx-auto px-2 sm:px-12"
+        >
           <div
-            className="relative bg-white border border-gray-200 rounded-[2rem] p-6 sm:p-10 md:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08),0_0_0_1px_rgba(202,160,72,0.3)] hover:border-[#CAA048] transition-[border-color,box-shadow] duration-300 overflow-hidden text-center min-h-[340px] sm:min-h-[320px] flex flex-col justify-between"
+            className="group relative mar-card-featured rounded-[2rem] p-6 sm:p-10 md:p-14 overflow-hidden text-center min-h-[340px] sm:min-h-[320px] flex flex-col justify-between"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
@@ -194,12 +186,12 @@ export default function TestimonialsSection() {
             onMouseLeave={() => setIsTestimonialHovered(false)}
           >
             <div
-              className="absolute top-0 start-0 end-0 h-1.5 bg-gradient-to-r from-transparent via-[#CAA048] to-transparent rounded-t-full"
+              className="mar-card-hairline absolute top-0 start-0 end-0 h-[3px] bg-gradient-to-r from-transparent via-[#C98A42]/90 to-transparent rounded-t-full"
               aria-hidden="true"
             />
 
             <div
-              className="absolute top-4 end-8 text-[#CAA048]/15 pointer-events-none select-none"
+              className="absolute top-4 end-8 text-[#C98A42]/14 pointer-events-none select-none"
               aria-hidden="true"
             >
               <Quote className="w-24 h-24 rotate-180" />
@@ -216,7 +208,7 @@ export default function TestimonialsSection() {
                 className="flex flex-col items-center justify-center flex-1"
               >
                 <div className="flex flex-col items-center gap-2.5 mb-4">
-                  <div className="relative w-16 h-16 rounded-full bg-gradient-to-b from-[#1c1d22] to-[#0d0e11] border-2 border-[#CAA048]/60 flex items-center justify-center shadow-md shadow-black/20 overflow-hidden">
+                  <div className="relative w-16 h-16 rounded-full bg-gradient-to-b from-[#1c1d22] to-[#0d0e11] border-2 border-[#C98A42]/70 ring-4 ring-[#FAF8F4] flex items-center justify-center shadow-md shadow-black/15 overflow-hidden">
                     <AvatarSvg
                       gender={TESTIMONIALS[currentTestimonialIndex].gender as 'male' | 'female'}
                       className="w-10 h-10"
@@ -226,19 +218,19 @@ export default function TestimonialsSection() {
                     <h3 className="text-base sm:text-lg font-bold text-brand-black font-heading">
                       {TESTIMONIALS[currentTestimonialIndex].author}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-600 font-medium mt-0.5 font-cairo">
+                    <p className="text-xs sm:text-sm mar-text-meta mt-0.5 font-cairo">
                       {TESTIMONIALS[currentTestimonialIndex].project}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex gap-1.5 text-[#8A6208] mb-5" aria-label={`تقييم ${TESTIMONIALS[currentTestimonialIndex].rating} من 5`}>
+                <div className="flex gap-1.5 text-[#945E24] mb-5" aria-label={`تقييم ${TESTIMONIALS[currentTestimonialIndex].rating} من 5`}>
                   {[...Array(TESTIMONIALS[currentTestimonialIndex].rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-[#CAA048] text-[#CAA048]" aria-hidden="true" />
+                    <Star key={i} className="w-4.5 h-4.5 fill-[#C98A42] text-[#C98A42]" aria-hidden="true" />
                   ))}
                 </div>
 
-                <p className="text-base md:text-lg text-brand-black leading-relaxed font-medium max-w-2xl px-2 font-cairo">
+                <p className="text-base md:text-lg text-[#2E333B] leading-[1.85] font-medium max-w-2xl px-2 font-cairo">
                   &ldquo;{TESTIMONIALS[currentTestimonialIndex].quote}&rdquo;
                 </p>
               </motion.div>
@@ -249,7 +241,7 @@ export default function TestimonialsSection() {
             <button
               type="button"
               onClick={handlePrev}
-              className="md:absolute md:top-1/2 md:-start-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#CAA048] text-gray-700 hover:text-[#FDE36E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
+              className="md:absolute md:top-1/2 md:-start-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
               aria-label="التقييم السابق"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
@@ -258,7 +250,7 @@ export default function TestimonialsSection() {
             <button
               type="button"
               onClick={handleNext}
-              className="md:absolute md:top-1/2 md:-end-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#CAA048] text-gray-700 hover:text-[#FDE36E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
+              className="md:absolute md:top-1/2 md:-end-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
               aria-label="التقييم التالي"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -274,14 +266,14 @@ export default function TestimonialsSection() {
                     key={t.id}
                     type="button"
                     onClick={() => goToIndex(idx)}
-                    className="group relative flex min-h-[28px] min-w-[28px] items-center justify-center cursor-pointer px-1 focus-visible:outline-2 focus-visible:outline-[#CAA048] rounded-full"
+                    className="group relative flex min-h-[28px] min-w-[28px] items-center justify-center cursor-pointer px-1 focus-visible:outline-2 focus-visible:outline-[#C98A42] rounded-full"
                     aria-label={`التقييم ${idx + 1}`}
                     aria-current={isActive ? 'true' : undefined}
                   >
                     <span
                       className={`block rounded-full transition-[width,background-color] duration-300 ${
                         isActive
-                          ? 'h-2.5 w-7 bg-[#CAA048] shadow-[0_2px_10px_rgba(202,160,72,0.45)]'
+                          ? 'h-2.5 w-7 bg-[#C98A42] shadow-[0_2px_10px_rgba(201,138,66,0.45)]'
                           : 'size-2.5 bg-gray-400 group-hover:bg-gray-600'
                       }`}
                     />
@@ -290,7 +282,7 @@ export default function TestimonialsSection() {
               })}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

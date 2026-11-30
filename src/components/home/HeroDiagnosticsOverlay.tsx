@@ -193,7 +193,7 @@ export default function HeroDiagnosticsOverlay() {
       className="fixed left-3 top-3 z-[99999] w-[310px] rounded-xl border border-white/20 bg-black/90 p-3 font-mono text-[11px] leading-5 text-white shadow-2xl backdrop-blur-md"
     >
       <div className="mb-2 flex items-center justify-between gap-2 border-b border-white/10 pb-2">
-        <strong className="text-[#FDE36E]">MAR HERO PROFILER</strong>
+        <strong className="text-[#DA9A4E]">MAR HERO PROFILER</strong>
         <span>{metrics.width}×{metrics.height}</span>
       </div>
       <div>Diagnosis: <strong>{diagnosis}</strong></div>

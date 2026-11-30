@@ -16,6 +16,12 @@ import { SarPrice } from '@/components/ui/SaudiRiyalSymbol';
 import { getPropertyFeatureMeta, normalizePropertyFeatures } from '@/lib/propertyFeatures';
 import { useInquiryStore } from '@/store/useInquiryStore';
 import {
+  LUXURY_EASE,
+  RevealEyebrow,
+  RevealTitle,
+  RevealText,
+} from '@/components/motion/LuxuryMotion';
+import {
   Search,
   MapPin,
   Building2,
@@ -62,12 +68,22 @@ const DetailedPropertyCard = ({ property, openInquiry, index = 0 }: { property: 
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
       transition={{ duration: 0.42, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col lg:flex-row bg-white border border-gray-200/90 rounded-3xl overflow-hidden shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-[#CAA048] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08),0_0_0_1px_rgba(202,160,72,0.4)] font-cairo"
+      className="group relative flex flex-col lg:flex-row mar-card-featured rounded-[1.75rem] overflow-hidden transition-[border-color,box-shadow] duration-300 font-cairo"
     >
+      <div
+        className="mar-card-hairline absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C98A42]/90 to-transparent z-20"
+        aria-hidden="true"
+      />
+
       {/* Image Block */}
-      <div className="relative w-full lg:w-[35%] aspect-[16/10] lg:aspect-auto min-h-[240px] overflow-hidden bg-[#14171D]">
+      <div className="relative w-full lg:w-[35%] aspect-[16/10] lg:aspect-auto lg:min-h-[280px] overflow-hidden bg-[#14171D]">
+        <div
+          data-pf-overlap-ok="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/70 via-[#0B0D10]/14 to-transparent z-10"
+          aria-hidden="true"
+        />
         <Image
           src={displayImage}
           alt={property.title}
@@ -77,81 +93,99 @@ const DetailedPropertyCard = ({ property, openInquiry, index = 0 }: { property: 
           data-pf-overlap-ok="true"
           className="object-cover transition-transform duration-700 group-hover:scale-105 z-0"
         />
-        <div className="absolute top-4 start-4 z-20">
-          <span className="px-3 py-1 text-xs font-bold text-white bg-status-available rounded-full shadow-sm font-cairo">
-            {property.status === 'available' ? 'متاح للبيع' : property.status === 'sold' ? 'مباع' : property.status === 'reserved' ? 'محجوز' : property.status === 'coming_soon' ? 'قريباً' : 'غير محدد'}
-          </span>
-        </div>
+        {property.status && ['available', 'sold', 'reserved', 'coming_soon'].includes(property.status) ? (
+          <div className="absolute top-4 start-4 z-20">
+            <span className="mar-glass-badge inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full shadow-sm font-cairo">
+              <span
+                className={`size-1.5 rounded-full ${
+                  property.status === 'available'
+                    ? 'bg-emerald-400'
+                    : property.status === 'sold'
+                      ? 'bg-rose-400'
+                      : property.status === 'reserved'
+                        ? 'bg-[#DA9A4E]'
+                        : 'bg-[#DA9A4E]'
+                }`}
+                aria-hidden="true"
+              />
+              <span>
+                {property.status === 'available' ? 'متاح للبيع' : property.status === 'sold' ? 'مباع' : property.status === 'reserved' ? 'محجوز' : 'قريباً'}
+              </span>
+            </span>
+          </div>
+        ) : null}
         {!hasRealImage && (
           <div className="absolute top-4 end-4 z-20">
-            <span className="px-2.5 py-1 text-xs font-bold text-white bg-[#111315] rounded-full font-cairo">صورة توضيحية</span>
+            <span className="mar-glass-badge px-2.5 py-1 text-xs font-medium text-white/90 rounded-full font-cairo">صورة توضيحية</span>
           </div>
         )}
       </div>
 
       {/* Info Block */}
-      <div className="flex-1 p-6 sm:p-8 flex flex-col text-right justify-between">
+      <div className="flex-1 p-4 sm:p-6 md:p-8 flex flex-col text-right justify-between">
         <div>
-          <div className="flex flex-wrap justify-between items-start gap-4 mb-3">
+          <div className="flex flex-wrap justify-between items-start gap-3 sm:gap-4 mb-2.5">
             <div>
-              <div className="flex items-center gap-1.5 mb-1.5 text-xs text-gray-600">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CAA048]" aria-hidden="true" />
-                <span>{property.project.name}</span>
+              <div className="flex items-center gap-1.5 mb-1.5 min-w-0 text-[12px] font-medium text-[#646B78]">
+                <Building2 className="w-3.5 h-3.5 text-[#945E24]/85 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span className="truncate">{property.project.name}</span>
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-brand-black leading-tight font-almarai group-hover:text-[#8A6208] transition-colors">
+              <h3 className="text-base sm:text-lg font-bold text-[#111315] leading-tight font-almarai group-hover:text-[#945E24] transition-colors">
                 {property.title}
               </h3>
             </div>
             <div className="text-right lg:text-left">
-              <span className="text-xs text-gray-600 block mb-0.5 font-cairo">السعر الإجمالي</span>
-              <span className="text-lg sm:text-xl font-bold text-[#8A6208] font-almarai">
-                <SarPrice amount={property.pricing.price} />
+              <span className="text-xs mar-text-meta block mb-0.5 font-cairo">السعر الإجمالي</span>
+              <span className="text-lg sm:text-xl font-bold text-[#111315] font-almarai">
+                <SarPrice amount={property.pricing.price} symbolClassName="text-[#945E24]" />
               </span>
               {property.pricing.pricePerMeter > 0 && (
-                <span className="block text-xs text-gray-600 mt-0.5 font-mono tabular-nums">
-                  (<SarPrice amount={property.pricing.pricePerMeter} suffix="/ م²" />)
+                <span className="block text-xs mar-text-meta mt-0.5 font-mono tabular-nums">
+                  (<SarPrice amount={property.pricing.pricePerMeter} suffix="/ م²" symbolClassName="text-[#945E24]" />)
                 </span>
               )}
             </div>
           </div>
 
           {/* Location */}
-          <div className="flex items-center gap-1.5 text-xs text-gray-600 mb-4">
-            <MapPin className="w-3.5 h-3.5 text-[#8A6208] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 text-[13px] sm:text-sm mar-text-meta mb-3">
+            <MapPin className="w-3.5 h-3.5 text-[#945E24] shrink-0" aria-hidden="true" />
             <span>{property.location.address}</span>
           </div>
 
           {/* Description */}
-          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-5 line-clamp-2 font-cairo">
-            {property.description}
-          </p>
+          {property.description?.trim() ? (
+            <p className="text-[15px] sm:text-base mar-text-body leading-[1.72] mb-4 line-clamp-2 font-cairo">
+              {property.description}
+            </p>
+          ) : null}
 
           {/* Specifications Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-3 rounded-2xl bg-gray-50 border border-gray-100 mb-5 text-xs text-gray-700 text-center">
-            <div className="flex flex-col items-center justify-center gap-1">
-              <span className="text-xs text-gray-600">المساحة</span>
-              <div className="flex items-center gap-1 font-bold text-brand-black font-mono tabular-nums">
-                <Ruler className="w-3.5 h-3.5 text-[#8A6208]" aria-hidden="true" />
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8E0D1] p-3.5 rounded-2xl mar-spec-tray mb-5 text-xs text-center">
+            <div className="flex flex-col items-center justify-center gap-1 py-1 sm:py-0">
+              <span className="text-xs mar-text-meta">المساحة</span>
+              <div className="flex items-center gap-1 font-bold text-[#111315] font-mono tabular-nums">
+                <Ruler className="w-3.5 h-3.5 text-[#945E24]" strokeWidth={1.75} aria-hidden="true" />
                 <span>{formatArea(property.specs.area)}</span>
               </div>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 border-s sm:border-s-0 sm:border-x border-gray-200">
-              <span className="text-xs text-gray-600">الغرف</span>
-              <div className="flex items-center gap-1 font-bold text-brand-black font-mono tabular-nums">
-                <Bed className="w-3.5 h-3.5 text-[#8A6208]" aria-hidden="true" />
+            <div className="flex flex-col items-center justify-center gap-1 py-1 sm:py-0">
+              <span className="text-xs mar-text-meta">الغرف</span>
+              <div className="flex items-center gap-1 font-bold text-[#111315] font-mono tabular-nums">
+                <Bed className="w-3.5 h-3.5 text-[#945E24]" strokeWidth={1.75} aria-hidden="true" />
                 <span>{property.specs.bedrooms}</span>
               </div>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 border-s border-gray-200">
-              <span className="text-xs text-gray-600">الحمامات</span>
-              <div className="flex items-center gap-1 font-bold text-brand-black font-mono tabular-nums">
-                <Bath className="w-3.5 h-3.5 text-[#8A6208]" aria-hidden="true" />
+            <div className="flex flex-col items-center justify-center gap-1 py-1 sm:py-0">
+              <span className="text-xs mar-text-meta">الحمامات</span>
+              <div className="flex items-center gap-1 font-bold text-[#111315] font-mono tabular-nums">
+                <Bath className="w-3.5 h-3.5 text-[#945E24]" strokeWidth={1.75} aria-hidden="true" />
                 <span>{property.specs.bathrooms}</span>
               </div>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 border-s border-gray-200">
-              <span className="text-xs text-gray-600">الفئة</span>
-              <span className="font-bold text-[#8A6208] font-cairo">{typeLabel}</span>
+            <div className="flex flex-col items-center justify-center gap-1 py-1 sm:py-0">
+              <span className="text-xs mar-text-meta">الفئة</span>
+              <span className="font-bold text-[#945E24] font-cairo">{typeLabel}</span>
             </div>
           </div>
 
@@ -160,15 +194,15 @@ const DetailedPropertyCard = ({ property, openInquiry, index = 0 }: { property: 
             const normalizedFeatures = normalizePropertyFeatures(property.specs.features).slice(0, 4);
             if (normalizedFeatures.length === 0) return null;
             return (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 items-stretch mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-4 auto-rows-fr gap-2 items-stretch mb-6">
                 {normalizedFeatures.map((feat) => {
                   const { label, icon: FeatureIcon } = getPropertyFeatureMeta(feat);
                   return (
                     <span
                       key={feat}
-                      className="flex w-full h-full min-h-[38px] items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-[#111315] border border-white/20 rounded-xl font-cairo shadow-xs text-center"
+                      className="flex w-full h-full min-h-[38px] items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#2E333B] mar-spec-tray rounded-xl font-cairo text-center"
                     >
-                      <FeatureIcon className="w-3.5 h-3.5 shrink-0 text-[#FDE36E]" strokeWidth={1.8} aria-hidden="true" />
+                      <FeatureIcon className="w-3.5 h-3.5 shrink-0 text-[#945E24]" strokeWidth={1.75} aria-hidden="true" />
                       <span>{label}</span>
                     </span>
                   );
@@ -179,7 +213,7 @@ const DetailedPropertyCard = ({ property, openInquiry, index = 0 }: { property: 
         </div>
 
         {/* Footer Actions */}
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-4 border-t border-gray-100 mt-auto">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-4 border-t border-[#EFE9DC] mt-auto">
           <button
             type="button"
             onClick={openInquiry}
@@ -200,16 +234,16 @@ const DetailedPropertyCard = ({ property, openInquiry, index = 0 }: { property: 
 
           <a
             href="tel:+966568526666"
-            className="min-h-[42px] py-2.5 px-4 text-xs font-bold bg-gray-100 hover:bg-[#111315] hover:text-[#FDE36E] text-brand-black border border-gray-200 hover:border-[#CAA048] rounded-xl transition-colors flex items-center justify-center gap-1.5 font-almarai"
+            className="min-h-[42px] py-2.5 px-4 text-xs font-bold bg-gray-100 hover:bg-[#111315] hover:text-[#DA9A4E] text-brand-black border border-gray-200 hover:border-[#C98A42] rounded-xl transition-colors flex items-center justify-center gap-1.5 font-almarai"
           >
-            <Phone className="w-4 h-4 text-[#8A6208]" aria-hidden="true" />
+            <Phone className="w-4 h-4 text-[#945E24]" aria-hidden="true" />
             <span>اتصال</span>
           </a>
 
           <Link
             href={`/property/${property.slug}`}
             prefetch={false}
-            className="col-span-2 sm:col-span-1 sm:ms-auto w-full sm:w-auto min-h-[42px] py-2.5 px-3 text-xs font-bold text-gray-700 hover:text-[#8A6208] transition-colors flex items-center justify-center gap-1 font-almarai"
+            className="col-span-2 sm:col-span-1 sm:ms-auto w-full sm:w-auto min-h-[42px] py-2.5 px-3 text-xs font-bold text-gray-700 hover:text-[#945E24] transition-colors flex items-center justify-center gap-1 font-almarai"
           >
             <span>عرض التفاصيل</span>
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -598,45 +632,38 @@ export default function PropertiesPage() {
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/72 via-black/48 to-black/80" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,rgba(0,0,0,0.45)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,10,14,0.56)_0%,rgba(8,10,14,0.35)_55%,rgba(8,10,14,0.68)_100%)]" />
         </div>
 
         <div className="relative z-10 mar-container text-center flex flex-col items-center justify-center">
-          <motion.span
-            initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-bold text-white bg-black/65 border border-[#CAA048]/45 rounded-full font-cairo shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-sm mb-5"
-          >
-            <Building2 className="w-4 h-4 text-[#FDE36E] shrink-0" aria-hidden="true" />
-            <span>محفظة مار العقارية الحصرية</span>
-          </motion.span>
-
-          <motion.h1
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            className="mar-page-title font-bold font-heading mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] text-center"
-          >
-            <span className="block text-white">استكشف الوحدات</span>
-            <span className="block text-[#FDE36E] drop-shadow-md font-bold mt-1 sm:mt-2">
-              العقارية الفاخرة
+          <RevealEyebrow immediate delay={0.02} className="mb-5">
+            <span className="inline-flex items-center gap-2 py-2 px-5 text-xs sm:text-sm font-bold text-white bg-black/65 border border-[#C98A42]/45 rounded-full font-cairo shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+              <Building2 className="w-4 h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
+              <span>محفظة مار العقارية الحصرية</span>
             </span>
-          </motion.h1>
+          </RevealEyebrow>
 
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="text-sm sm:text-base md:text-lg text-white/95 leading-relaxed mb-9 max-w-2xl sm:max-w-3xl mx-auto text-center font-cairo text-pretty drop-shadow-md"
-          >
-            مجموعتنا الفريدة من الوحدات السكنية الفاخرة المصممة خصيصاً لتلبي تطلعاتكم في العيش الراقي، بمواقع استراتيجية وتشطيبات عالمية الجودة.
-          </motion.p>
+          <h1 className="mar-page-title font-bold font-heading mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] text-center">
+            <RevealTitle immediate delay={0.08}>
+              <span className="block text-white">استكشف الوحدات</span>
+            </RevealTitle>
+            <RevealTitle immediate delay={0.2}>
+              <span className="block text-[#DA9A4E] drop-shadow-md font-bold mt-1 sm:mt-2">
+                العقارية الفاخرة
+              </span>
+            </RevealTitle>
+          </h1>
+
+          <RevealText immediate delay={0.28}>
+            <p className="text-sm sm:text-base md:text-lg text-[#E2E6EE] font-medium leading-[1.8] mb-9 max-w-2xl sm:max-w-3xl mx-auto text-center font-cairo text-pretty drop-shadow-sm">
+              مجموعتنا الفريدة من الوحدات السكنية الفاخرة المصممة خصيصاً لتلبي تطلعاتكم في العيش الراقي، بمواقع استراتيجية وتشطيبات عالمية الجودة.
+            </p>
+          </RevealText>
 
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.54, delay: 0.36, ease: LUXURY_EASE }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md sm:max-w-none"
           >
             <button
@@ -650,9 +677,9 @@ export default function PropertiesPage() {
 
             <a
               href="#properties-listings-section"
-              className="w-full sm:w-auto min-h-[46px] py-3.5 px-8 text-xs sm:text-sm font-bold bg-black/55 hover:bg-black/80 text-white border border-white/25 hover:border-[#CAA048] rounded-full flex items-center justify-center gap-2.5 transition-[background-color,border-color] duration-200 backdrop-blur-sm font-cairo text-center shadow-lg"
+              className="w-full sm:w-auto min-h-[46px] py-3.5 px-8 text-xs sm:text-sm font-bold bg-black/55 hover:bg-black/80 text-white border border-white/25 hover:border-[#C98A42] rounded-full flex items-center justify-center gap-2.5 transition-[background-color,border-color] duration-200 backdrop-blur-sm font-cairo text-center shadow-lg"
             >
-              <Compass className="w-4 h-4 shrink-0 text-[#FDE36E]" aria-hidden="true" />
+              <Compass className="w-4 h-4 shrink-0 text-[#DA9A4E]" aria-hidden="true" />
               <span>تصفح كافة الوحدات</span>
             </a>
           </motion.div>
@@ -663,7 +690,7 @@ export default function PropertiesPage() {
               <span>وحدات حصرية جاهزة للتسليم</span>
             </div>
             <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 border border-white/15 backdrop-blur-sm">
-              <span className="size-1.5 rounded-full bg-[#FDE36E]" aria-hidden="true" />
+              <span className="size-1.5 rounded-full bg-[#DA9A4E]" aria-hidden="true" />
               <span>مرخصة عبر منصة فال وإتمام</span>
             </div>
             <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 border border-white/15 backdrop-blur-sm">
@@ -678,7 +705,7 @@ export default function PropertiesPage() {
         <motion.section
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="w-full bg-white border border-gray-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm mb-10"
         >
@@ -693,7 +720,7 @@ export default function PropertiesPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="ابحث باسم الوحدة، الحي، أو المشروع..."
-                    className="w-full min-h-[44px] bg-gray-50 border border-gray-200 hover:border-[#CAA048]/50 focus:border-[#CAA048] focus:bg-white rounded-xl ps-12 pe-4 py-3 text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#CAA048]/20 transition-[border-color,background-color] duration-200 font-cairo"
+                    className="w-full min-h-[44px] bg-gray-50 border border-gray-200 hover:border-[#C98A42]/50 focus:border-[#C98A42] focus:bg-white rounded-xl ps-12 pe-4 py-3 text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,background-color] duration-200 font-cairo"
                   />
                   <Search className="w-5 h-5 text-gray-600 absolute top-1/2 start-4 -translate-y-1/2" aria-hidden="true" />
                 </div>
@@ -820,14 +847,14 @@ export default function PropertiesPage() {
                               type="button"
                               onClick={() => handleToggleAmenity(amenity)}
                               className={`px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-colors duration-200 flex items-center gap-1.5 font-cairo ${isSelected
-                                  ? 'bg-[#111315] border-[#CAA048] text-[#FDE36E] font-bold shadow-sm ring-1 ring-[#CAA048]/30'
-                                  : 'bg-white border-gray-200 text-gray-700 hover:border-[#CAA048] hover:text-[#111315]'
+                                  ? 'bg-[#111315] border-[#C98A42] text-[#DA9A4E] font-bold shadow-sm ring-1 ring-[#C98A42]/30'
+                                  : 'bg-white border-gray-200 text-gray-700 hover:border-[#C98A42] hover:text-[#111315]'
                                 }`}
                             >
                               {isSelected ? (
-                                <Check className="w-3.5 h-3.5 text-[#FDE36E]" aria-hidden="true" />
+                                <Check className="w-3.5 h-3.5 text-[#DA9A4E]" aria-hidden="true" />
                               ) : (
-                                <AmenityIcon className="w-3.5 h-3.5 text-[#8A6208]" strokeWidth={1.8} aria-hidden="true" />
+                                <AmenityIcon className="w-3.5 h-3.5 text-[#945E24]" strokeWidth={1.8} aria-hidden="true" />
                               )}
                               <span>{label}</span>
                             </button>
@@ -849,8 +876,8 @@ export default function PropertiesPage() {
                   type="button"
                   onClick={() => setShowAdvanced(!showAdvanced)}
                   className={`px-4 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors duration-200 font-cairo ${showAdvanced
-                    ? 'bg-[#111315] border-[#CAA048] text-[#CAA048]'
-                    : 'bg-white border-gray-200 text-gray-600 hover:border-[#CAA048] hover:text-[#111315]'
+                    ? 'bg-[#111315] border-[#C98A42] text-[#C98A42]'
+                    : 'bg-white border-gray-200 text-gray-600 hover:border-[#C98A42] hover:text-[#111315]'
                     }`}
                 >
                   <Filter className="w-4 h-4" />
@@ -871,7 +898,7 @@ export default function PropertiesPage() {
 
               {/* Status Results Count */}
               <div className="text-xs sm:text-sm text-gray-600 font-cairo tabular-nums">
-                تم العثور على <strong className="text-[#8A6208] font-mono text-sm font-bold">{filteredProperties.length}</strong> وحدة مطروحة
+                تم العثور على <strong className="text-[#945E24] font-mono text-sm font-bold">{filteredProperties.length}</strong> وحدة مطروحة
               </div>
             </div>
           </div>
@@ -880,7 +907,7 @@ export default function PropertiesPage() {
         {/* Display modes switcher row */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <h2 className="mar-section-title font-bold text-brand-black font-heading flex items-center gap-2">
-            <Building className="w-5 h-5 text-[#8A6208]" aria-hidden="true" />
+            <Building className="w-5 h-5 text-[#945E24]" aria-hidden="true" />
             <span>قائمة الوحدات المتاحة</span>
           </h2>
 
@@ -893,7 +920,7 @@ export default function PropertiesPage() {
               title="عرض كروت العقارات"
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg transition-colors duration-200 cursor-pointer flex items-center justify-center ${
                 viewMode === 'grid'
-                  ? 'bg-[#111315] text-[#FDE36E] border border-[#CAA048] shadow-xs'
+                  ? 'bg-[#111315] text-[#DA9A4E] border border-[#C98A42] shadow-xs'
                   : 'text-gray-700 hover:text-[#111315]'
               }`}
             >
@@ -907,7 +934,7 @@ export default function PropertiesPage() {
               title="عرض الكروت التفصيلية"
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg transition-colors duration-200 cursor-pointer flex items-center justify-center ${
                 viewMode === 'detailed'
-                  ? 'bg-[#111315] text-[#FDE36E] border border-[#CAA048] shadow-xs'
+                  ? 'bg-[#111315] text-[#DA9A4E] border border-[#C98A42] shadow-xs'
                   : 'text-gray-700 hover:text-[#111315]'
               }`}
             >
@@ -921,7 +948,7 @@ export default function PropertiesPage() {
               title="عرض تصفح الكاروسل"
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg transition-colors duration-200 cursor-pointer flex items-center justify-center ${
                 viewMode === 'carousel'
-                  ? 'bg-[#111315] text-[#FDE36E] border border-[#CAA048] shadow-xs'
+                  ? 'bg-[#111315] text-[#DA9A4E] border border-[#C98A42] shadow-xs'
                   : 'text-gray-700 hover:text-[#111315]'
               }`}
             >
@@ -935,7 +962,7 @@ export default function PropertiesPage() {
               title="عرض جدول التفاصيل"
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg transition-colors duration-200 cursor-pointer flex items-center justify-center ${
                 viewMode === 'table'
-                  ? 'bg-[#111315] text-[#FDE36E] border border-[#CAA048] shadow-xs'
+                  ? 'bg-[#111315] text-[#DA9A4E] border border-[#C98A42] shadow-xs'
                   : 'text-gray-700 hover:text-[#111315]'
               }`}
             >
@@ -1070,7 +1097,7 @@ export default function PropertiesPage() {
                           else if (property.type === 'duplex') typeLabel = 'دوبلكس';
 
                           return (
-                            <tr key={property.id} className="odd:bg-white even:bg-gray-50/50 hover:bg-[#CAA048]/[0.05] transition-colors border-b border-gray-100 last:border-b-0">
+                            <tr key={property.id} className="odd:bg-white even:bg-gray-50/50 hover:bg-[#C98A42]/[0.05] transition-colors border-b border-gray-100 last:border-b-0">
                               {/* Image */}
                               <td className="py-2.5 px-4 border-x border-gray-100 first:border-s-0 last:border-e-0 text-right">
                                 <div className="relative w-14 h-10 rounded-lg overflow-hidden border border-gray-200 shadow-xs shrink-0">
@@ -1092,7 +1119,7 @@ export default function PropertiesPage() {
 
                               {/* Type */}
                               <td className="py-2.5 px-4 border-x border-gray-100 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
-                                <span className="inline-block py-0.5 px-2.5 text-xs font-bold text-[#111315] bg-white border border-[#CAA048]/50 rounded-full font-cairo">
+                                <span className="inline-block py-0.5 px-2.5 text-xs font-bold text-[#111315] bg-white border border-[#C98A42]/50 rounded-full font-cairo">
                                   {typeLabel}
                                 </span>
                               </td>
@@ -1113,7 +1140,7 @@ export default function PropertiesPage() {
                               </td>
 
                               {/* Price */}
-                              <td className="py-2.5 px-4 font-bold text-[#8A6208] font-cairo border-x border-gray-100 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
+                              <td className="py-2.5 px-4 font-bold text-[#945E24] font-cairo border-x border-gray-100 first:border-s-0 last:border-e-0 text-right whitespace-nowrap">
                                 <SarPrice amount={property.pricing.price} />
                               </td>
 
@@ -1121,7 +1148,7 @@ export default function PropertiesPage() {
                               <td className="py-2.5 px-4 text-center border-x border-gray-100 first:border-s-0 last:border-e-0">
                                 <Link
                                   href={`/property/${property.slug}`}
-                                  className="py-1 px-4 text-xs font-bold bg-[#111315] hover:bg-[#CAA048] hover:text-[#111315] text-white border border-[#CAA048]/30 rounded-lg inline-block font-cairo whitespace-nowrap text-center transition-colors"
+                                  className="py-1 px-4 text-xs font-bold bg-[#111315] hover:bg-[#C98A42] hover:text-[#111315] text-white border border-[#C98A42]/30 rounded-lg inline-block font-cairo whitespace-nowrap text-center transition-colors"
                                 >
                                   التفاصيل
                                 </Link>
@@ -1151,7 +1178,7 @@ export default function PropertiesPage() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="py-2.5 px-6 text-xs font-bold bg-[#111315] hover:bg-[#CAA048] hover:text-[#111315] text-white border border-[#CAA048]/40 rounded-xl flex items-center justify-center gap-1.5 mx-auto cursor-pointer transition-colors shadow-sm"
+                className="py-2.5 px-6 text-xs font-bold bg-[#111315] hover:bg-[#C98A42] hover:text-[#111315] text-white border border-[#C98A42]/40 rounded-xl flex items-center justify-center gap-1.5 mx-auto cursor-pointer transition-colors shadow-sm"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>إعادة تعيين لوحة الفلاتر</span>

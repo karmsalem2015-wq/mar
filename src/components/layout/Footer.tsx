@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  ArrowUp,
   Clock,
   Instagram,
   Mail,
@@ -34,16 +33,6 @@ interface FooterProps {
 }
 
 export default function Footer({ settings }: FooterProps) {
-  const scrollToTop = () => {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(
-        new CustomEvent('mar:scroll-to', {
-          detail: { target: 0, immediate: false },
-        }),
-      );
-    }
-  };
-
   const social = settings?.social;
   const contact = settings?.contact;
 
@@ -122,12 +111,12 @@ export default function Footer({ settings }: FooterProps) {
       />
 
       <div
-        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[min(780px,90vw)] h-[200px] bg-gradient-to-b from-[#E6A821]/8 via-[#CB841B]/2 to-transparent blur-3xl opacity-60"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[min(780px,90vw)] h-[200px] bg-gradient-to-b from-[#C98A42]/8 via-[#B87B36]/2 to-transparent blur-3xl opacity-60"
         aria-hidden="true"
       />
 
       <div
-        className="relative w-full h-px bg-gradient-to-r from-transparent via-[#E6A821]/30 to-transparent z-10"
+        className="relative w-full h-px bg-gradient-to-r from-transparent via-[#C98A42]/30 to-transparent z-10"
         aria-hidden="true"
       />
 
@@ -145,12 +134,12 @@ export default function Footer({ settings }: FooterProps) {
                 </div>
                 <div className="flex flex-col justify-center min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#FDE36E] shrink-0" aria-hidden="true" />
-                    <p className="text-xs sm:text-[13px] font-bold text-[#FDE36E] font-almarai">
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#DA9A4E] shrink-0" aria-hidden="true" />
+                    <p className="text-xs sm:text-[13px] font-bold text-[#DA9A4E] font-almarai">
                       {BRAND.descriptorAr} • {BRAND.promiseAr}
                     </p>
                   </div>
-                  <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-white/82 font-cairo line-clamp-2">
+                  <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-[#D0D6E0] font-cairo line-clamp-2">
                     {BRAND.storyAr}
                   </p>
                 </div>
@@ -158,11 +147,11 @@ export default function Footer({ settings }: FooterProps) {
 
               <div className="mt-5 rounded-2xl border border-white/12 bg-white/[0.04] p-3.5 sm:p-4 backdrop-blur-sm">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FDE36E] font-cairo">
-                    <ShieldCheck className="size-4 text-[#FDE36E]" aria-hidden="true" />
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DA9A4E] font-cairo">
+                    <ShieldCheck className="size-4 text-[#DA9A4E]" aria-hidden="true" />
                     <span>معتمد ومرخص رسمياً</span>
                   </div>
-                  <span className="text-xs font-mono text-white/75">الهيئة العامة للعقار</span>
+                  <span className="text-xs font-mono text-[#B9C1CE]">الهيئة العامة للعقار</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
@@ -203,7 +192,7 @@ export default function Footer({ settings }: FooterProps) {
                     rel="noopener noreferrer"
                     aria-label={label}
                     title={label}
-                    className="flex size-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white/88 transition-[transform,background-color,border-color,color] duration-200 hover:border-[#E6A821] hover:bg-[#E6A821]/15 hover:text-[#FDE36E] hover:-translate-y-0.5 shadow-sm"
+                    className="flex size-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white/88 transition-[transform,background-color,border-color,color] duration-200 hover:border-[#C98A42] hover:bg-[#C98A42]/15 hover:text-[#DA9A4E] hover:-translate-y-0.5 shadow-sm"
                   >
                     {icon}
                   </a>
@@ -218,7 +207,7 @@ export default function Footer({ settings }: FooterProps) {
               المحفظة العقارية
             </h4>
             <span
-              className="mt-2.5 block h-[2px] w-8 bg-gradient-to-r from-[#E6A821] to-[#CB841B] rounded-full"
+              className="mt-2.5 block h-[2px] w-8 bg-gradient-to-r from-[#C98A42] to-[#B87B36] rounded-full"
               aria-hidden="true"
             />
             <nav className="mt-5 flex flex-col items-start gap-1.5" aria-label="روابط المحفظة العقارية">
@@ -226,10 +215,10 @@ export default function Footer({ settings }: FooterProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group inline-flex min-h-[28px] items-center gap-2 text-xs sm:text-[13px] text-white/82 transition-colors hover:text-[#FDE36E] font-cairo"
+                  className="group mar-link-glide inline-flex min-h-[28px] items-center gap-2 text-xs sm:text-[13px] text-white/82 transition-[color,transform] duration-250 hover:text-[#DA9A4E] hover:-translate-x-0.5 font-cairo"
                 >
                   <span
-                    className="h-1 w-1 rounded-full bg-[#E6A821]/70 transition-[width,background-color] group-hover:w-2 group-hover:bg-[#FDE36E] shrink-0"
+                    className="h-1 w-1 rounded-full bg-[#C98A42]/70 transition-[width,background-color] duration-250 group-hover:w-2 group-hover:bg-[#DA9A4E] shrink-0"
                     aria-hidden="true"
                   />
                   <span>{link.label}</span>
@@ -244,7 +233,7 @@ export default function Footer({ settings }: FooterProps) {
               عن مار وخدماتنا
             </h4>
             <span
-              className="mt-2.5 block h-[2px] w-8 bg-gradient-to-r from-[#E6A821] to-[#CB841B] rounded-full"
+              className="mt-2.5 block h-[2px] w-8 bg-gradient-to-r from-[#C98A42] to-[#B87B36] rounded-full"
               aria-hidden="true"
             />
             <nav className="mt-5 flex flex-col items-start gap-1.5" aria-label="روابط الشركة والخدمات">
@@ -252,10 +241,10 @@ export default function Footer({ settings }: FooterProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group inline-flex min-h-[28px] items-center gap-2 text-xs sm:text-[13px] text-white/82 transition-colors hover:text-[#FDE36E] font-cairo"
+                  className="group mar-link-glide inline-flex min-h-[28px] items-center gap-2 text-xs sm:text-[13px] text-white/82 transition-[color,transform] duration-250 hover:text-[#DA9A4E] hover:-translate-x-0.5 font-cairo"
                 >
                   <span
-                    className="h-1 w-1 rounded-full bg-[#E6A821]/70 transition-[width,background-color] group-hover:w-2 group-hover:bg-[#FDE36E] shrink-0"
+                    className="h-1 w-1 rounded-full bg-[#C98A42]/70 transition-[width,background-color] duration-250 group-hover:w-2 group-hover:bg-[#DA9A4E] shrink-0"
                     aria-hidden="true"
                   />
                   <span>{link.label}</span>
@@ -270,13 +259,13 @@ export default function Footer({ settings }: FooterProps) {
               المقر الرئيسي والتواصل
             </h4>
             <span
-              className="mt-2.5 block h-[2px] w-8 bg-gradient-to-r from-[#E6A821] to-[#CB841B] rounded-full"
+              className="mt-2.5 block h-[2px] w-8 bg-gradient-to-r from-[#C98A42] to-[#B87B36] rounded-full"
               aria-hidden="true"
             />
 
             <div className="mt-5 space-y-4 font-cairo">
               <div className="flex items-start gap-3">
-                <div className="size-8.5 rounded-xl bg-[#E6A821]/12 border border-[#E6A821]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#FDE36E]">
+                <div className="size-8.5 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#DA9A4E]">
                   <MapPin className="size-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -288,7 +277,7 @@ export default function Footer({ settings }: FooterProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="size-8.5 rounded-xl bg-[#E6A821]/12 border border-[#E6A821]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#FDE36E]">
+                <div className="size-8.5 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#DA9A4E]">
                   <Phone className="size-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -296,7 +285,7 @@ export default function Footer({ settings }: FooterProps) {
                   <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono text-white/92 tabular-nums">
                     <a
                       href={`tel:${(contact?.unifiedNumber || BRAND.contact.primaryPhone.display).replace(/[^0-9+]/g, '')}`}
-                      className="transition-colors hover:text-[#FDE36E] inline-flex min-h-[28px] items-center"
+                      className="transition-colors hover:text-[#DA9A4E] inline-flex min-h-[28px] items-center"
                       dir="ltr"
                     >
                       {contact?.unifiedNumber || BRAND.contact.primaryPhone.display}
@@ -307,7 +296,7 @@ export default function Footer({ settings }: FooterProps) {
                           <span className="text-white/40" aria-hidden="true">|</span>
                           <a
                             href={`tel:${contact.mobileNumber.replace(/[^0-9+]/g, '')}`}
-                            className="transition-colors hover:text-[#FDE36E] inline-flex min-h-[28px] items-center"
+                            className="transition-colors hover:text-[#DA9A4E] inline-flex min-h-[28px] items-center"
                             dir="ltr"
                           >
                             {contact.mobileNumber}
@@ -322,13 +311,13 @@ export default function Footer({ settings }: FooterProps) {
                 href={`mailto:${contact?.companyEmail || BRAND.contact.email}`}
                 className="flex items-start gap-3 group min-h-[36px]"
               >
-                <div className="size-8.5 rounded-xl bg-[#E6A821]/12 border border-[#E6A821]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#FDE36E] group-hover:border-[#E6A821] transition-colors">
+                <div className="size-8.5 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#DA9A4E] group-hover:border-[#C98A42] transition-colors">
                   <Mail className="size-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <span className="block text-xs font-medium text-white/70">البريد الإلكتروني الرسمي</span>
                   <span
-                    className="text-xs sm:text-sm font-medium text-white/92 font-mono group-hover:text-[#FDE36E] transition-colors break-all"
+                    className="text-xs sm:text-sm font-medium text-white/92 font-mono group-hover:text-[#DA9A4E] transition-colors break-all"
                     dir="ltr"
                   >
                     {contact?.companyEmail || BRAND.contact.email}
@@ -337,7 +326,7 @@ export default function Footer({ settings }: FooterProps) {
               </a>
 
               <div className="flex items-start gap-3">
-                <div className="size-8.5 rounded-xl bg-[#E6A821]/12 border border-[#E6A821]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#FDE36E]">
+                <div className="size-8.5 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#DA9A4E]">
                   <Clock className="size-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -354,7 +343,7 @@ export default function Footer({ settings }: FooterProps) {
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/92">
               <span className="inline-flex items-center gap-1.5">
                 <span className="text-white/75">رخصة فال للوساطة والتسويق:</span>{' '}
-                <strong className="font-mono text-[#FDE36E] font-bold text-sm sm:text-base tabular-nums" dir="ltr">
+                <strong className="font-mono text-[#DA9A4E] font-bold text-sm sm:text-base tabular-nums" dir="ltr">
                   1200003346
                 </strong>
               </span>
@@ -377,33 +366,31 @@ export default function Footer({ settings }: FooterProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs text-white/80">
-              <Link href="/terms#privacy" className="inline-flex min-h-[28px] items-center hover:text-white transition-colors">
-                سياسة الخصوصية
-              </Link>
-              <span className="size-1 rounded-full bg-white/35" aria-hidden="true" />
-              <Link href="/terms" className="inline-flex min-h-[28px] items-center hover:text-white transition-colors">
-                الشروط والأحكام
-              </Link>
-              <span className="size-1 rounded-full bg-white/35" aria-hidden="true" />
-              <Link href="/terms#disclaimer" className="inline-flex min-h-[28px] items-center hover:text-white transition-colors">
-                إخلاء المسؤولية
-              </Link>
-            </div>
-
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="العودة إلى أعلى الصفحة"
-              className="inline-flex min-h-9 items-center gap-2 text-xs font-medium text-white/85 hover:text-[#FDE36E] transition-colors group cursor-pointer"
+          <nav
+            aria-label="الروابط القانونية"
+            className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 text-xs text-white/80"
+          >
+            <Link
+              href="/privacy"
+              className="mar-link-glide inline-flex min-h-[28px] items-center hover:text-[#DA9A4E] transition-colors"
             >
-              <span className="hidden sm:inline">للأعلى</span>
-              <div className="size-8 rounded-full bg-white/[0.08] border border-white/20 flex items-center justify-center group-hover:border-[#E6A821] group-hover:bg-[#E6A821]/18 text-[#FDE36E] transition-[background-color,border-color] shadow-sm">
-                <ArrowUp className="size-4 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
-              </div>
-            </button>
-          </div>
+              سياسة الخصوصية
+            </Link>
+            <span className="size-1 rounded-full bg-white/35" aria-hidden="true" />
+            <Link
+              href="/terms"
+              className="mar-link-glide inline-flex min-h-[28px] items-center hover:text-[#DA9A4E] transition-colors"
+            >
+              الشروط والأحكام
+            </Link>
+            <span className="size-1 rounded-full bg-white/35" aria-hidden="true" />
+            <Link
+              href="/disclaimer"
+              className="mar-link-glide inline-flex min-h-[28px] items-center hover:text-[#DA9A4E] transition-colors"
+            >
+              إخلاء المسؤولية
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

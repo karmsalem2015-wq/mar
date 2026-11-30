@@ -144,14 +144,14 @@ export default function Navbar() {
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative flex min-h-9 xl:min-h-10 items-center gap-1.5 xl:gap-2 rounded-xl px-2 xl:px-3.5 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-[#FDE36E] font-bold'
+                    ? 'text-[#DA9A4E] font-bold'
                     : 'text-white/90 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="mar-active-navigation"
-                    className="absolute inset-0 rounded-xl border border-[#E6A821]/55 bg-white/12 shadow-inner"
+                    className="absolute inset-0 rounded-xl border border-[#C98A42]/55 bg-white/12 shadow-inner"
                     transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -162,23 +162,28 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           {pathname === '/' && !isPastHero && !isTourCompleted && !showMobileMenu && (
             <button
               type="button"
               onClick={handleSkipTour}
               aria-label="تخطي الجولة"
-              className="inline-flex items-center gap-1 sm:gap-1.5 min-h-10 sm:min-h-11 px-2.5 sm:px-3.5 text-xs font-semibold text-white bg-black/48 hover:bg-black/70 border border-white/25 hover:border-white/45 rounded-full backdrop-blur-md transition-[background-color,border-color] duration-200 shadow-sm cursor-pointer whitespace-nowrap"
+              className="group inline-flex items-center gap-2 h-10 xl:h-11 ps-3.5 pe-2 sm:ps-4 sm:pe-2.5 text-xs font-bold text-white/95 hover:text-[#DA9A4E] bg-[#111315]/78 hover:bg-[#111315]/95 border border-[#C98A42]/50 hover:border-[#DA9A4E] rounded-full backdrop-blur-md transition-[transform,background-color,border-color,color,box-shadow] duration-250 shadow-[0_4px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <span>تخطي <span className="hidden sm:inline">الجولة</span></span>
-              <ArrowDown className="size-3.5 text-white/85" aria-hidden="true" />
+              <span
+                className="flex size-5.5 items-center justify-center rounded-full bg-[#C98A42]/18 border border-[#C98A42]/40 text-[#DA9A4E] transition-transform duration-250 group-hover:translate-y-0.5 shrink-0"
+                aria-hidden="true"
+              >
+                <ArrowDown className="size-3" strokeWidth={2.25} />
+              </span>
             </button>
           )}
 
           <div className="hidden items-center lg:flex">
             <button
               type="button"
-              className="btn-premium-gold min-h-10 xl:min-h-11 px-4 xl:px-5 text-xs font-bold cursor-pointer whitespace-nowrap"
+              className="btn-premium-gold h-10 xl:h-11 px-4 xl:px-5 text-xs font-bold cursor-pointer whitespace-nowrap"
               onClick={openInquiry}
             >
               احجز استشارتك
@@ -221,7 +226,7 @@ export default function Navbar() {
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-sm transition-colors ${
                     isActive
-                      ? 'bg-white/10 font-bold text-[#FDE36E] border border-[#E6A821]/45'
+                      ? 'bg-white/10 font-bold text-[#DA9A4E] border border-[#C98A42]/45'
                       : 'text-white/85 hover:bg-white/10 hover:text-white'
                   }`}
                 >

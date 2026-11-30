@@ -68,11 +68,11 @@ export default function InquiryModal() {
             className="relative w-full max-w-2xl bg-white border border-gray-200 shadow-2xl rounded-3xl p-6 sm:p-10 text-right overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="absolute top-0 end-0 w-48 h-48 bg-[#CAA048]/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
+            <div className="absolute top-0 end-0 w-48 h-48 bg-[#C98A42]/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
             <button
               type="button"
-              className="absolute top-6 end-6 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-600 hover:text-[#FDE36E] bg-gray-100 hover:bg-[#111315] rounded-xl border border-gray-200 hover:border-[#CAA048] transition-colors duration-200 cursor-pointer"
+              className="absolute top-6 end-6 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-600 hover:text-[#DA9A4E] bg-gray-100 hover:bg-[#111315] rounded-xl border border-gray-200 hover:border-[#C98A42] transition-colors duration-200 cursor-pointer"
               onClick={close}
               aria-label="إغلاق"
               title="إغلاق نافذة الحجز"
@@ -100,7 +100,7 @@ export default function InquiryModal() {
                     id="inquiry-name"
                     type="text"
                     required
-                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#CAA048] focus:bg-white rounded-xl px-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#CAA048]/20 transition-all font-cairo"
+                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl px-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-all font-cairo"
                     placeholder="الاسم الثلاثي"
                   />
                 </div>
@@ -112,7 +112,7 @@ export default function InquiryModal() {
                     type="tel"
                     required
                     pattern="^(05|009665|\+9665)\d{8}$"
-                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#CAA048] focus:bg-white rounded-xl px-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#CAA048]/20 transition-all text-left font-mono font-cairo"
+                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl px-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-all text-left font-mono font-cairo"
                     placeholder="05xxxxxxxx"
                   />
                 </div>
@@ -123,7 +123,7 @@ export default function InquiryModal() {
                     id="inquiry-city"
                     type="text"
                     required
-                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#CAA048] focus:bg-white rounded-xl px-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#CAA048]/20 transition-all font-cairo"
+                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl px-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-all font-cairo"
                     placeholder="جدة أو الرياض"
                   />
                 </div>
@@ -134,7 +134,7 @@ export default function InquiryModal() {
                 <textarea
                   id="inquiry-notes"
                   rows={3}
-                  className="w-full bg-gray-50 border border-gray-200 focus:border-[#CAA048] focus:bg-white rounded-xl px-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#CAA048]/20 transition-all resize-none font-cairo"
+                  className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] focus:bg-white rounded-xl px-4 py-3 text-xs sm:text-sm text-brand-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-all resize-none font-cairo"
                   placeholder="مثال: رغبة في روف بـ 5 غرف في شمال جدة..."
                 />
               </div>
@@ -149,7 +149,7 @@ export default function InquiryModal() {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="w-full py-3.5 px-6 rounded-xl text-sm font-bold bg-[#111315] hover:bg-[#CAA048] hover:text-[#111315] text-[#DFC07A] border border-[#CAA048]/40 hover:border-[#CAA048] flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 font-cairo disabled:opacity-50 shadow-md hover:shadow-lg"
+                  className="w-full py-3.5 px-6 rounded-xl text-sm font-bold bg-[#111315] hover:bg-[#C98A42] hover:text-[#111315] text-[#E5AD68] border border-[#C98A42]/40 hover:border-[#C98A42] flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 font-cairo disabled:opacity-50 shadow-md hover:shadow-lg"
                 >
                   {isSending ? (
                     <>
@@ -158,7 +158,7 @@ export default function InquiryModal() {
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 shrink-0 text-[#CAA048]" />
+                      <Send className="w-4 h-4 shrink-0 text-[#C98A42]" />
                       <span>تأكيد طلب حجز المعاينة الخاصة</span>
                     </>
                   )}
@@ -175,8 +175,8 @@ export default function InquiryModal() {
                   exit={{ opacity: 0 }}
                   className="absolute inset-0 bg-white/98 rounded-3xl p-10 flex flex-col items-center justify-center text-center space-y-4 font-cairo"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#111315] border border-[#CAA048]/40 flex items-center justify-center">
-                    <CheckCircle className="w-8 h-8 text-[#CAA048]" />
+                  <div className="w-16 h-16 rounded-full bg-[#111315] border border-[#C98A42]/40 flex items-center justify-center">
+                    <CheckCircle className="w-8 h-8 text-[#C98A42]" />
                   </div>
                   <h4 className="text-xl font-bold text-brand-black font-heading">تم إرسال طلب المعاينة بنجاح</h4>
                   <p className="text-xs text-gray-500 max-w-sm">سيتم الاتصال بك لتنسيق موعد الجولة الحية والخاصة مع مستشار مبيعات مار العقارية.</p>

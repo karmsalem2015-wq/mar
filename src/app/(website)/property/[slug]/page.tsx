@@ -131,13 +131,13 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-600 justify-start font-cairo">
             <li>
-              <Link href="/" className="inline-flex min-h-[28px] items-center hover:text-[#8A6208] transition-colors">
+              <Link href="/" className="inline-flex min-h-[28px] items-center hover:text-[#945E24] transition-colors">
                 الرئيسية
               </Link>
             </li>
             <ChevronLeft className="w-3.5 h-3.5 text-gray-500" aria-hidden="true" />
             <li>
-              <Link href="/properties" className="inline-flex min-h-[28px] items-center hover:text-[#8A6208] transition-colors">
+              <Link href="/properties" className="inline-flex min-h-[28px] items-center hover:text-[#945E24] transition-colors">
                 الوحدات السكنية
               </Link>
             </li>
@@ -156,16 +156,16 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <Building2 className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
                 <span>{propertyTypeLabel}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold rounded-full bg-[#111315] border border-[#CAA048]/45 text-white shadow-sm font-cairo">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold rounded-full bg-[#111315] border border-[#C98A42]/45 text-white shadow-sm font-cairo">
                 <span
                   className={`size-1.5 rounded-full ${
                     property.status === 'available'
                       ? 'bg-emerald-400'
                       : property.status === 'reserved'
-                        ? 'bg-amber-400'
+                        ? 'bg-[#DA9A4E]'
                         : property.status === 'sold'
                           ? 'bg-rose-400'
-                          : 'bg-[#FDE36E]'
+                          : 'bg-[#DA9A4E]'
                   }`}
                   aria-hidden="true"
                 />
@@ -174,9 +174,9 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               {property.project.slug !== 'independent' && (
                 <Link
                   href={`/projects/${property.project.slug}`}
-                  className="inline-flex min-h-[28px] items-center gap-1.5 px-3.5 py-1 text-xs font-bold rounded-full bg-[#111315] border border-white/20 text-white hover:border-[#CAA048] hover:text-[#FDE36E] transition-colors shadow-sm font-cairo"
+                  className="inline-flex min-h-[28px] items-center gap-1.5 px-3.5 py-1 text-xs font-bold rounded-full bg-[#111315] border border-white/20 text-white hover:border-[#C98A42] hover:text-[#DA9A4E] transition-colors shadow-sm font-cairo"
                 >
-                  <Building2 className="w-3.5 h-3.5 text-[#FDE36E]" aria-hidden="true" />
+                  <Building2 className="w-3.5 h-3.5 text-[#DA9A4E]" aria-hidden="true" />
                   <span>{property.project.name}</span>
                 </Link>
               )}
@@ -185,7 +185,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               {property.title}
             </h1>
             <div className="flex items-center gap-1.5 mt-2 text-xs sm:text-sm text-gray-600 font-cairo">
-              <MapPin className="w-4 h-4 text-[#8A6208] shrink-0" aria-hidden="true" />
+              <MapPin className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
               <span>
                 {[property.location.district, property.location.city].filter(Boolean).join('، ') ||
                   property.location.address ||
@@ -210,14 +210,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         {/* 4. Split Layout Section: Pricing & Inquiry vs Map */}
         <div id="property-detail-split-grid" className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           <div className="flex flex-col gap-6 justify-between h-full">
-            <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden flex-1 flex flex-col justify-center transition-colors duration-300">
+            <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden flex-1 flex flex-col justify-center transition-colors duration-300">
               <div
-                className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#CAA048] to-transparent"
+                className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#C98A42] to-transparent"
                 aria-hidden="true"
               />
 
               <span className="text-xs text-gray-600 block mb-1 font-cairo">قيمة العقار الإجمالية</span>
-              <div className="text-2xl sm:text-3xl font-bold text-[#8A6208] font-heading leading-none mb-6">
+              <div className="text-2xl sm:text-3xl font-bold text-[#945E24] font-heading leading-none mb-6">
                 <SarPrice amount={property.pricing.price} />
               </div>
 
@@ -241,17 +241,17 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               </div>
             </section>
 
-            <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl flex-1 flex flex-col justify-center transition-colors duration-300">
+            <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl flex-1 flex flex-col justify-center transition-colors duration-300">
               <h3 className="text-base font-bold text-brand-black mb-4 font-heading">استفسر عن العقار</h3>
               <PropertySidebarInquiry whatsappLink={whatsappLink} />
             </section>
           </div>
 
-          <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between h-full min-h-[340px] transition-colors duration-300">
+          <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between h-full min-h-[340px] transition-colors duration-300">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-brand-black font-heading flex items-center gap-2">
-                  <Map className="w-5 h-5 text-[#8A6208]" aria-hidden="true" />
+                  <Map className="w-5 h-5 text-[#945E24]" aria-hidden="true" />
                   <span>الموقع الجغرافي</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1 font-cairo">
@@ -270,7 +270,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               />
 
               <div className="absolute bottom-3 end-3 bg-white/95 px-3 py-1.5 rounded-lg border border-gray-200 text-xs text-gray-800 flex items-center gap-1.5 pointer-events-none shadow-sm font-cairo">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#8A6208]" aria-hidden="true" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#945E24]" aria-hidden="true" />
                 <span className="font-bold">متوافق مع الكود السعودي للبناء</span>
               </div>
             </div>
@@ -278,39 +278,39 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         </div>
 
         {/* 5. Specifications Grid */}
-        <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl transition-colors duration-300">
+        <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl transition-colors duration-300">
           <h2 className="text-xl sm:text-2xl font-bold text-brand-black mb-6 font-heading flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#8A6208]" aria-hidden="true" />
+            <Sparkles className="w-5 h-5 text-[#945E24]" aria-hidden="true" />
             <span>مواصفات وتفاصيل الوحدة</span>
           </h2>
 
           <div id="property-detail-specs-grid" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#CAA048] hover:bg-white transition-colors duration-200 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#CAA048]/30 flex items-center justify-center text-[#FDE36E] mb-3">
+            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#C98A42] hover:bg-white transition-colors duration-200 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-3">
                 <Maximize2 className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">المساحة الإجمالية</span>
               <span className="text-sm font-bold text-brand-black font-mono tabular-nums">{property.specs.area} م²</span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#CAA048] hover:bg-white transition-colors duration-200 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#CAA048]/30 flex items-center justify-center text-[#FDE36E] mb-3">
+            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#C98A42] hover:bg-white transition-colors duration-200 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-3">
                 <Bed className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">غرف النوم</span>
               <span className="text-sm font-bold text-brand-black font-cairo tabular-nums">{property.specs.bedrooms} غرف</span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#CAA048] hover:bg-white transition-colors duration-200 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#CAA048]/30 flex items-center justify-center text-[#FDE36E] mb-3">
+            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#C98A42] hover:bg-white transition-colors duration-200 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-3">
                 <Bath className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">دورات المياه</span>
               <span className="text-sm font-bold text-brand-black font-cairo tabular-nums">{property.specs.bathrooms} حمامات</span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#CAA048] hover:bg-white transition-colors duration-200 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#CAA048]/30 flex items-center justify-center text-[#FDE36E] mb-3">
+            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#C98A42] hover:bg-white transition-colors duration-200 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-3">
                 <Car className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">موقف سيارات</span>
@@ -320,8 +320,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </div>
 
             {property.specs.floor !== undefined && (
-              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#CAA048] hover:bg-white transition-colors duration-200 shadow-sm">
-                <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#CAA048]/30 flex items-center justify-center text-[#FDE36E] mb-3">
+              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#C98A42] hover:bg-white transition-colors duration-200 shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-3">
                   <Layers className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <span className="text-xs text-gray-600 mb-0.5 font-cairo">الطابق / الدور</span>
@@ -331,8 +331,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               </div>
             )}
 
-            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#CAA048] hover:bg-white transition-colors duration-200 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#CAA048]/30 flex items-center justify-center text-[#FDE36E] mb-3">
+            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#C98A42] hover:bg-white transition-colors duration-200 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-3">
                 <Compass className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">اتجاه الواجهة</span>
@@ -340,8 +340,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </div>
 
             {property.specs.view && (
-              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#CAA048] hover:bg-white transition-colors duration-200 shadow-sm">
-                <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#CAA048]/30 flex items-center justify-center text-[#FDE36E] mb-3">
+              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#C98A42] hover:bg-white transition-colors duration-200 shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-3">
                   <Eye className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <span className="text-xs text-gray-600 mb-0.5 font-cairo">الإطلالة</span>
@@ -351,8 +351,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               </div>
             )}
 
-            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#CAA048] hover:bg-white transition-colors duration-200 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#CAA048]/30 flex items-center justify-center text-[#FDE36E] mb-3">
+            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 flex flex-col items-center justify-center text-center hover:border-[#C98A42] hover:bg-white transition-colors duration-200 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#111315] border border-[#C98A42]/30 flex items-center justify-center text-[#DA9A4E] mb-3">
                 <Building2 className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="text-xs text-gray-600 mb-0.5 font-cairo">المطبخ</span>
@@ -365,7 +365,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
         {/* 6. Description */}
         {property.description?.trim() && (
-          <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden transition-colors duration-300">
+          <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden transition-colors duration-300">
             <h2 className="text-lg sm:text-xl font-bold text-brand-black mb-4 font-heading">الوصف التفصيلي</h2>
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-cairo whitespace-pre-line">
               {property.description}
@@ -375,7 +375,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
         {(property as any).advertisingLicenseNumber && (
           <section className="bg-white border border-gray-200/90 rounded-2xl px-5 py-4 shadow-sm flex items-center gap-3">
-            <FileBadge className="w-5 h-5 text-[#8A6208] shrink-0" aria-hidden="true" />
+            <FileBadge className="w-5 h-5 text-[#945E24] shrink-0" aria-hidden="true" />
             <div className="font-cairo">
               <span className="block text-xs text-gray-600 mb-0.5">ترخيص الإعلان العقاري</span>
               <span className="text-sm font-bold text-brand-black font-mono tabular-nums" dir="ltr">
@@ -387,9 +387,9 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
         {/* 6.5. Floor Plan */}
         {property.media.floorPlan && (
-          <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden transition-colors duration-300">
+          <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden transition-colors duration-300">
             <h2 className="text-lg sm:text-xl font-bold text-brand-black mb-6 font-heading flex items-center gap-2">
-              <Maximize2 className="w-5 h-5 text-[#8A6208]" aria-hidden="true" />
+              <Maximize2 className="w-5 h-5 text-[#945E24]" aria-hidden="true" />
               <span>مخطط الطابق الهندسي</span>
             </h2>
             <div className="relative w-full max-w-4xl mx-auto aspect-[4/3] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 flex items-center justify-center p-4">
@@ -413,10 +413,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           className={`grid grid-cols-1 ${property.project.slug !== 'independent' ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-8 items-stretch`}
         >
           {normalizedFeatures.length > 0 && (
-            <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between transition-colors duration-300">
+            <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between transition-colors duration-300">
               <div>
                 <h2 className="text-lg font-bold text-brand-black mb-6 font-heading flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-[#8A6208]" aria-hidden="true" />
+                  <ShieldCheck className="w-5 h-5 text-[#945E24]" aria-hidden="true" />
                   <span>الضمانات والتجهيزات</span>
                 </h2>
 
@@ -426,10 +426,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                     return (
                       <div
                         key={label}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#CAA048]/40 transition-colors"
+                        className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#C98A42]/40 transition-colors"
                       >
-                        <span className="w-8 h-8 rounded-lg bg-white border border-[#CAA048]/25 flex items-center justify-center shrink-0">
-                          <FeatureIcon className="w-4 h-4 text-[#8A6208]" strokeWidth={1.8} aria-hidden="true" />
+                        <span className="w-8 h-8 rounded-lg bg-white border border-[#C98A42]/25 flex items-center justify-center shrink-0">
+                          <FeatureIcon className="w-4 h-4 text-[#945E24]" strokeWidth={1.8} aria-hidden="true" />
                         </span>
                         <span className="text-xs sm:text-sm font-bold text-brand-black font-cairo">{label}</span>
                       </div>
@@ -443,7 +443,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           {property.project.slug !== 'independent' && (
             <section className="bg-gradient-to-br from-gray-900 to-brand-black border border-gray-800 rounded-3xl p-6 shadow-xl text-white flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-[#FDE36E]">
+                <div className="flex items-center gap-2 text-[#DA9A4E]">
                   <Building2 className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span className="text-xs font-bold font-cairo">مشروع عقاري متكامل</span>
                 </div>
@@ -466,10 +466,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </section>
           )}
 
-          <section className="bg-white border border-gray-200/90 hover:border-[#CAA048] rounded-3xl p-6 shadow-xl flex flex-col justify-between transition-colors duration-300">
+          <section className="bg-white border border-gray-200/90 hover:border-[#C98A42] rounded-3xl p-6 shadow-xl flex flex-col justify-between transition-colors duration-300">
             <div>
               <h3 className="text-base font-bold text-brand-black font-heading flex items-center gap-1.5 mb-5">
-                <ShieldCheck className="w-5 h-5 text-[#8A6208] shrink-0" aria-hidden="true" />
+                <ShieldCheck className="w-5 h-5 text-[#945E24] shrink-0" aria-hidden="true" />
                 <span>ضمانات مار العقارية</span>
               </h3>
               <ul className="space-y-3 text-xs sm:text-sm text-gray-700 list-disc list-inside ps-2 font-cairo">

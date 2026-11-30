@@ -45,7 +45,7 @@ function StoryAction({
   const content = (
     <>
       {action.kind === 'inquiry' ? (
-        <MessageCircle className="size-3.5 text-[#FDE36E]" aria-hidden="true" />
+        <MessageCircle className="size-3.5 text-[#DA9A4E]" aria-hidden="true" />
       ) : (
         <Building2 className="size-3.5" aria-hidden="true" />
       )}
@@ -81,13 +81,13 @@ function StoryCardBody({
   return (
     <>
       <div
-        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#E6A821] to-transparent opacity-85"
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C98A42] to-transparent opacity-85"
         aria-hidden="true"
       />
 
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6A821]/18 px-2.5 py-0.5 text-xs font-bold text-[#FDE36E] border border-[#E6A821]/35 font-cairo shadow-xs">
-          <span className="size-1.5 rounded-full bg-[#E6A821]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C98A42]/18 px-2.5 py-0.5 text-xs font-bold text-[#DA9A4E] border border-[#C98A42]/35 font-cairo shadow-xs">
+          <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
           <span>{stop.eyebrow}</span>
         </span>
         <span className="font-mono text-xs font-bold text-white/75 tabular-nums" dir="ltr">
@@ -117,7 +117,7 @@ function StoryCardBody({
       {stop.sceneNumber === '01' && !shouldReduceMotion && (
         <div className="mt-2.5 flex items-center gap-1.5 border-t border-white/15 pt-2 text-xs text-white/80 font-cairo">
           <span
-            className="size-4 rounded-full bg-[#E6A821]/20 border border-[#E6A821]/40 flex items-center justify-center text-[#FDE36E] shrink-0"
+            className="size-4 rounded-full bg-[#C98A42]/20 border border-[#C98A42]/40 flex items-center justify-center text-[#DA9A4E] shrink-0"
             aria-hidden="true"
           >
             <ArrowDown className="size-2.5" aria-hidden="true" />
@@ -350,6 +350,7 @@ export default function HeroDesktopWheelSection({
             alt="واجهة مشروع سكني من مار العقارية"
             fill
             priority
+            quality={95}
             sizes="100vw"
             data-pf-overlap-ok="true"
             className="object-cover"
@@ -423,9 +424,9 @@ export default function HeroDesktopWheelSection({
         />
 
         {!isVideoReady && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
-          <div className="absolute left-1/2 -translate-x-1/2 top-24 z-30 min-w-44 rounded-full border border-[#E6A821]/35 bg-[#111315]/90 px-4 py-2 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
+          <div className="absolute left-1/2 -translate-x-1/2 top-24 z-30 min-w-44 rounded-full border border-[#C98A42]/35 bg-[#111315]/90 px-4 py-2 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
             <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-[#E6A821]" aria-hidden="true" />
+              <span className="size-2 rounded-full bg-[#C98A42]" aria-hidden="true" />
               <span>جارٍ تحميل الجولة السينمائية…</span>
             </div>
           </div>
@@ -449,7 +450,7 @@ export default function HeroDesktopWheelSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto w-full max-w-[22.5rem] rounded-2xl border border-white/18 hover:border-[#E6A821]/45 bg-black/72 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
+                className="pointer-events-auto w-full max-w-[22.5rem] rounded-2xl border border-white/18 hover:border-[#C98A42]/45 bg-black/72 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
               >
                 <StoryCardBody stop={displayedStop} shouldReduceMotion={shouldReduceMotion} openInquiry={openInquiry} />
               </motion.article>
@@ -469,7 +470,7 @@ export default function HeroDesktopWheelSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto w-full max-w-[22.5rem] rounded-2xl border border-white/18 hover:border-[#E6A821]/45 bg-black/72 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
+                className="pointer-events-auto w-full max-w-[22.5rem] rounded-2xl border border-white/18 hover:border-[#C98A42]/45 bg-black/72 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
               >
                 <StoryCardBody stop={displayedStop} shouldReduceMotion={shouldReduceMotion} openInquiry={openInquiry} />
               </motion.article>
@@ -502,7 +503,7 @@ export default function HeroDesktopWheelSection({
           >
             <div
               ref={progressBarRef}
-              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#CB841B] via-[#E6A821] to-[#FDE36E] will-change-transform"
+              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#B87B36] via-[#C98A42] to-[#DA9A4E] will-change-transform"
             />
           </div>
         )}

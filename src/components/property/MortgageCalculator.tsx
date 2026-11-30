@@ -67,7 +67,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
       {/* Header */}
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
         <div className="flex items-center gap-2">
-          <Calculator className="w-6 h-6 text-[#CAA048]" aria-hidden="true" />
+          <Calculator className="w-6 h-6 text-[#C98A42]" aria-hidden="true" />
           <h3 className="text-lg font-bold text-brand-black font-cairo">برنامج إتمام للحلول التمويلية | حاسبة الدعم</h3>
         </div>
         {onClose && (
@@ -88,7 +88,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
           <div>
             <label htmlFor="mortgage-price" className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 mb-2 font-cairo">
               <span>سعر العقار</span>
-              <SaudiRiyalSymbol className="text-[#8A6208]" />
+              <SaudiRiyalSymbol className="text-[#945E24]" />
             </label>
             <div className="relative">
               <input
@@ -96,7 +96,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 type="number"
                 title="سعر العقار بالريال السعودي"
                 placeholder="أدخل سعر العقار"
-                className="w-full bg-gray-50 border border-gray-200 focus:border-[#CAA048] rounded-xl px-4 py-3 text-left font-mono font-bold text-brand-black text-base focus:outline-none focus:ring-2 focus:ring-[#CAA048]/20"
+                className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] rounded-xl px-4 py-3 text-left font-mono font-bold text-brand-black text-base focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20"
                 value={price}
                 onChange={(e) => setPrice(Math.max(0, Number(e.target.value)))}
               />
@@ -121,7 +121,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 max="90"
                 step="5"
                 title="نسبة الدفعة الأولى"
-                className="w-full accent-[#CAA048] cursor-pointer h-1.5 bg-gray-200 rounded-lg"
+                className="w-full accent-[#C98A42] cursor-pointer h-1.5 bg-gray-200 rounded-lg"
                 value={downPaymentPct}
                 onChange={(e) => setDownPaymentPct(Number(e.target.value))}
               />
@@ -142,7 +142,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 max="30"
                 step="1"
                 title="مدة التمويل بالسنوات"
-                className="w-full accent-[#CAA048] cursor-pointer h-1.5 bg-gray-200 rounded-lg"
+                className="w-full accent-[#C98A42] cursor-pointer h-1.5 bg-gray-200 rounded-lg"
                 value={years}
                 onChange={(e) => setYears(Number(e.target.value))}
               />
@@ -164,7 +164,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 max="15"
                 title="نسبة الفائدة السنوية"
                 placeholder="مثال: 3.5"
-                className="w-full bg-gray-50 border border-gray-200 focus:border-[#CAA048] rounded-xl px-4 py-3 text-left font-mono font-bold text-brand-black text-base focus:outline-none focus:ring-2 focus:ring-[#CAA048]/20"
+                className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] rounded-xl px-4 py-3 text-left font-mono font-bold text-brand-black text-base focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20"
                 value={interestRate}
                 onChange={(e) => setInterestRate(Math.max(0, Number(e.target.value)))}
               />
@@ -180,7 +180,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
             <h4 className="text-xs font-bold text-gray-600 uppercase mb-1 font-cairo">
               القسط الشهري المتوقع
             </h4>
-            <p className="text-3xl md:text-4xl font-bold text-[#8A6208] font-cairo my-2">
+            <p className="text-3xl md:text-4xl font-bold text-[#945E24] font-cairo my-2">
               <SarPrice amount={monthlyInstallment} fallback="0" />
             </p>
             <p className="text-xs text-gray-600 font-cairo">
@@ -204,13 +204,13 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
             </div>
             <div className="mt-2">
               <p className="text-xs text-gray-600 mb-1">إجمالي الفوائد المتراكمة</p>
-              <p className="text-sm font-semibold text-amber-700">
+              <p className="text-sm font-semibold text-[#945E24]">
                 <SarPrice amount={totalInterest} fallback="0" />
               </p>
             </div>
             <div className="mt-2">
               <p className="text-xs text-gray-600 mb-1">إجمالي ما سيتم سداده</p>
-              <p className="text-sm font-bold text-[#8A6208]">
+              <p className="text-sm font-bold text-[#945E24]">
                 <SarPrice amount={totalPayment} fallback="0" />
               </p>
             </div>
