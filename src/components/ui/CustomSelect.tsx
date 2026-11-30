@@ -114,13 +114,14 @@ export default function CustomSelect({
         aria-haspopup="listbox"
         aria-label={title}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between bg-white border border-gray-200 hover:border-[#CAA048] rounded-xl px-4 py-3 text-sm text-[#111315] font-semibold shadow-sm focus:outline-none focus:border-[#CAA048] focus:ring-2 focus:ring-[#CAA048]/20 transition-all duration-300 cursor-pointer"
+        className="w-full min-h-[44px] flex items-center justify-between bg-white border border-gray-200 hover:border-[#CAA048] rounded-xl px-4 py-3 text-sm text-[#111315] font-semibold shadow-sm focus:outline-none focus:border-[#CAA048] focus:ring-2 focus:ring-[#CAA048]/20 transition-[border-color,box-shadow] duration-200 cursor-pointer"
       >
         <span className="truncate">{activeOption.label}</span>
-        <ChevronDown 
-          className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-300 ${
-            isOpen ? 'rotate-180 text-[#CAA048]' : ''
-          }`} 
+        <ChevronDown
+          className={`w-4 h-4 text-gray-600 shrink-0 transition-transform duration-200 ${
+            isOpen ? 'rotate-180 text-[#8A6208]' : ''
+          }`}
+          aria-hidden="true"
         />
       </button>
 

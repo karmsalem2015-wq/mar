@@ -57,29 +57,27 @@ export default function InquiryModal() {
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-all duration-300 animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-250 animate-fade-in"
           onClick={close}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="relative w-full max-w-2xl bg-white border border-gray-200 shadow-2xl rounded-3xl p-6 sm:p-10 text-right overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Ambient Background Accent */}
-            <div className="absolute top-0 end-0 w-48 h-48 bg-[#CAA048]/5 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 end-0 w-48 h-48 bg-[#CAA048]/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
-            {/* Close Button */}
             <button
               type="button"
-              className="absolute top-6 end-6 p-2 text-gray-400 hover:text-[#CAA048] bg-gray-100 hover:bg-[#111315] rounded-xl border border-gray-200 hover:border-[#CAA048] transition-colors duration-200 cursor-pointer"
+              className="absolute top-6 end-6 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-600 hover:text-[#FDE36E] bg-gray-100 hover:bg-[#111315] rounded-xl border border-gray-200 hover:border-[#CAA048] transition-colors duration-200 cursor-pointer"
               onClick={close}
               aria-label="إغلاق"
               title="إغلاق نافذة الحجز"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
             {/* Header */}

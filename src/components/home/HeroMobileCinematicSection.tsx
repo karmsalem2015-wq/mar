@@ -14,8 +14,8 @@ import {
   type HeroStoryStop,
 } from './heroStory';
 
-const SWIPE_THRESHOLD_PX = 28;
-const MOBILE_PLAYBACK_RATE = 1.65;
+const SWIPE_THRESHOLD_PX = 22;
+const MOBILE_PLAYBACK_RATE = 1.5;
 
 type HintMode = 'start' | 'resume' | null;
 
@@ -42,18 +42,18 @@ function StoryAction({
 }) {
   const className =
     action.emphasis === 'primary'
-      ? 'inline-flex min-h-6 flex-[1.08] items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#CB841B] via-[#E6A821] to-[#FDE36E] px-1.5 py-0.5 text-[0.56rem] font-bold leading-none whitespace-nowrap text-[#111315] shadow-md shadow-[#E6A821]/15 active:scale-[0.98] transition-transform duration-150 font-cairo cursor-pointer'
-      : 'inline-flex min-h-6 flex-[0.92] items-center justify-center gap-1 rounded-full border border-white/20 bg-black/40 px-1.5 py-0.5 text-[0.56rem] font-bold leading-none whitespace-nowrap text-white backdrop-blur-md transition-colors duration-200 font-cairo cursor-pointer';
+      ? 'inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#CB841B] via-[#E6A821] to-[#FDE36E] px-3 py-1.5 text-xs font-bold leading-none whitespace-nowrap text-[#111315] shadow-md shadow-[#E6A821]/15 active:scale-[0.98] transition-transform duration-150 font-cairo cursor-pointer'
+      : 'inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-black/50 px-3 py-1.5 text-xs font-bold leading-none whitespace-nowrap text-white backdrop-blur-sm transition-colors duration-200 font-cairo cursor-pointer';
 
   const content = (
     <>
       {action.kind === 'inquiry' ? (
-        <MessageCircle className="size-2.5 shrink-0 text-[#E6A821]" aria-hidden="true" />
+        <MessageCircle className="size-3.5 shrink-0 text-[#FDE36E]" aria-hidden="true" />
       ) : (
-        <Building2 className="size-2.5 shrink-0" aria-hidden="true" />
+        <Building2 className="size-3.5 shrink-0" aria-hidden="true" />
       )}
       <span className="whitespace-nowrap">{action.label}</span>
-      {action.kind === 'link' && <ArrowLeft className="size-2.5 shrink-0" aria-hidden="true" />}
+      {action.kind === 'link' && <ArrowLeft className="size-3.5 shrink-0" aria-hidden="true" />}
     </>
   );
 
@@ -88,27 +88,30 @@ function StoryCardBody({
 }) {
   return (
     <>
-      <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E6A821] to-transparent opacity-85" />
+      <div
+        className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E6A821] to-transparent opacity-85"
+        aria-hidden="true"
+      />
 
-      <div className="mb-1 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1 rounded-full border border-[#E6A821]/30 bg-[#E6A821]/15 px-1.5 py-0.5 text-[0.56rem] font-bold text-[#FDE36E] font-cairo">
-          <span className="size-1 rounded-full bg-[#E6A821] animate-pulse" />
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6A821]/35 bg-[#E6A821]/18 px-2.5 py-0.5 text-xs font-bold text-[#FDE36E] font-cairo">
+          <span className="size-1.5 rounded-full bg-[#E6A821]" aria-hidden="true" />
           <span>{stop.eyebrow}</span>
         </span>
-        <span className="font-mono text-[0.56rem] font-bold tracking-wider text-white/50" dir="ltr">
+        <span className="font-mono text-xs font-bold tabular-nums text-white/75" dir="ltr">
           {stop.sceneNumber} / 05
         </span>
       </div>
 
-      <h2 className="text-balance text-[0.72rem] font-black leading-snug text-white font-heading drop-shadow-md">
+      <h2 className="text-balance text-sm font-bold leading-snug text-white font-heading drop-shadow-md">
         {stop.title}
       </h2>
-      <p className="mt-0.5 line-clamp-2 max-w-xs text-[0.63rem] leading-[1.55] text-white/82 font-cairo drop-shadow-xs">
+      <p className="mt-1 line-clamp-2 max-w-xs text-xs leading-relaxed text-white/90 font-cairo drop-shadow-xs">
         {stop.description}
       </p>
 
       {stop.actions && (
-        <div className="mt-2 flex flex-row gap-1.5">
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {stop.actions.map((action) => (
             <StoryAction
               key={`${action.kind}-${action.label}`}
@@ -120,9 +123,12 @@ function StoryCardBody({
       )}
 
       {stop.sceneNumber === '01' && !shouldReduceMotion && (
-        <div className="mt-1.5 flex items-center gap-1 border-t border-white/10 pt-1 text-[0.56rem] text-white/60 font-cairo">
-          <span className="flex size-3 shrink-0 items-center justify-center rounded-full border border-[#E6A821]/35 bg-[#E6A821]/20 text-[#E6A821]">
-            <ArrowDown className="size-1.5 animate-bounce" aria-hidden="true" />
+        <div className="mt-2 flex items-center gap-1.5 border-t border-white/15 pt-1.5 text-xs text-white/80 font-cairo">
+          <span
+            className="flex size-4 shrink-0 items-center justify-center rounded-full border border-[#E6A821]/40 bg-[#E6A821]/20 text-[#FDE36E]"
+            aria-hidden="true"
+          >
+            <ArrowDown className="size-2.5 rotate-180" aria-hidden="true" />
           </span>
           <span>اسحب لأعلى مرة واحدة لبدء الجولة</span>
         </div>
@@ -146,6 +152,7 @@ export default function HeroMobileCinematicSection({
   const videoFrameRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
   const activeStopIndexRef = useRef(0);
+  const lastAriaPercentRef = useRef(-1);
   const tourCompletedRef = useRef(false);
   const playPendingRef = useRef(false);
   const hasStartedRef = useRef(false);
@@ -176,7 +183,11 @@ export default function HeroMobileCinematicSection({
     if (progressBarRef.current) {
       progressBarRef.current.style.transform = `scaleX(${progress})`;
     }
-    progressTrackRef.current?.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+    const percent = Math.round(progress * 100);
+    if (percent !== lastAriaPercentRef.current) {
+      lastAriaPercentRef.current = percent;
+      progressTrackRef.current?.setAttribute('aria-valuenow', String(percent));
+    }
 
     const nextStopIndex = getActiveHeroStopByVideoProgress(progress, activeStopIndexRef.current);
     if (nextStopIndex !== activeStopIndexRef.current) {
@@ -201,7 +212,6 @@ export default function HeroMobileCinematicSection({
     const video = videoRef.current;
     if (!video || uiRafRef.current !== null || videoFrameRef.current !== null) return;
 
-    // Sync story cards to decoded video frames instead of repainting at display refresh rate.
     if (typeof video.requestVideoFrameCallback === 'function') {
       const onFrame = () => {
         videoFrameRef.current = null;
@@ -214,7 +224,6 @@ export default function HeroMobileCinematicSection({
       return;
     }
 
-    // Graceful fallback on older browsers.
     const tick = () => {
       uiRafRef.current = null;
       syncPresentation();
@@ -285,14 +294,16 @@ export default function HeroMobileCinematicSection({
     }
 
     if (progressBarRef.current) progressBarRef.current.style.transform = 'scaleX(1)';
-    progressTrackRef.current?.setAttribute('aria-valuenow', '100');
-    activeStopIndexRef.current = HERO_STORY_STOPS.length - 1;
-    setActiveStopIndex(HERO_STORY_STOPS.length - 1);
+    if (lastAriaPercentRef.current !== 100) {
+      lastAriaPercentRef.current = 100;
+      progressTrackRef.current?.setAttribute('aria-valuenow', '100');
+    }
+    activeStopIndexRef.current = -1;
+    setActiveStopIndex(-1);
     setIsStoryCompleted(true);
     window.dispatchEvent(new CustomEvent('mar:tour-complete'));
   }, [stopUiLoop]);
 
-  // Native video progressive loading avoids allocating a duplicate full-size MP4 Blob.
   useEffect(() => {
     if (shouldReduceMotion) return;
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
@@ -379,7 +390,7 @@ export default function HeroMobileCinematicSection({
       if (tourCompletedRef.current || !isVideoReady || videoFailed || event.ctrlKey || event.deltaY === 0) return;
       event.preventDefault();
       if (event.deltaY > 0) startPlayback();
-      else pauseForTouch();
+      else if (event.deltaY <= -14) pauseForTouch();
     };
 
     section.addEventListener('touchstart', handleTouchStart, { passive: true });
@@ -444,18 +455,22 @@ export default function HeroMobileCinematicSection({
 
   const displayedStop = shouldReduceMotion
     ? HERO_STORY_STOPS[0]
-    : HERO_STORY_STOPS[activeStopIndex] ?? HERO_STORY_STOPS[0];
+    : activeStopIndex >= 0
+      ? (HERO_STORY_STOPS[activeStopIndex] ?? null)
+      : null;
 
   return (
     <section
       ref={sectionRef}
       id="mar-story"
+      data-pf-full-bleed="true"
       aria-label="جولة مار العقارية"
       className="relative h-[100svh] w-full bg-[#060D1A] overscroll-none"
       style={{ touchAction: isStoryCompleted || !isVideoReady || videoFailed || shouldReduceMotion ? 'pan-y' : 'none' }}
     >
       <div className="relative h-[100svh] w-full overflow-hidden bg-[#060D1A]">
         <div
+          data-pf-overlap-ok="true"
           className={`absolute inset-0 transition-opacity duration-500 ${
             isVideoReady && !wasSkipped && !videoFailed && !shouldReduceMotion ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
@@ -466,6 +481,7 @@ export default function HeroMobileCinematicSection({
             fill
             priority
             sizes="100vw"
+            data-pf-overlap-ok="true"
             className="object-cover"
           />
         </div>
@@ -481,7 +497,8 @@ export default function HeroMobileCinematicSection({
             disablePictureInPicture
             aria-hidden="true"
             tabIndex={-1}
-            className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${
+            data-pf-overlap-ok="true"
+            className={`absolute inset-0 size-full object-cover transform-gpu transition-opacity duration-300 ${
               isVideoReady ? 'opacity-100' : 'opacity-0'
             }`}
             onLoadedData={(event) => {
@@ -502,9 +519,20 @@ export default function HeroMobileCinematicSection({
               stopUiLoop();
               syncPresentation();
             }}
-            onTimeUpdate={() => syncPresentation()}
-            onWaiting={() => { waitingEventsRef.current += 1; }}
-            onStalled={() => { stalledEventsRef.current += 1; }}
+            onSeeked={() => {
+              syncPresentation();
+            }}
+            onTimeUpdate={(event) => {
+              if (event.currentTarget.seeking || (videoFrameRef.current === null && uiRafRef.current === null)) {
+                syncPresentation();
+              }
+            }}
+            onWaiting={() => {
+              waitingEventsRef.current += 1;
+            }}
+            onStalled={() => {
+              stalledEventsRef.current += 1;
+            }}
             onEnded={() => completeTour()}
             onError={() => {
               if (tourCompletedRef.current) return;
@@ -521,28 +549,28 @@ export default function HeroMobileCinematicSection({
         )}
 
         <div
+          data-pf-overlap-ok="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,13,26,0.26)_0%,rgba(6,13,26,0.02)_40%,rgba(6,13,26,0.72)_100%)]"
           aria-hidden="true"
         />
 
         {!isVideoReady && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
-          <div className="absolute right-4 top-20 z-30 min-w-40 rounded-full border border-[#E6A821]/30 bg-black/60 px-3 py-1.5 text-[0.68rem] text-white backdrop-blur-md font-cairo shadow-lg">
+          <div className="absolute right-4 top-20 z-30 min-w-40 rounded-full border border-[#E6A821]/35 bg-[#111315]/90 px-3.5 py-1.5 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
             <div className="flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-[#E6A821] animate-pulse" />
+              <span className="size-1.5 rounded-full bg-[#E6A821]" aria-hidden="true" />
               <span>جارٍ تحميل الجولة السينمائية…</span>
-
             </div>
           </div>
         )}
 
         {videoFailed && (
-          <div className="absolute right-4 top-20 z-30 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 text-[0.68rem] text-white/80 backdrop-blur-md font-cairo">
+          <div className="absolute right-4 top-20 z-30 rounded-full border border-white/20 bg-[#111315]/90 px-3.5 py-1.5 text-xs text-white/90 backdrop-blur-md font-cairo">
             تعذّر تشغيل الجولة على هذا الجهاز
           </div>
         )}
 
-        {!isStoryCompleted && displayedStop && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-[18vh] z-40 flex flex-col items-center gap-2 px-3 pb-[env(safe-area-inset-bottom)]">
+        {!isStoryCompleted && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(4.5rem,16svh,9.5rem)] z-40 flex flex-col items-center gap-2.5 px-3 pb-[env(safe-area-inset-bottom)]">
             <AnimatePresence>
               {hintMode && isVideoReady && !videoFailed && (
                 <motion.div
@@ -551,43 +579,53 @@ export default function HeroMobileCinematicSection({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.18 }}
-                  className="pointer-events-none"
                 >
-                  <div className="flex items-center gap-1.5 rounded-full border border-[#E6A821]/35 bg-black/75 px-3 py-1.5 text-[0.66rem] font-bold text-white shadow-lg backdrop-blur-xl font-cairo">
-                    <span className="flex size-6 items-center justify-center rounded-full border border-[#E6A821]/40 bg-[#E6A821]/15 text-[#FDE36E]">
-                      <ArrowDown className="size-3 rotate-180 animate-bounce" aria-hidden="true" />
+                  <button
+                    type="button"
+                    data-hero-interactive="true"
+                    onClick={startPlayback}
+                    className="pointer-events-auto flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-[#E6A821]/45 bg-black/80 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md active:scale-[0.98] transition-transform duration-150 font-cairo"
+                  >
+                    <span
+                      className="flex size-6 items-center justify-center rounded-full border border-[#E6A821]/45 bg-[#E6A821]/18 text-[#FDE36E]"
+                      aria-hidden="true"
+                    >
+                      <ArrowDown className="size-3 rotate-180" aria-hidden="true" />
                     </span>
-                    <span>{hintMode === 'start' ? 'اسحب لأعلى لبدء الجولة' : 'اسحب لأعلى لاستكمال الجولة'}</span>
-                  </div>
+                    <span>{hintMode === 'start' ? 'اسحب لأعلى أو اضغط لبدء الجولة' : 'اسحب لأعلى أو اضغط للاستكمال'}</span>
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
 
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={displayedStop.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -5, scale: 0.985 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: 'easeOut' }}
-                className="pointer-events-auto relative w-full max-w-[17.5rem] overflow-hidden rounded-xl border border-white/15 bg-black/68 p-2.5 text-right text-white shadow-[0_14px_30px_rgba(0,0,0,0.42)] backdrop-blur-xl"
-              >
-                <StoryCardBody
-                  stop={displayedStop}
-                  shouldReduceMotion={shouldReduceMotion}
-                  openInquiry={openInquiry}
-                />
-              </motion.div>
+              {displayedStop && (
+                <motion.div
+                  key={displayedStop.id}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6, scale: 0.985 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-auto relative w-full max-w-[20.5rem] overflow-hidden rounded-2xl border border-white/18 bg-black/74 p-3.5 text-right text-white shadow-[0_14px_30px_rgba(0,0,0,0.42)] backdrop-blur-md"
+                >
+                  <StoryCardBody
+                    stop={displayedStop}
+                    shouldReduceMotion={shouldReduceMotion}
+                    openInquiry={openInquiry}
+                  />
+                </motion.div>
+              )}
             </AnimatePresence>
           </div>
         )}
 
         {searchBar && (
           <div
-            className={`absolute inset-x-0 bottom-[10vh] z-[60] flex justify-center px-3 transition-[opacity,transform] duration-500 ${
+            aria-hidden={!(shouldReduceMotion || isStoryCompleted)}
+            className={`absolute inset-x-0 bottom-[clamp(2.5rem,9svh,5.5rem)] z-[60] flex justify-center px-3 transition-[opacity,transform,visibility] duration-500 ease-out ${
               shouldReduceMotion || isStoryCompleted
-                ? 'pointer-events-auto translate-y-0 opacity-100'
-                : 'pointer-events-none translate-y-5 opacity-0'
+                ? 'visible pointer-events-auto translate-y-0 opacity-100'
+                : 'invisible pointer-events-none translate-y-5 opacity-0'
             }`}
           >
             <div className="w-full max-w-5xl">{searchBar}</div>
@@ -606,7 +644,7 @@ export default function HeroMobileCinematicSection({
           >
             <div
               ref={progressBarRef}
-              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#CB841B] via-[#E6A821] to-[#FDE36E] shadow-[0_0_12px_rgba(230,168,33,0.5)] will-change-transform"
+              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#CB841B] via-[#E6A821] to-[#FDE36E] will-change-transform"
             />
           </div>
         )}

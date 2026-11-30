@@ -5,7 +5,7 @@ import { ChevronRight, ChevronLeft } from 'lucide-react';
 
 export interface RTLContinuousCarouselProps {
   children: React.ReactNode[];
-  speed?: number; // pixels per step (default 0.75)
+  speed?: number; // legacy scale (default 0.8 -> ~42 px/s)
   className?: string;
   itemClassName?: string;
   gap?: string;
@@ -22,18 +22,27 @@ export default function RTLContinuousCarousel({
   const isHoveredRef = useRef(false);
   const isTouchingRef = useRef(false);
   const isPausedRef = useRef(false);
-  const resumeTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const animationFrameRef = useRef<number | null>(null);
+  const subpixelAccRef = useRef(0);
 
-  // Mouse drag support for desktop
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
   const startScrollLeftRef = useRef(0);
   const hasDraggedRef = useRef(false);
   const [isDraggingState, setIsDraggingState] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
-  // Lazy-load auto-scroll: only activate when carousel is near viewport
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setPrefersReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   useEffect(() => {
     const container = containerRef.current;
     if (!container || typeof IntersectionObserver === 'undefined') {
@@ -45,14 +54,13 @@ export default function RTLContinuousCarousel({
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { rootMargin: '150px 0px', threshold: 0 }
+      { rootMargin: '120px 0px', threshold: 0 },
     );
 
     observer.observe(container);
     return () => observer.disconnect();
   }, []);
 
-  // Pause auto-scroll temporarily (e.g. after clicking an arrow or ending touch)
   const pauseTemporarily = useCallback((ms = 2500) => {
     isPausedRef.current = true;
     if (resumeTimerRef.current) {
@@ -63,68 +71,51 @@ export default function RTLContinuousCarousel({
     }, ms);
   }, []);
 
-  // Duplicate items 4 times to ensure a continuous infinite loop
+  // Keep DOM lightweight: 2x duplication (3x only when < 4 items) instead of 4x-6x.
   const rawItems = React.useMemo(() => React.Children.toArray(children), [children]);
+  const copyCount = rawItems.length === 0 ? 0 : rawItems.length < 4 ? 3 : 2;
   const duplicatedItems = React.useMemo(() => {
-    if (rawItems.length === 0) return [];
-    if (rawItems.length < 5) {
-      return [...rawItems, ...rawItems, ...rawItems, ...rawItems, ...rawItems, ...rawItems];
+    if (copyCount === 0) return [];
+    const out: React.ReactNode[] = [];
+    for (let i = 0; i < copyCount; i += 1) {
+      out.push(...rawItems);
     }
-    return [...rawItems, ...rawItems, ...rawItems, ...rawItems];
-  }, [rawItems]);
+    return out;
+  }, [rawItems, copyCount]);
 
-  // Initial scroll position setup
+  // Delta-time normalized sub-pixel smooth auto-scroll (identical speed on 60Hz/120Hz/144Hz).
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || duplicatedItems.length === 0 || !isInView || prefersReducedMotion) return;
 
-    // Small delay to let DOM render
-    const timer = setTimeout(() => {
-      // In RTL, starting near 0 is fine, wrap-around takes care of loop
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      if (maxScroll > 100 && Math.abs(container.scrollLeft) < 10) {
-        // Position slightly inwards so backward scrolling also has room
-        container.scrollLeft = container.scrollLeft < 0 ? -(maxScroll / 4) : maxScroll / 4;
-      }
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, [duplicatedItems.length]);
-
-  // Continuous auto-scroll loop (only executes when carousel is scrolled into view)
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container || duplicatedItems.length === 0 || !isInView) return;
-
+    const pxPerSecond = Math.max(18, speed * 52);
     let lastTime = performance.now();
 
     const step = (time: number) => {
-      const delta = time - lastTime;
+      const dt = Math.min((time - lastTime) / 1000, 0.05);
       lastTime = time;
 
-      // Only run auto-scroll if not hovered, not touching, not dragging, and not paused
       if (
         !isHoveredRef.current &&
         !isTouchingRef.current &&
         !isDraggingRef.current &&
         !isPausedRef.current
       ) {
-        // Move in RTL direction (leftwards = negative in RTL scrollBy)
-        container.scrollBy({ left: -speed, behavior: 'auto' });
+        subpixelAccRef.current += pxPerSecond * dt;
+        const wholePx = Math.floor(subpixelAccRef.current);
+        if (wholePx >= 1) {
+          subpixelAccRef.current -= wholePx;
+          container.scrollBy({ left: -wholePx, behavior: 'auto' });
 
-        // Seamless wrap-around check
-        const { scrollLeft, scrollWidth, clientWidth } = container;
-        const maxScroll = scrollWidth - clientWidth;
-        const currentAbs = Math.abs(scrollLeft);
-
-        // If scrolled past 3/4 of the duplicated track, wrap back seamlessly
-        if (currentAbs >= (maxScroll * 3) / 4) {
-          const shift = maxScroll / 2;
-          container.scrollLeft = scrollLeft < 0 ? scrollLeft + shift : scrollLeft - shift;
-        } else if (currentAbs <= 10) {
-          // If scrolled all the way to start (e.g. from clicking Prev), wrap forward
-          const shift = maxScroll / 2;
-          container.scrollLeft = scrollLeft < 0 ? scrollLeft - shift : scrollLeft + shift;
+          const { scrollLeft, scrollWidth, clientWidth } = container;
+          const maxScroll = scrollWidth - clientWidth;
+          if (maxScroll > 100) {
+            const singleCycle = scrollWidth / Math.max(copyCount, 1);
+            const currentAbs = Math.abs(scrollLeft);
+            if (currentAbs >= singleCycle) {
+              container.scrollLeft = scrollLeft < 0 ? scrollLeft + singleCycle : scrollLeft - singleCycle;
+            }
+          }
         }
       }
 
@@ -141,10 +132,8 @@ export default function RTLContinuousCarousel({
         clearTimeout(resumeTimerRef.current);
       }
     };
-  }, [duplicatedItems.length, speed, isInView]);
+  }, [duplicatedItems.length, copyCount, speed, isInView, prefersReducedMotion]);
 
-  // Arrow navigation handlers
-  // Next in RTL: advances forward to the left (points Left)
   const handleNext = () => {
     const container = containerRef.current;
     if (!container) return;
@@ -153,7 +142,6 @@ export default function RTLContinuousCarousel({
     pauseTemporarily(2800);
   };
 
-  // Prev in RTL: moves backward to the right (points Right)
   const handlePrev = () => {
     const container = containerRef.current;
     if (!container) return;
@@ -162,7 +150,6 @@ export default function RTLContinuousCarousel({
     pauseTemporarily(2800);
   };
 
-  // Touch handlers for mobile swipe
   const onTouchStart = () => {
     isTouchingRef.current = true;
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
@@ -173,9 +160,8 @@ export default function RTLContinuousCarousel({
     pauseTemporarily(2500);
   };
 
-  // Mouse Drag handlers for desktop
   const onMouseDown = (e: React.MouseEvent) => {
-    if (e.button !== 0) return; // primary click only
+    if (e.button !== 0) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -215,6 +201,7 @@ export default function RTLContinuousCarousel({
 
   return (
     <div
+      data-pf-carousel="true"
       className={`relative w-full select-none font-cairo group/continuous ${className}`}
       dir="rtl"
       onMouseEnter={() => {
@@ -225,28 +212,28 @@ export default function RTLContinuousCarousel({
         onMouseUp();
       }}
     >
-      {/* Desktop-Only Navigation Arrows (Hidden on mobile as requested) */}
-      <button
-        type="button"
-        onClick={handlePrev}
-        aria-label="العنصر السابق"
-        title="السابق"
-        className="hidden md:flex absolute top-1/2 -start-4 lg:-start-6 -translate-y-1/2 z-30 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white/95 text-[#111315] hover:bg-[#111315] hover:text-[#E6A821] border border-gray-200 hover:border-[#E6A821] shadow-lg hover:shadow-xl items-center justify-center transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 backdrop-blur-md min-w-[44px] min-h-[44px]"
-      >
-        <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-      </button>
+      <div className="hidden md:flex items-center justify-end gap-2 mb-2 px-1">
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="العنصر السابق"
+          title="السابق"
+          className="flex w-10 h-10 rounded-full bg-white text-[#111315] hover:bg-[#111315] hover:text-[#E6A821] border border-gray-200 hover:border-[#E6A821] shadow-sm hover:shadow-md items-center justify-center transition-[transform,background-color,color,border-color,box-shadow] duration-200 cursor-pointer hover:scale-105 active:scale-95 min-w-[40px] min-h-[40px]"
+        >
+          <ChevronRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+        </button>
 
-      <button
-        type="button"
-        onClick={handleNext}
-        aria-label="العنصر التالي"
-        title="التالي"
-        className="hidden md:flex absolute top-1/2 -end-4 lg:-end-6 -translate-y-1/2 z-30 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white/95 text-[#111315] hover:bg-[#111315] hover:text-[#E6A821] border border-gray-200 hover:border-[#E6A821] shadow-lg hover:shadow-xl items-center justify-center transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 backdrop-blur-md min-w-[44px] min-h-[44px]"
-      >
-        <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-      </button>
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="العنصر التالي"
+          title="التالي"
+          className="flex w-10 h-10 rounded-full bg-white text-[#111315] hover:bg-[#111315] hover:text-[#E6A821] border border-gray-200 hover:border-[#E6A821] shadow-sm hover:shadow-md items-center justify-center transition-[transform,background-color,color,border-color,box-shadow] duration-200 cursor-pointer hover:scale-105 active:scale-95 min-w-[40px] min-h-[40px]"
+        >
+          <ChevronLeft className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+        </button>
+      </div>
 
-      {/* Scroll / Swipe Track Container */}
       <div
         ref={containerRef}
         onTouchStart={onTouchStart}
@@ -255,7 +242,7 @@ export default function RTLContinuousCarousel({
         onMouseMove={onMouseMove}
         onMouseUp={onMouseUp}
         onClickCapture={onClickCapture}
-        className={`w-full flex flex-row flex-nowrap overflow-x-auto py-3 px-1 scrollbar-none ${
+        className={`w-full flex flex-row flex-nowrap items-stretch overflow-x-auto py-3 px-1 scrollbar-none ${
           isDraggingState ? 'cursor-grabbing' : 'cursor-grab'
         } ${gap}`}
         style={{
@@ -268,7 +255,7 @@ export default function RTLContinuousCarousel({
         {duplicatedItems.map((child, idx) => (
           <div
             key={idx}
-            className={`shrink-0 transition-transform duration-300 ${itemClassName}`}
+            className={`shrink-0 flex transition-transform duration-300 ${itemClassName}`}
           >
             {child}
           </div>

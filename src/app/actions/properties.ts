@@ -2,7 +2,7 @@
 'use server';
 
 import { USE_DATABASE } from '../../config/brand';
-import { getSupabaseServerClient } from '../../lib/supabase/server';
+import { getSupabasePublicClient, getSupabaseServerClient } from '../../lib/supabase/server';
 import { getSupabaseAdminClient } from '../../lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
 import { PROPERTIES, PROJECTS } from '../../lib/mockData';
@@ -414,7 +414,7 @@ export async function deleteProperty(id: string) {
 export async function getHomePropertyCount() {
   if (!USE_DATABASE) return PROPERTIES.length;
   try {
-    const supabase = (await getSupabaseServerClient()) as any;
+    const supabase = getSupabasePublicClient() as any;
     const { count, error } = await supabase.from('properties').select('id', { count: 'exact', head: true }).eq('published', true);
     if (error) throw error;
     return count || 0;
@@ -434,7 +434,7 @@ export async function getHomePropertyStats() {
     return { total: PROPERTIES.length, cityCounts };
   }
   try {
-    const supabase = (await getSupabaseServerClient()) as any;
+    const supabase = getSupabasePublicClient() as any;
     const cities = ['جدة', 'الرياض', 'مكه'];
     const requests = [
       supabase.from('properties').select('id', { count: 'exact', head: true }).eq('published', true),
@@ -455,11 +455,12 @@ export async function getHomePropertyStats() {
 export async function getHomePropertiesPage(offset = 0, limit = 12) {
   if (!USE_DATABASE) return PROPERTIES.slice(offset, offset + limit);
   try {
-    const supabase = (await getSupabaseServerClient()) as any;
+    const supabase = getSupabasePublicClient() as any;
     const { data, error } = await supabase
       .from('properties')
       .select('*, projects(id, name, slug)')
       .eq('published', true)
+      .order('featured', { ascending: false })
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1);
     if (error) throw error;
@@ -470,11 +471,30 @@ export async function getHomePropertiesPage(offset = 0, limit = 12) {
   }
 }
 
+export async function getHomeProjectsPreview(limit = 14) {
+  if (!USE_DATABASE) return PROJECTS.slice(0, limit);
+  try {
+    const supabase = getSupabasePublicClient() as any;
+    const { data, error } = await supabase
+      .from('projects')
+      .select('*')
+      .eq('published', true)
+      .order('featured', { ascending: false })
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (error) throw error;
+    return data || [];
+  } catch (err: any) {
+    console.error('Database error in getHomeProjectsPreview:', err?.message || err);
+    return [];
+  }
+}
+
 // Public pages never call admin actions; both queries exclude unpublished records.
 export async function getPublicPropertiesList() {
   if (!USE_DATABASE) return PROPERTIES;
   try {
-    const supabase = (await getSupabaseServerClient()) as any;
+    const supabase = getSupabasePublicClient() as any;
     const { data, error } = await supabase.from('properties')
       .select('*, projects(id, name, slug)').eq('published', true)
       .order('created_at', { ascending: false });
@@ -488,7 +508,7 @@ export async function getPublicPropertiesList() {
 export async function getPublicProjectsList() {
   if (!USE_DATABASE) return PROJECTS;
   try {
-    const supabase = (await getSupabaseServerClient()) as any;
+    const supabase = getSupabasePublicClient() as any;
     const { data, error } = await supabase.from('projects')
       .select('*').eq('published', true)
       .order('created_at', { ascending: false });
@@ -870,7 +890,7 @@ export async function getPropertyBySlug(slug: string) {
     return PROPERTIES.find((p) => p.slug === decodedSlug) || null;
   }
   try {
-    const supabase = (await getSupabaseServerClient()) as any;
+    const supabase = getSupabasePublicClient() as any;
     const { data, error } = await supabase
       .from('properties')
       .select('*, projects(id, name, slug)')
@@ -894,7 +914,7 @@ export async function getProjectBySlug(slug: string) {
     return PROJECTS.find((p) => p.slug === decodedSlug) || null;
   }
   try {
-    const supabase = (await getSupabaseServerClient()) as any;
+    const supabase = getSupabasePublicClient() as any;
     const { data, error } = await supabase
       .from('projects')
       .select('*')
@@ -918,7 +938,7 @@ export async function getPropertiesByProjectSlug(projectSlug: string) {
     return PROPERTIES.filter((p) => p.project.slug === decodedSlug);
   }
   try {
-    const supabase = (await getSupabaseServerClient()) as any;
+    const supabase = getSupabasePublicClient() as any;
     const { data, error } = await supabase
       .from('properties')
       .select('*, projects!inner(id, name, slug)')

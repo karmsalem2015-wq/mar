@@ -121,8 +121,8 @@ export const HERO_STORY_STOPS: readonly HeroStoryStop[] = [
     id: 'discover-mar',
     sceneNumber: '05',
     scrollStart: 0.80,
-    scrollEnd: 0.88,
-    videoProgress: 0.85,
+    scrollEnd: 0.94,
+    videoProgress: 0.87,
     eyebrow: 'ابدأ من هنا',
     title: 'اكتشف مشاريع مار العقارية',
     description:

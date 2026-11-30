@@ -268,25 +268,25 @@ export default function PanoramaViewer({
 
       {/* Loading Overlay */}
       {isLoading && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-bg-midnight/90 backdrop-blur-md z-10 gap-3">
-          <RotateCw className="w-8 h-8 text-gold-primary animate-spin" />
-          <span className="text-xs text-text-muted font-bold">جاري تحميل المعاينة البانورامية...</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-bg-midnight/95 z-10 gap-3">
+          <RotateCw className="w-7 h-7 text-[#8A6208]" aria-hidden="true" />
+          <span className="text-xs text-gray-700 font-bold font-cairo">جاري تحميل المعاينة البانورامية...</span>
         </div>
       )}
 
       {/* Error State */}
       {error && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-bg-midnight/90 z-10 gap-3 text-center px-4">
-          <span className="text-sm font-bold text-status-sold">فشل تحميل الصورة البانورامية</span>
-          <span className="text-xs text-text-muted max-w-xs">تأكد من وجود صورة بانورامية equirectangular صالحة للتحميل.</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-bg-midnight/95 z-10 gap-3 text-center px-4">
+          <span className="text-sm font-bold text-status-sold font-cairo">فشل تحميل الصورة البانورامية</span>
+          <span className="text-xs text-gray-600 max-w-xs font-cairo">تأكد من وجود صورة بانورامية صالحة للتحميل.</span>
         </div>
       )}
 
       {/* Control UI Hint overlay */}
       {!isLoading && !error && (
-        <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2 bg-bg-midnight/60 backdrop-blur-md border border-border-gold/20 py-1.5 px-3 rounded-full pointer-events-none select-none">
-          <Move className="w-3.5 h-3.5 text-gold-primary" />
-          <span className="text-[10px] text-text-secondary font-bold">اسحب بالماوس أو الإصبع للمشاهدة 360°</span>
+        <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2 bg-[#111315] border border-[#E6A821]/45 py-1.5 px-3.5 rounded-full pointer-events-none select-none shadow-md">
+          <Move className="w-3.5 h-3.5 text-[#FDE36E]" aria-hidden="true" />
+          <span className="text-xs text-white font-bold font-cairo">اسحب بالماوس أو الإصبع للمشاهدة 360°</span>
         </div>
       )}
     </div>

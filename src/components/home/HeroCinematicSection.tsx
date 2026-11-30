@@ -1,14 +1,16 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import HeroDesktopWheelSection from './HeroDesktopWheelSection';
 import HeroMobileCinematicSection from './HeroMobileCinematicSection';
 import { HERO_MEDIA } from './heroStory';
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 768px) and (orientation: landscape)';
 const DESKTOP_FINAL_FRAME = '/media/hero/frames/desktop/frame_0381.webp';
+// Smooth 1.5x cadence: zero dropped frames on 60Hz/120Hz displays & mobile decoders
 const DESKTOP_CONTINUOUS_PLAYBACK_RATE = 1.5;
+const REVERSE_WHEEL_PAUSE_THRESHOLD = -14;
 
 type DesktopHintMode = 'start' | 'resume' | null;
 
@@ -33,6 +35,29 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
   const desktopTourCompletedRef = useRef(false);
   const desktopStartedRef = useRef(false);
 
+  const startDesktopPlayback = useCallback(() => {
+    const root = desktopRootRef.current;
+    const video = root?.querySelector('video');
+    if (!video || desktopTourCompletedRef.current || video.ended || video.readyState < 2 || video.error) return;
+    desktopStartedRef.current = true;
+    setDesktopHintMode(null);
+    video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
+    if (video.paused) {
+      void video.play().catch(() => {
+        setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
+      });
+    }
+  }, []);
+
+  const pauseDesktopPlayback = useCallback(() => {
+    const root = desktopRootRef.current;
+    const video = root?.querySelector('video');
+    if (!video || desktopTourCompletedRef.current) return;
+    if (!video.paused) video.pause();
+    video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
+    setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
+  }, []);
+
   useEffect(() => {
     const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
     const update = () => setIsDesktop(mediaQuery.matches);
@@ -53,41 +78,24 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     if (!root) return;
 
     const isInteractiveTarget = (target: EventTarget | null) =>
-      target instanceof Element && Boolean(target.closest('a,button,input,textarea,select'));
+      target instanceof Element && Boolean(target.closest('a,button,input,textarea,select,[data-hero-interactive="true"]'));
 
     const getVideo = () => root.querySelector('video');
-
-    const startDesktopPlayback = () => {
-      const video = getVideo();
-      if (!video || desktopTourCompletedRef.current || video.ended) return;
-      desktopStartedRef.current = true;
-      setDesktopHintMode(null);
-      video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
-      if (video.paused) {
-        void video.play().catch(() => {
-          setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
-        });
-      }
-    };
-
-    const pauseDesktopPlayback = () => {
-      const video = getVideo();
-      if (!video || desktopTourCompletedRef.current) return;
-      if (!video.paused) video.pause();
-      video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
-      setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
-    };
 
     const handleWheelCapture = (event: WheelEvent) => {
       if (event.ctrlKey || desktopTourCompletedRef.current || event.deltaY === 0) return;
       const video = getVideo();
-      // The page must remain scrollable while video data is unavailable.
+      // Keep page scrollable while video data is unavailable or failed.
       if (!video || video.readyState < 2 || video.error) return;
       event.preventDefault();
       event.stopPropagation();
 
-      if (event.deltaY > 0) startDesktopPlayback();
-      else pauseDesktopPlayback();
+      if (event.deltaY > 0) {
+        startDesktopPlayback();
+      } else if (event.deltaY <= REVERSE_WHEEL_PAUSE_THRESHOLD) {
+        // Ignore micro reverse trackpad bounce so playback feels effortless.
+        pauseDesktopPlayback();
+      }
     };
 
     const handlePointerDownCapture = (event: PointerEvent) => {
@@ -96,14 +104,28 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
       if (video && !video.paused) pauseDesktopPlayback();
     };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (desktopTourCompletedRef.current || window.scrollY > 40) return;
+      if (isInteractiveTarget(event.target)) return;
+      if (event.key === 'ArrowDown' || event.key === ' ') {
+        const video = getVideo();
+        if (!video || video.readyState < 2 || video.error) return;
+        event.preventDefault();
+        if (video.paused) startDesktopPlayback();
+        else if (event.key === ' ') pauseDesktopPlayback();
+      }
+    };
+
     root.addEventListener('wheel', handleWheelCapture, { passive: false, capture: true });
     root.addEventListener('pointerdown', handlePointerDownCapture, { capture: true });
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       root.removeEventListener('wheel', handleWheelCapture, true);
       root.removeEventListener('pointerdown', handlePointerDownCapture, true);
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isDesktop]);
+  }, [isDesktop, startDesktopPlayback, pauseDesktopPlayback]);
 
   useEffect(() => {
     if (!isDesktop) {
@@ -142,7 +164,6 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
       }
     };
 
-    // Event-driven final-frame loading; no polling while the video runs.
     const handleMediaReady = () => preloadFinalFrame();
 
     const handleTourComplete = () => {
@@ -169,8 +190,10 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
 
   if (isDesktop === null) {
     return (
-      <div className="relative h-[100svh] w-full overflow-hidden bg-[#060D1A]">
-        {/* Render the appropriate poster before the viewport mode is resolved. */}
+      <div
+        data-pf-full-bleed="true"
+        className="relative h-[100svh] w-full overflow-hidden bg-[#060D1A]"
+      >
         <picture>
           <source media={DESKTOP_MEDIA_QUERY} srcSet={HERO_MEDIA.desktop.poster} />
           <img
@@ -180,41 +203,57 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
             className="absolute inset-0 size-full object-cover"
           />
         </picture>
-        <div className="pointer-events-none absolute inset-0 bg-black/20" />
+        <div className="pointer-events-none absolute inset-0 bg-black/20" aria-hidden="true" />
       </div>
     );
   }
 
   if (!isDesktop) {
     return (
-      <div ref={mobileRootRef} className="relative h-[100svh] w-full bg-[#060D1A]">
+      <div
+        ref={mobileRootRef}
+        data-pf-full-bleed="true"
+        className="relative h-[100svh] w-full bg-[#060D1A]"
+      >
         <HeroMobileCinematicSection searchBar={searchBar} />
       </div>
     );
   }
 
   return (
-    <div ref={desktopRootRef} className="relative h-[100svh] w-full bg-[#060D1A]">
+    <div
+      ref={desktopRootRef}
+      data-pf-full-bleed="true"
+      className="relative h-[100svh] w-full bg-[#060D1A]"
+    >
       <HeroDesktopWheelSection searchBar={searchBar} />
 
       {desktopHintMode && !showDesktopFinal && (
         <div className="pointer-events-none absolute inset-x-0 bottom-7 z-[65] flex justify-center px-4">
-          <div className="flex items-center gap-2 rounded-full border border-[#E6A821]/35 bg-black/75 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur-xl font-cairo">
-            <span className="flex size-7 items-center justify-center rounded-full border border-[#E6A821]/40 bg-[#E6A821]/15 text-[#FDE36E]">
-              <span className="text-base leading-none">↓</span>
+          <button
+            type="button"
+            data-hero-interactive="true"
+            onClick={startDesktopPlayback}
+            className="pointer-events-auto flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#E6A821]/45 bg-black/78 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-[#FDE36E] hover:bg-black/88 active:scale-[0.98] font-cairo"
+          >
+            <span
+              className="flex size-7 items-center justify-center rounded-full border border-[#E6A821]/45 bg-[#E6A821]/18 text-[#FDE36E]"
+              aria-hidden="true"
+            >
+              <span className="text-sm leading-none">↓</span>
             </span>
             <span>
               {desktopHintMode === 'start'
-                ? 'حرّك عجلة الماوس لأسفل مرة واحدة لبدء الجولة'
-                : 'حرّك عجلة الماوس لأسفل لاستكمال الجولة'}
+                ? 'حرّك عجلة الماوس أو اضغط هنا لبدء الجولة'
+                : 'حرّك عجلة الماوس أو اضغط لاستكمال الجولة'}
             </span>
-          </div>
+          </button>
         </div>
       )}
 
       {desktopFinalReady && (
         <div
-          className={`pointer-events-none absolute inset-0 z-[5] overflow-hidden transition-opacity duration-200 ease-out ${
+          className={`pointer-events-none absolute inset-0 z-[5] overflow-hidden transition-opacity duration-300 ease-out ${
             showDesktopFinal ? 'opacity-100' : 'opacity-0'
           }`}
           aria-hidden="true"

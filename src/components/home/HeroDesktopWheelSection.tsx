@@ -14,6 +14,7 @@ import {
   type HeroStoryStop,
 } from './heroStory';
 
+const DESKTOP_PLAYBACK_RATE = 1.5;
 
 type HeroRuntimeWindow = Window & {
   __MAR_HERO_DIAG__?: () => unknown;
@@ -38,31 +39,31 @@ function StoryAction({
 }) {
   const className =
     action.emphasis === 'primary'
-      ? 'inline-flex min-h-7 sm:min-h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#CB841B] via-[#E6A821] to-[#FDE36E] px-2.5 py-1 sm:px-3 sm:py-1.5 text-[0.68rem] sm:text-xs font-bold text-[#111315] shadow-md shadow-[#E6A821]/15 hover:brightness-105 active:scale-[0.98] transition-colors duration-200 font-cairo sm:flex-none cursor-pointer'
-      : 'inline-flex min-h-7 sm:min-h-8 flex-1 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-black/40 hover:bg-white/15 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[0.68rem] sm:text-xs font-bold text-white backdrop-blur-md transition-colors duration-200 hover:border-white/40 font-cairo sm:flex-none cursor-pointer';
+      ? 'inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#CB841B] via-[#E6A821] to-[#FDE36E] px-3.5 py-1.5 text-xs font-bold text-[#111315] shadow-md shadow-[#E6A821]/15 hover:brightness-105 active:scale-[0.98] transition-[filter,transform] duration-200 font-cairo sm:flex-none cursor-pointer'
+      : 'inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-black/50 hover:bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-sm transition-[background-color,border-color] duration-200 hover:border-white/45 font-cairo sm:flex-none cursor-pointer';
 
   const content = (
     <>
       {action.kind === 'inquiry' ? (
-        <MessageCircle className="size-3 sm:size-3.5 text-[#E6A821]" aria-hidden="true" />
+        <MessageCircle className="size-3.5 text-[#FDE36E]" aria-hidden="true" />
       ) : (
-        <Building2 className="size-3 sm:size-3.5" aria-hidden="true" />
+        <Building2 className="size-3.5" aria-hidden="true" />
       )}
       <span>{action.label}</span>
-      {action.kind === 'link' && <ArrowLeft className="size-3 sm:size-3.5" aria-hidden="true" />}
+      {action.kind === 'link' && <ArrowLeft className="size-3.5" aria-hidden="true" />}
     </>
   );
 
   if (action.kind === 'link') {
     return (
-      <Link href={action.href} className={className}>
+      <Link href={action.href} className={className} data-hero-interactive="true">
         {content}
       </Link>
     );
   }
 
   return (
-    <button type="button" className={className} onClick={onOpenInquiry}>
+    <button type="button" className={className} onClick={onOpenInquiry} data-hero-interactive="true">
       {content}
     </button>
   );
@@ -79,27 +80,30 @@ function StoryCardBody({
 }) {
   return (
     <>
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#E6A821] to-transparent opacity-85" />
+      <div
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#E6A821] to-transparent opacity-85"
+        aria-hidden="true"
+      />
 
-      <div className="mb-1.5 sm:mb-2 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#E6A821]/15 px-2 py-0.5 text-[0.62rem] sm:text-[0.68rem] font-bold text-[#FDE36E] border border-[#E6A821]/30 font-cairo shadow-xs">
-          <span className="size-1.5 rounded-full bg-[#E6A821] animate-pulse" />
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6A821]/18 px-2.5 py-0.5 text-xs font-bold text-[#FDE36E] border border-[#E6A821]/35 font-cairo shadow-xs">
+          <span className="size-1.5 rounded-full bg-[#E6A821]" aria-hidden="true" />
           <span>{stop.eyebrow}</span>
         </span>
-        <span className="font-mono text-[0.62rem] sm:text-[0.68rem] font-bold text-white/50 tracking-wider" dir="ltr">
+        <span className="font-mono text-xs font-bold text-white/75 tabular-nums" dir="ltr">
           {stop.sceneNumber} / 05
         </span>
       </div>
 
-      <h2 className="text-balance text-xs sm:text-sm md:text-base font-black leading-snug text-white font-heading drop-shadow-md">
+      <h2 className="text-balance text-sm sm:text-base md:text-lg font-bold leading-snug text-white font-heading drop-shadow-md">
         {stop.title}
       </h2>
-      <p className="mt-1 text-[0.68rem] sm:text-xs leading-relaxed text-white/85 max-w-xs font-cairo drop-shadow-xs line-clamp-2 sm:line-clamp-none">
+      <p className="mt-1.5 text-xs sm:text-[0.8125rem] leading-relaxed text-white/90 max-w-xs font-cairo drop-shadow-xs">
         {stop.description}
       </p>
 
       {stop.actions && (
-        <div className="mt-2.5 flex flex-row gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {stop.actions.map((action) => (
             <StoryAction
               key={`${action.kind}-${action.label}`}
@@ -111,9 +115,12 @@ function StoryCardBody({
       )}
 
       {stop.sceneNumber === '01' && !shouldReduceMotion && (
-        <div className="mt-2 flex items-center gap-1.5 border-t border-white/10 pt-1.5 text-[0.62rem] sm:text-[0.68rem] text-white/65 font-cairo">
-          <span className="size-3.5 rounded-full bg-[#E6A821]/20 border border-[#E6A821]/35 flex items-center justify-center text-[#E6A821] shrink-0">
-            <ArrowDown className="size-2 animate-bounce" aria-hidden="true" />
+        <div className="mt-2.5 flex items-center gap-1.5 border-t border-white/15 pt-2 text-xs text-white/80 font-cairo">
+          <span
+            className="size-4 rounded-full bg-[#E6A821]/20 border border-[#E6A821]/40 flex items-center justify-center text-[#FDE36E] shrink-0"
+            aria-hidden="true"
+          >
+            <ArrowDown className="size-2.5" aria-hidden="true" />
           </span>
           <span>حرّك عجلة الماوس للتجوّل داخل المشروع</span>
         </div>
@@ -135,6 +142,7 @@ export default function HeroDesktopWheelSection({
   const uiRafRef = useRef<number | null>(null);
   const videoFrameRef = useRef<number | null>(null);
   const activeStopIndexRef = useRef(0);
+  const lastAriaPercentRef = useRef(-1);
   const tourCompletedRef = useRef(false);
   const waitingEventsRef = useRef(0);
   const stalledEventsRef = useRef(0);
@@ -161,7 +169,11 @@ export default function HeroDesktopWheelSection({
     if (progressBarRef.current) {
       progressBarRef.current.style.transform = `scaleX(${progress})`;
     }
-    progressTrackRef.current?.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+    const percent = Math.round(progress * 100);
+    if (percent !== lastAriaPercentRef.current) {
+      lastAriaPercentRef.current = percent;
+      progressTrackRef.current?.setAttribute('aria-valuenow', String(percent));
+    }
 
     const nextStopIndex = getActiveHeroStopByVideoProgress(progress, activeStopIndexRef.current);
     if (nextStopIndex !== activeStopIndexRef.current) {
@@ -186,7 +198,6 @@ export default function HeroDesktopWheelSection({
     const video = videoRef.current;
     if (!video || uiRafRef.current !== null || videoFrameRef.current !== null) return;
 
-    // Sync story cards to decoded video frames instead of repainting at display refresh rate.
     if (typeof video.requestVideoFrameCallback === 'function') {
       const onFrame = () => {
         videoFrameRef.current = null;
@@ -199,7 +210,6 @@ export default function HeroDesktopWheelSection({
       return;
     }
 
-    // Graceful fallback on older browsers.
     const tick = () => {
       uiRafRef.current = null;
       syncPresentation();
@@ -217,27 +227,34 @@ export default function HeroDesktopWheelSection({
       video.pause();
       playPausesRef.current += 1;
     }
-    video.playbackRate = 1;
+    video.playbackRate = DESKTOP_PLAYBACK_RATE;
     syncPresentation();
   }, [syncPresentation]);
 
-  const completeTour = useCallback(() => {
-    if (tourCompletedRef.current) return;
-    tourCompletedRef.current = true;
-    pausePlayback();
-    const video = videoRef.current;
-    if (video && Number.isFinite(video.duration)) {
-      video.currentTime = Math.max(video.duration - 0.04, 0);
-    }
-    if (progressBarRef.current) progressBarRef.current.style.transform = 'scaleX(1)';
-    progressTrackRef.current?.setAttribute('aria-valuenow', '100');
-    activeStopIndexRef.current = HERO_STORY_STOPS.length - 1;
-    setActiveStopIndex(HERO_STORY_STOPS.length - 1);
-    setIsStoryCompleted(true);
-    window.dispatchEvent(new CustomEvent('mar:tour-complete'));
-  }, [pausePlayback]);
+  const completeTour = useCallback(
+    (seekToEnd = false) => {
+      if (tourCompletedRef.current) return;
+      tourCompletedRef.current = true;
+      stopUiLoop();
+      pausePlayback();
+      const video = videoRef.current;
+      // Avoid decoder flush backward-seek when video already reached natural end.
+      if (seekToEnd && video && !video.ended && Number.isFinite(video.duration)) {
+        video.currentTime = Math.max(video.duration - 0.04, 0);
+      }
+      if (progressBarRef.current) progressBarRef.current.style.transform = 'scaleX(1)';
+      if (lastAriaPercentRef.current !== 100) {
+        lastAriaPercentRef.current = 100;
+        progressTrackRef.current?.setAttribute('aria-valuenow', '100');
+      }
+      activeStopIndexRef.current = -1;
+      setActiveStopIndex(-1);
+      setIsStoryCompleted(true);
+      window.dispatchEvent(new CustomEvent('mar:tour-complete'));
+    },
+    [pausePlayback, stopUiLoop],
+  );
 
-  // Native video progressive loading avoids allocating a duplicate full-size MP4 Blob.
   useEffect(() => {
     if (shouldReduceMotion) return;
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
@@ -260,7 +277,7 @@ export default function HeroDesktopWheelSection({
 
   useEffect(() => {
     const skip = () => {
-      completeTour();
+      completeTour(false);
       setWasSkipped(true);
     };
     window.addEventListener('mar:tour-skip', skip);
@@ -271,7 +288,7 @@ export default function HeroDesktopWheelSection({
   }, [completeTour]);
 
   useEffect(() => {
-    if (shouldReduceMotion) completeTour();
+    if (shouldReduceMotion) completeTour(false);
   }, [shouldReduceMotion, completeTour]);
 
   useEffect(() => {
@@ -285,7 +302,7 @@ export default function HeroDesktopWheelSection({
         sourceMode: video?.currentSrc ? 'direct' : 'none',
         currentTime: video?.currentTime ?? 0,
         duration: video?.duration ?? 0,
-        playbackRate: video?.playbackRate ?? 1,
+        playbackRate: video?.playbackRate ?? DESKTOP_PLAYBACK_RATE,
         readyState: video?.readyState ?? 0,
         networkState: video?.networkState ?? 0,
         waitingEvents: waitingEventsRef.current,
@@ -310,16 +327,20 @@ export default function HeroDesktopWheelSection({
 
   const displayedStop = shouldReduceMotion
     ? HERO_STORY_STOPS[0]
-    : HERO_STORY_STOPS[activeStopIndex] ?? HERO_STORY_STOPS[0];
+    : activeStopIndex >= 0
+      ? (HERO_STORY_STOPS[activeStopIndex] ?? null)
+      : null;
 
   return (
     <section
       id="mar-story"
+      data-pf-full-bleed="true"
       aria-label="جولة مار العقارية"
       className="relative h-[100svh] w-full bg-[#060D1A]"
     >
       <div className="relative h-screen h-[100svh] w-full overflow-hidden bg-[#060D1A]">
         <div
+          data-pf-overlap-ok="true"
           className={`absolute inset-0 transition-opacity duration-500 ${
             isVideoReady && !wasSkipped && !videoFailed && !shouldReduceMotion ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
@@ -330,6 +351,7 @@ export default function HeroDesktopWheelSection({
             fill
             priority
             sizes="100vw"
+            data-pf-overlap-ok="true"
             className="object-cover"
           />
         </div>
@@ -345,26 +367,41 @@ export default function HeroDesktopWheelSection({
             disablePictureInPicture
             aria-hidden="true"
             tabIndex={-1}
-            className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${
+            data-pf-overlap-ok="true"
+            className={`absolute inset-0 size-full object-cover transform-gpu transition-opacity duration-300 ${
               isVideoReady ? 'opacity-100' : 'opacity-0'
             }`}
             onLoadedData={(event) => {
               const video = event.currentTarget;
               video.pause();
-              video.playbackRate = 1;
+              video.playbackRate = DESKTOP_PLAYBACK_RATE;
               markMediaReady();
               syncPresentation();
             }}
             onCanPlay={markMediaReady}
-            onPlay={() => { playStartsRef.current += 1; startUiLoop(); }}
+            onPlay={() => {
+              playStartsRef.current += 1;
+              startUiLoop();
+            }}
             onPause={() => {
               stopUiLoop();
               syncPresentation();
             }}
-            onTimeUpdate={() => syncPresentation()}
-            onWaiting={() => { waitingEventsRef.current += 1; }}
-            onStalled={() => { stalledEventsRef.current += 1; }}
-            onEnded={() => completeTour()}
+            onSeeked={() => {
+              syncPresentation();
+            }}
+            onTimeUpdate={(event) => {
+              if (event.currentTarget.seeking || (videoFrameRef.current === null && uiRafRef.current === null)) {
+                syncPresentation();
+              }
+            }}
+            onWaiting={() => {
+              waitingEventsRef.current += 1;
+            }}
+            onStalled={() => {
+              stalledEventsRef.current += 1;
+            }}
+            onEnded={() => completeTour(false)}
             onError={() => {
               if (tourCompletedRef.current) return;
               (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
@@ -374,42 +411,45 @@ export default function HeroDesktopWheelSection({
                 error: 'Unable to play the cinematic tour',
               };
               setVideoFailed(true);
-              completeTour();
+              completeTour(false);
             }}
           />
         )}
 
         <div
+          data-pf-overlap-ok="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(6,13,26,0.48)_0%,rgba(6,13,26,0.06)_45%,rgba(6,13,26,0.46)_100%)]"
           aria-hidden="true"
         />
 
         {!isVideoReady && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
-          <div className="absolute right-8 top-24 z-20 min-w-44 rounded-full border border-[#E6A821]/30 bg-black/60 px-4 py-2 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
+          <div className="absolute left-1/2 -translate-x-1/2 top-24 z-30 min-w-44 rounded-full border border-[#E6A821]/35 bg-[#111315]/90 px-4 py-2 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
             <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-[#E6A821] animate-pulse" />
+              <span className="size-2 rounded-full bg-[#E6A821]" aria-hidden="true" />
               <span>جارٍ تحميل الجولة السينمائية…</span>
-
             </div>
           </div>
         )}
 
         {videoFailed && (
-          <div className="absolute right-8 top-24 z-20 rounded-full border border-white/15 bg-black/60 px-4 py-2 text-xs text-white/80 backdrop-blur-md font-cairo">
+          <div className="absolute left-1/2 -translate-x-1/2 top-24 z-30 rounded-full border border-white/20 bg-[#111315]/90 px-4 py-2 text-xs text-white/90 backdrop-blur-md font-cairo">
             تعذّر تشغيل الجولة على هذا الجهاز
           </div>
         )}
 
-        <div className="pointer-events-none absolute inset-y-0 right-10 lg:right-16 xl:right-24 z-20 flex items-center">
+        <div
+          data-pf-overlap-ok="true"
+          className="pointer-events-none absolute inset-y-0 right-10 lg:right-16 xl:right-24 z-20 flex items-center"
+        >
           <AnimatePresence mode="wait" initial={false}>
-            {displayedStop.desktopSide === 'right' && !isStoryCompleted && (
+            {displayedStop && displayedStop.desktopSide === 'right' && !isStoryCompleted && (
               <motion.article
                 key={displayedStop.id}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.98 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto w-full max-w-[21.5rem] rounded-2xl border border-white/15 hover:border-[#E6A821]/40 bg-black/65 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-xl relative overflow-hidden transition-colors duration-200"
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-auto w-full max-w-[22.5rem] rounded-2xl border border-white/18 hover:border-[#E6A821]/45 bg-black/72 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
               >
                 <StoryCardBody stop={displayedStop} shouldReduceMotion={shouldReduceMotion} openInquiry={openInquiry} />
               </motion.article>
@@ -417,16 +457,19 @@ export default function HeroDesktopWheelSection({
           </AnimatePresence>
         </div>
 
-        <div className="pointer-events-none absolute inset-y-0 left-10 lg:left-16 xl:left-24 z-20 flex items-center">
+        <div
+          data-pf-overlap-ok="true"
+          className="pointer-events-none absolute inset-y-0 left-10 lg:left-16 xl:left-24 z-20 flex items-center"
+        >
           <AnimatePresence mode="wait" initial={false}>
-            {displayedStop.desktopSide === 'left' && !isStoryCompleted && (
+            {displayedStop && displayedStop.desktopSide === 'left' && !isStoryCompleted && (
               <motion.article
                 key={displayedStop.id}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.98 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto w-full max-w-[21.5rem] rounded-2xl border border-white/15 hover:border-[#E6A821]/40 bg-black/65 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-xl relative overflow-hidden transition-colors duration-200"
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-auto w-full max-w-[22.5rem] rounded-2xl border border-white/18 hover:border-[#E6A821]/45 bg-black/72 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
               >
                 <StoryCardBody stop={displayedStop} shouldReduceMotion={shouldReduceMotion} openInquiry={openInquiry} />
               </motion.article>
@@ -436,10 +479,11 @@ export default function HeroDesktopWheelSection({
 
         {searchBar && (
           <div
-            className={`absolute inset-x-0 z-[60] flex justify-center px-3 transition-[opacity,transform] duration-500 bottom-10 lg:bottom-12 ${
+            aria-hidden={!(shouldReduceMotion || isStoryCompleted)}
+            className={`absolute inset-x-0 z-[60] flex justify-center px-3 transition-[opacity,transform,visibility] duration-500 ease-out bottom-10 lg:bottom-12 ${
               shouldReduceMotion || isStoryCompleted
-                ? 'opacity-100 translate-y-0 pointer-events-auto'
-                : 'opacity-0 translate-y-5 pointer-events-none'
+                ? 'visible opacity-100 translate-y-0 pointer-events-auto'
+                : 'invisible opacity-0 translate-y-5 pointer-events-none'
             }`}
           >
             <div className="w-full max-w-5xl">{searchBar}</div>
@@ -458,7 +502,7 @@ export default function HeroDesktopWheelSection({
           >
             <div
               ref={progressBarRef}
-              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#CB841B] via-[#E6A821] to-[#FDE36E] shadow-[0_0_12px_rgba(230,168,33,0.5)] will-change-transform"
+              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#CB841B] via-[#E6A821] to-[#FDE36E] will-change-transform"
             />
           </div>
         )}

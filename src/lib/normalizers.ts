@@ -1,10 +1,17 @@
 // src/lib/normalizers.ts
 import { Property, Project } from './mockData';
+import { normalizePropertyFeatures } from './propertyFeatures';
 
 export function normalizeProperty(prop: any): Property {
   if (!prop) return null as any;
   if (prop.location && prop.specs && prop.pricing && prop.media) {
-    return prop as Property;
+    return {
+      ...prop,
+      specs: {
+        ...prop.specs,
+        features: normalizePropertyFeatures(prop.specs.features),
+      },
+    } as Property;
   }
   return {
     id: prop.id,
@@ -41,7 +48,7 @@ export function normalizeProperty(prop: any): Property {
       totalFloors: prop.total_floors || undefined,
       view: prop.view || '',
       direction: prop.direction || undefined,
-      features: prop.features || []
+      features: normalizePropertyFeatures(prop.features)
     },
     pricing: {
       price: prop.price || 0,

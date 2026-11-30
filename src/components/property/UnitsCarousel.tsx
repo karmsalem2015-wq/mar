@@ -19,7 +19,7 @@ export default function UnitsCarousel({ properties }: UnitsCarouselProps) {
         {properties.map((prop) => (
           <div
             key={prop.id}
-            className="w-[285px] sm:w-[340px] lg:w-[370px] shrink-0 ps-1"
+            className="w-[290px] sm:w-[340px] lg:w-[370px] shrink-0 ps-1 h-full flex"
           >
             <PropertyCard property={prop} />
           </div>

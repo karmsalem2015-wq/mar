@@ -15,15 +15,15 @@ interface BrandMarkProps {
 }
 
 const HEADER_LOGO_SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'h-9 sm:h-10 w-auto',
-  md: 'h-11 sm:h-12 md:h-13 w-auto',
-  lg: 'h-12 sm:h-14 md:h-16 w-auto',
+  sm: 'h-7 sm:h-9 w-auto',
+  md: 'h-8 sm:h-10 xl:h-12 w-auto',
+  lg: 'h-10 sm:h-13 md:h-15 w-auto',
 };
 
 const FOOTER_LOGO_SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
   sm: 'h-9 w-auto',
   md: 'h-11 sm:h-12 md:h-14 w-auto',
-  lg: 'h-[64px] sm:h-[68px] md:h-[72px] w-auto',
+  lg: 'h-[60px] sm:h-[64px] md:h-[68px] w-auto',
 };
 
 const ICON_SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
@@ -49,23 +49,23 @@ export default function BrandMark({
     (isFooter
       ? BRAND.footerLogo || '/mar-logo-gold.png'
       : useIcon
-      ? BRAND.icon || '/icon.png'
-      : BRAND.headerLogo || '/heder-logo.png');
+        ? BRAND.icon || '/icon.png'
+        : BRAND.headerLogo || '/heder-logo.png');
 
   const isWhite = variant === 'white' || variant === 'footer';
   const isSquareIcon = useIcon || logoSrc === BRAND.icon || logoSrc === '/icon.png';
-  
+
   const sizeClasses = isSquareIcon
     ? ICON_SIZE_CLASSES[size]
     : isFooter
-    ? FOOTER_LOGO_SIZE_CLASSES[size]
-    : HEADER_LOGO_SIZE_CLASSES[size];
+      ? FOOTER_LOGO_SIZE_CLASSES[size]
+      : HEADER_LOGO_SIZE_CLASSES[size];
 
   return (
     <Link
       href="/"
       aria-label={`${BRAND.nameAr} — الرئيسية`}
-      className={`group inline-flex items-center gap-3 sm:gap-3.5 transition-all duration-300 hover:opacity-95 ${className}`}
+      className={`group inline-flex items-center gap-2 sm:gap-2.5 transition-opacity duration-200 hover:opacity-95 ${className}`}
     >
       <div className="relative flex shrink-0 items-center">
         <Image
@@ -81,30 +81,21 @@ export default function BrandMark({
 
       {withArabicText && !compact && (
         <div
-          className={`flex flex-col border-r pr-3 sm:pr-3.5 text-right justify-center select-none ${
-            isWhite ? 'border-[#E6A821]/30' : 'border-gray-200'
+          className={`flex flex-col border-r pr-2 sm:pr-2.5 text-right justify-center select-none ${
+            isWhite ? 'border-[#E6A821]/35' : 'border-gray-200'
           }`}
         >
           <span
-            className="font-cairo text-sm sm:text-base md:text-lg lg:text-xl font-black tracking-wide leading-tight transition-all duration-300 group-hover:brightness-110"
-            style={
-              isWhite
-                ? {
-                    background:
-                      'linear-gradient(135deg, #FFF1AC 0%, #F5C042 22%, #E58D1B 50%, #B85F08 75%, #FCD868 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45))',
-                  }
-                : undefined
-            }
+            className={`font-heading text-sm sm:text-base xl:text-lg font-bold leading-tight whitespace-nowrap transition-colors duration-200 ${
+              isWhite ? 'text-[#FDE36E]' : 'text-brand-black'
+            }`}
           >
             {BRAND.nameAr}
           </span>
           {showSubtitle && (
             <span
-              className={`font-cairo text-[10px] sm:text-[11px] font-bold tracking-wider leading-none mt-1 transition-colors ${
-                isWhite ? 'text-[#F5C042]/90' : 'text-[#CAA048]'
+              className={`hidden xl:block font-cairo text-xs font-semibold leading-none mt-1 whitespace-nowrap transition-colors ${
+                isWhite ? 'text-white/85' : 'text-[#8A6208]'
               }`}
             >
               {BRAND.promiseAr}

@@ -3,6 +3,12 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
+type ScrollToEventDetail = {
+  target?: string | number | HTMLElement;
+  immediate?: boolean;
+  offset?: number;
+};
+
 export default function SmoothScrollProvider({
   children,
 }: {
@@ -19,20 +25,55 @@ export default function SmoothScrollProvider({
       navigator.maxTouchPoints > 0 ||
       window.matchMedia('(pointer: coarse)').matches;
 
+    const handleNativeScrollTo = (event: Event) => {
+      const detail = (event as CustomEvent<ScrollToEventDetail>).detail;
+      if (!detail?.target) return;
+      if (typeof detail.target === 'number') {
+        window.scrollTo({ top: detail.target, behavior: detail.immediate ? 'auto' : 'smooth' });
+        return;
+      }
+      const el =
+        typeof detail.target === 'string'
+          ? document.querySelector<HTMLElement>(detail.target)
+          : detail.target;
+      el?.scrollIntoView({ behavior: detail.immediate ? 'auto' : 'smooth', block: 'start' });
+    };
+
     if (prefersReducedMotion || isTouchDevice) {
-      return; // Mobile touch devices use native 120Hz ProMotion compositor scrolling
+      window.addEventListener('mar:scroll-to', handleNativeScrollTo);
+      return () => {
+        window.removeEventListener('mar:scroll-to', handleNativeScrollTo);
+      };
     }
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 0.72,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.2,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.15,
       infinite: false,
     });
+
+    const handleLenisScrollTo = (event: Event) => {
+      const detail = (event as CustomEvent<ScrollToEventDetail>).detail;
+      if (!detail || detail.target === undefined) return;
+      lenis.resize();
+      lenis.scrollTo(detail.target, {
+        immediate: Boolean(detail.immediate),
+        offset: detail.offset ?? 0,
+        force: true,
+      });
+    };
+
+    const handleTourComplete = () => {
+      lenis.resize();
+    };
+
+    window.addEventListener('mar:scroll-to', handleLenisScrollTo);
+    window.addEventListener('mar:tour-complete', handleTourComplete);
 
     let rafId: number;
     function raf(time: number) {
@@ -44,6 +85,8 @@ export default function SmoothScrollProvider({
 
     return () => {
       cancelAnimationFrame(rafId);
+      window.removeEventListener('mar:scroll-to', handleLenisScrollTo);
+      window.removeEventListener('mar:tour-complete', handleTourComplete);
       lenis.destroy();
     };
   }, []);

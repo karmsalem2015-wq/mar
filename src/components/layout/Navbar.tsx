@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -22,6 +22,7 @@ export default function Navbar() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [isPastHero, setIsPastHero] = useState(false);
   const [isTourCompleted, setIsTourCompleted] = useState(false);
+  const scrollRafRef = useRef<number | null>(null);
   const openInquiry = useInquiryStore((state) => state.open);
 
   const handleSkipTour = () => {
@@ -29,11 +30,14 @@ export default function Navbar() {
     window.dispatchEvent(new Event('mar:tour-skip'));
     setIsTourCompleted(true);
     window.dispatchEvent(new Event('mar:tour-complete'));
-    document.getElementById('content-start')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    window.dispatchEvent(
+      new CustomEvent('mar:scroll-to', {
+        detail: { target: '#content-start', immediate: true },
+      }),
+    );
   };
 
   const checkHeroExit = useCallback(() => {
-    // 1. Homepage: Content begins at #content-start right after the villa tour (#mar-story)
     const contentStart = document.getElementById('content-start');
     if (contentStart) {
       const rect = contentStart.getBoundingClientRect();
@@ -48,7 +52,6 @@ export default function Navbar() {
       return;
     }
 
-    // 2. Other pages: Check the first section (hero banner)
     const firstSection =
       document.querySelector('main > section:first-of-type') ||
       document.querySelector('section:first-of-type');
@@ -58,7 +61,6 @@ export default function Navbar() {
       return;
     }
 
-    // 3. Fallback: Scroll position
     setIsPastHero(window.scrollY > 400);
   }, []);
 
@@ -67,25 +69,36 @@ export default function Navbar() {
     const rafId = requestAnimationFrame(checkHeroExit);
     const timeoutId = setTimeout(checkHeroExit, 100);
 
+    const handleScroll = () => {
+      if (scrollRafRef.current !== null) return;
+      scrollRafRef.current = requestAnimationFrame(() => {
+        scrollRafRef.current = null;
+        checkHeroExit();
+      });
+    };
+
     const handleTourComplete = () => setIsTourCompleted(true);
     const handleResize = () => {
       if (window.matchMedia('(min-width: 64rem)').matches) setShowMobileMenu(false);
       checkHeroExit();
     };
     window.addEventListener('mar:tour-complete', handleTourComplete);
-    window.addEventListener('scroll', checkHeroExit, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize);
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (scrollRafRef.current !== null) {
+        cancelAnimationFrame(scrollRafRef.current);
+        scrollRafRef.current = null;
+      }
       clearTimeout(timeoutId);
       window.removeEventListener('mar:tour-complete', handleTourComplete);
-      window.removeEventListener('scroll', checkHeroExit);
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
     };
   }, [checkHeroExit, pathname]);
 
-  // Single item pages (like single property or single project) show the dark header immediately
   const isSinglePage =
     pathname.startsWith('/property/') ||
     (pathname.startsWith('/projects/') && pathname !== '/projects');
@@ -101,22 +114,22 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[45] w-full font-almarai transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-[45] w-full font-almarai transition-[background-color,border-color,box-shadow] duration-300 ${
         showMobileMenu
-          ? 'border-b border-white/15 bg-black/95 shadow-[0_12px_40px_rgba(0,0,0,0.60)] backdrop-blur-2xl'
+          ? 'border-b border-white/15 bg-black/95 shadow-[0_12px_40px_rgba(0,0,0,0.60)] backdrop-blur-xl'
           : showDarkHeader
-          ? 'border-b border-white/15 bg-black/85 shadow-[0_12px_40px_rgba(0,0,0,0.40)] backdrop-blur-xl'
-          : 'border-b-transparent bg-transparent shadow-none backdrop-blur-none pointer-events-auto'
+            ? 'border-b border-white/15 bg-black/88 shadow-[0_12px_40px_rgba(0,0,0,0.40)] backdrop-blur-md'
+            : 'border-b-transparent bg-gradient-to-b from-black/72 via-black/38 to-transparent shadow-none backdrop-blur-none pointer-events-auto'
       }`}
     >
-      <div className="mx-auto flex h-16 sm:h-20 w-full max-w-[1600px] items-center justify-between px-4 sm:px-8 lg:px-12">
-        <BrandMark priority variant="white" size="lg" withArabicText className="max-[360px]:[&_img]:h-9" />
+      <div className="mar-header-bar mar-container flex min-h-16 sm:min-h-20 py-2 flex-nowrap lg:flex-wrap items-center justify-between gap-x-2 gap-y-1.5 lg:gap-x-3">
+        <BrandMark priority variant="white" size="md" withArabicText className="shrink min-w-0 max-[420px]:[&_img]:h-7" />
 
         <nav
-          className={`hidden items-center gap-1 rounded-2xl p-1 transition-all lg:flex ${
+          className={`hidden items-center justify-center flex-wrap gap-0.5 xl:gap-1 rounded-2xl p-1 transition-[background-color,border-color] duration-200 lg:flex max-w-full ${
             showDarkHeader
-              ? 'border border-white/15 bg-black/40 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.3)]'
-              : 'border border-white/20 bg-black/28 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.25)]'
+              ? 'border border-white/15 bg-black/45 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.3)]'
+              : 'border border-white/20 bg-black/32 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.25)]'
           }`}
           aria-label="التنقل الرئيسي"
         >
@@ -129,43 +142,43 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative flex min-h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-semibold transition-colors lg:px-4 lg:text-sm ${
+                className={`relative flex min-h-9 xl:min-h-10 items-center gap-1.5 xl:gap-2 rounded-xl px-2 xl:px-3.5 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-[#E6A821] font-bold'
-                    : 'text-white/85 hover:text-white hover:bg-white/10'
+                    ? 'text-[#FDE36E] font-bold'
+                    : 'text-white/90 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="mar-active-navigation"
-                    className="absolute inset-0 rounded-xl border border-[#E6A821]/50 bg-white/12 shadow-inner"
+                    className="absolute inset-0 rounded-xl border border-[#E6A821]/55 bg-white/12 shadow-inner"
                     transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
-                <Icon className="relative z-10 size-4" aria-hidden="true" />
-                <span className="relative z-10">{link.label}</span>
+                <Icon className="relative z-10 hidden xl:inline-block size-4 shrink-0" aria-hidden="true" />
+                <span className="relative z-10 whitespace-nowrap">{link.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {pathname === '/' && !isPastHero && !isTourCompleted && !showMobileMenu && (
             <button
               type="button"
               onClick={handleSkipTour}
               aria-label="تخطي الجولة"
-              className="inline-flex items-center gap-1.5 min-h-11 px-3 sm:px-4 text-xs font-semibold text-white bg-black/28 hover:bg-black/50 border border-white/20 hover:border-white/40 rounded-full backdrop-blur-md transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-1.5 min-h-10 sm:min-h-11 px-2.5 sm:px-3.5 text-xs font-semibold text-white bg-black/48 hover:bg-black/70 border border-white/25 hover:border-white/45 rounded-full backdrop-blur-md transition-[background-color,border-color] duration-200 shadow-sm cursor-pointer whitespace-nowrap"
             >
               <span>تخطي <span className="hidden sm:inline">الجولة</span></span>
-              <ArrowDown className="size-3.5 text-white/80" aria-hidden="true" />
+              <ArrowDown className="size-3.5 text-white/85" aria-hidden="true" />
             </button>
           )}
 
           <div className="hidden items-center lg:flex">
             <button
               type="button"
-              className="btn-premium-gold min-h-11 px-6 text-xs font-bold cursor-pointer"
+              className="btn-premium-gold min-h-10 xl:min-h-11 px-4 xl:px-5 text-xs font-bold cursor-pointer whitespace-nowrap"
               onClick={openInquiry}
             >
               احجز استشارتك
@@ -175,12 +188,12 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setShowMobileMenu((isOpen) => !isOpen)}
-            className="flex size-11 items-center justify-center rounded-xl border border-white/20 text-white bg-black/35 backdrop-blur-md hover:bg-black/50 transition-colors lg:hidden"
+            className="flex size-11 items-center justify-center rounded-xl border border-white/25 text-white bg-black/45 backdrop-blur-md hover:bg-black/60 transition-colors lg:hidden"
             aria-label={showMobileMenu ? 'إغلاق القائمة' : 'فتح القائمة'}
             aria-expanded={showMobileMenu}
             aria-controls="mobile-navigation"
           >
-            {showMobileMenu ? <X className="size-5" /> : <Menu className="size-5" />}
+            {showMobileMenu ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -193,7 +206,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-            className="w-full border-t border-white/15 bg-black/95 px-4 py-4 shadow-2xl backdrop-blur-2xl lg:hidden overflow-hidden flex flex-col gap-2"
+            className="w-full border-t border-white/15 bg-black/95 px-4 py-4 shadow-2xl backdrop-blur-xl lg:hidden overflow-hidden flex flex-col gap-2"
             aria-label="التنقل على الهاتف"
           >
             {NAV_LINKS.map((link) => {
@@ -206,10 +219,10 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setShowMobileMenu(false)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-sm transition-all ${
+                  className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-sm transition-colors ${
                     isActive
-                      ? 'bg-white/10 font-bold text-[#E6A821] border border-[#E6A821]/40'
-                      : 'text-white/80 hover:bg-white/10 hover:text-white'
+                      ? 'bg-white/10 font-bold text-[#FDE36E] border border-[#E6A821]/45'
+                      : 'text-white/85 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <Icon className="size-4" aria-hidden="true" />
@@ -218,7 +231,6 @@ export default function Navbar() {
               );
             })}
 
-            {/* زر احجز استشارتك في الموبايل داخل القائمة */}
             <div className="pt-3 mt-1 border-t border-white/10">
               <button
                 type="button"

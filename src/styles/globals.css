@@ -2,35 +2,89 @@
 
 @import "tailwindcss";
 
-/* Fluid sizing for the public pages. */
+/* ----------------------------------------------------
+   0. Two-Tier Desktop-First to All-Screens Architecture
+      Tier 1 (>= 1024px): 2D Proportional Scaling + 73vw Framed Content (~13.5% margins)
+      Tier 2 (<  1024px): Native 100% Root + Responsive Structural Reflow
+   ---------------------------------------------------- */
+html {
+  font-size: 100%;
+  scrollbar-gutter: auto;
+  text-size-adjust: 100%;
+  font-synthesis-weight: none;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: clamp(65%, min(calc(0.15rem + 0.885vw), calc(0.15rem + 1.574dvh)), 125%);
+  }
+}
+
+/* Tier 1 Readability Floor for compact & mid-range desktop viewports (1024px - 1600px) */
+@media (min-width: 1024px) and (max-width: 1600px) {
+  body {
+    font-size: max(1rem, 13px);
+  }
+  .text-xs {
+    font-size: max(0.75rem, 12px);
+  }
+  .text-sm {
+    font-size: max(0.875rem, 13px);
+  }
+  .text-base {
+    font-size: max(1rem, 14px);
+  }
+}
+
+/* Public layout containers & typographic scale */
 @layer components {
   .mar-container {
     inline-size: 100%;
-    max-inline-size: 80rem;
     margin-inline: auto;
-    padding-inline: clamp(1rem, 0.55rem + 1.8vw, 2.5rem);
+    padding-inline: clamp(1rem, 0.75rem + 1.6vw, 2rem);
+  }
+
+  @media (min-width: 1024px) {
+    .mar-container {
+      inline-size: min(73%, 96rem);
+      max-inline-size: min(73%, 96rem);
+      padding-inline: 0;
+    }
   }
 
   .mar-section-space {
-    padding-block: clamp(2.75rem, 2.1rem + 2.6vw, 5rem);
+    padding-block: clamp(2.75rem, 2.1rem + 2.4vw, 5rem);
   }
 
   .mar-section-title {
-    font-size: clamp(1.375rem, 1.06rem + 0.75vw, 1.625rem);
+    font-size: max(clamp(1.5rem, 1.15rem + 0.9vw, 2.125rem), 21px);
     line-height: 1.3;
     text-wrap: balance;
   }
 
   .mar-section-lead {
-    font-size: clamp(0.875rem, 0.82rem + 0.25vw, 0.9375rem);
-    line-height: 1.85;
+    font-size: max(clamp(0.875rem, 0.84rem + 0.2vw, 1rem), 13.5px);
+    line-height: 1.8;
     text-wrap: pretty;
   }
 
   .mar-page-title {
-    font-size: clamp(2rem, 1.2rem + 1.5vw, 2.625rem);
+    font-size: max(clamp(2.125rem, 1.35rem + 1.8vw, 3.125rem), 28px);
     line-height: 1.22;
     text-wrap: balance;
+  }
+}
+
+/* Mobile landscape chrome & vertical crush protection */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mar-header-bar {
+    height: 3.25rem !important;
+  }
+
+  .mar-subpage-hero {
+    min-height: auto !important;
+    padding-top: 4.5rem !important;
+    padding-bottom: 2.25rem !important;
   }
 }
 
@@ -47,9 +101,10 @@
   --brand-white: #FFFFFF;
   --brand-cream: #F7F7F7;
   --brand-cream-warm: #FAF8F5;
+
   /* Brand Accent Colors (Architectural Luxury: Black, Gold & White) */
   --brand-blue: #E6A821;
-  --brand-blue-deep: #B76F0B;
+  --brand-blue-deep: #8A6208;
   --brand-blue-navy: #111315;
   --brand-blue-pale: #FDF8ED;
 
@@ -69,22 +124,22 @@
   --bg-glass: rgba(255, 255, 255, 0.92);
   --bg-overlay: rgba(18, 18, 18, 0.65);
 
-  /* Brand Gold & Orange-Amber Accents (Authentic MAR Luxury Palette Extracted Directly From Logo) */
+  /* Brand Gold & Orange-Amber Accents */
   --gold-pale: #FDF8ED;
   --gold-light: #FDE36E;
   --gold-primary: #E6A821;
   --gold-warm: #CB841B;
-  --gold-deep: #B76F0B;
-  --gold-dark: #965705;
+  --gold-deep: #8A6208;
+  --gold-dark: #704E06;
 
-  /* Typography Colors (High-contrast Black, Charcoal & Gold) */
+  /* Typography Colors (WCAG AA compliant contrast on light backgrounds) */
   --text-primary: #121212;
-  --text-secondary: #4A4A4A;
-  --text-muted: #7A7A7A;
-  --text-subtle: #9E9E9E;
-  --text-gold: #E6A821;
-  --text-gold-pale: #CB841B;
-  --text-blue: #E6A821;
+  --text-secondary: #404040;
+  --text-muted: #525252;
+  --text-subtle: #666666;
+  --text-gold: #8A6208;
+  --text-gold-pale: #9A6700;
+  --text-blue: #8A6208;
 
   /* Borders & Dividers */
   --border-gold: rgba(230, 168, 33, 0.35);
@@ -94,11 +149,11 @@
   --border-light: rgba(0, 0, 0, 0.08);
   --border-white: rgba(0, 0, 0, 0.06);
 
-  /* Property Sales Status Colors */
-  --status-available: #16A34A;
-  --status-reserved: #EA580C;
-  --status-sold: #DC2626;
-  --status-soon: #E6A821;
+  /* Property Sales Status Colors (WCAG AA >= 4.5:1 with #FFFFFF text) */
+  --status-available: #15803D;
+  --status-reserved: #C2410C;
+  --status-sold: #B91C1C;
+  --status-soon: #8A6208;
 
   /* Gradients */
   --grad-brand-blue: linear-gradient(135deg, #CB841B 0%, #FDE36E 35%, #E6A821 70%, #B76F0B 100%);
@@ -128,7 +183,6 @@
    Tailwind CSS v4 Theme Adaptations
    ---------------------------------------------------- */
 @theme {
-  /* Brand Tokens */
   --color-brand-black: var(--brand-black);
   --color-brand-black-pure: var(--brand-black-pure);
   --color-brand-black-soft: var(--brand-black-soft);
@@ -140,7 +194,6 @@
   --color-brand-blue-navy: var(--brand-blue-navy);
   --color-brand-blue-pale: var(--brand-blue-pale);
 
-  /* Colors */
   --color-bg-midnight: var(--bg-midnight);
   --color-bg-deep: var(--bg-deep);
   --color-bg-navy: var(--bg-navy);
@@ -177,7 +230,6 @@
   --color-status-sold: var(--status-sold);
   --color-status-soon: var(--status-soon);
 
-  /* Fonts */
   --font-almarai: var(--font-mar-almarai), 'Almarai', system-ui, -apple-system, sans-serif;
   --font-alexandria: var(--font-mar-alexandria), 'Alexandria', system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-mar-almarai), 'Almarai', system-ui, -apple-system, sans-serif;
@@ -187,10 +239,8 @@
   --font-numbers: var(--font-mar-almarai), 'Almarai', system-ui, -apple-system, sans-serif;
   --font-latin-display: var(--font-mar-latin-display), Georgia, serif;
 
-  /* Transitions */
   --transition-timing-function-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Animations */
   --animate-marquee: marquee 80s linear infinite;
   --animate-marquee-ltr: marquee-ltr 120s linear infinite;
   --animate-marquee-rtl: marquee-rtl 80s linear infinite;
@@ -199,7 +249,6 @@
     0% {
       transform: translateX(0%);
     }
-
     100% {
       transform: translateX(-50%);
     }
@@ -209,7 +258,6 @@
     0% {
       transform: translateX(-50%);
     }
-
     100% {
       transform: translateX(0%);
     }
@@ -219,7 +267,6 @@
     0% {
       transform: translateX(0%);
     }
-
     100% {
       transform: translateX(50%);
     }
@@ -227,19 +274,20 @@
 }
 
 /* ----------------------------------------------------
-   2. Base Styles & Body Configuration (MAR Architectural)
+   2. Base Styles & Arabic Typography Integrity
    ---------------------------------------------------- */
 @layer base {
   body {
     background-color: var(--brand-white);
     color: var(--text-primary);
     font-family: var(--font-mar-tajawal), 'Tajawal', system-ui, sans-serif;
-    font-weight: 500;
-    overflow-x: hidden;
+    font-weight: 400;
+    font-synthesis-weight: none;
   }
 
   p {
-    font-weight: 500;
+    font-weight: 400;
+    text-wrap: pretty;
   }
 
   h1,
@@ -250,6 +298,25 @@
   h6 {
     font-family: var(--font-mar-almarai), 'Almarai', system-ui, sans-serif;
     color: var(--brand-black);
+    text-wrap: balance;
+    letter-spacing: 0;
+  }
+
+  /* Cursive Arabic script must never receive positive/negative letter-spacing */
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] p,
+  [dir="rtl"] span,
+  [dir="rtl"] a,
+  [dir="rtl"] button,
+  [dir="rtl"] label {
+    letter-spacing: 0;
+  }
+
+  [dir="ltr"] {
+    letter-spacing: normal;
   }
 
   ::selection {
@@ -268,28 +335,17 @@
 .font-tajawal,
 .font-cairo {
   font-family: var(--font-mar-tajawal), 'Tajawal', system-ui, sans-serif;
-  font-weight: 500;
 }
 
 .font-alexandria {
   font-family: var(--font-mar-alexandria), 'Alexandria', system-ui, sans-serif;
 }
 
-/* Scoped lead-copy hierarchy for public-facing sections only. */
 .mar-section-lead.font-cairo {
   font-weight: 400;
 }
 
-/* ----------------------------------------------------
-   Almarai Architectural Typography Targets:
-   1. Tabs & View Switchers
-   2. Header & Navbar Navigation
-   3. All Button Texts & Interactive CTAs
-   4. Card Internal Titles & Sub-headings
-   5. Numbers, Prices, Specs & Data Counters
-   ---------------------------------------------------- */
-
-/* 1. Header & Navigation */
+/* Almarai Architectural Typography Targets */
 header,
 header nav,
 header a,
@@ -299,7 +355,6 @@ header button,
   font-family: var(--font-mar-almarai), 'Almarai', system-ui, sans-serif !important;
 }
 
-/* 2. Tabs, View Switchers & Category Filter Buttons */
 [role="tab"],
 .tab-btn,
 .tab-item,
@@ -310,7 +365,6 @@ header button,
   font-family: var(--font-mar-almarai), 'Almarai', system-ui, sans-serif !important;
 }
 
-/* 3. All Buttons & CTA Links */
 button,
 .btn,
 .btn-premium-gold,
@@ -324,7 +378,6 @@ button,
   font-family: var(--font-mar-almarai), 'Almarai', system-ui, sans-serif !important;
 }
 
-/* 4. Card Internal Titles */
 .card h3,
 .card h4,
 .card-title,
@@ -337,16 +390,16 @@ article h4,
   font-family: var(--font-mar-almarai), 'Almarai', system-ui, sans-serif !important;
 }
 
-/* 5. Numbers, Prices, Specs & Data Values */
 .price-value,
 .stat-number,
 .spec-number,
 .stat-count,
 [data-number] {
   font-family: var(--font-mar-almarai), 'Almarai', system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Custom Scrollbar Styles for the entire site & scrollable panels - Desktop Only */
+/* Custom Scrollbar Styles - Desktop Only */
 @media (min-width: 1024px) {
   html {
     scrollbar-width: thin;
@@ -362,7 +415,6 @@ article h4,
     background: var(--brand-cream);
   }
 
-  /* Custom scrollbar track offset to start below the header row */
   .custom-table-wrapper::-webkit-scrollbar-track:vertical {
     margin-top: 53px;
   }
@@ -382,13 +434,10 @@ article h4,
 /* ----------------------------------------------------
    3. Pure CSS Animations & Keyframes
    ---------------------------------------------------- */
-
-/* Button Shimmer Overlay Effect */
 @keyframes shimmer {
   from {
     transform: translateX(-100%);
   }
-
   to {
     transform: translateX(200%);
   }
@@ -414,12 +463,10 @@ article h4,
   animation: shimmer 1s ease-out;
 }
 
-/* Luxury Skeleton Shimmer (Soft Architectural Cream & Blue) */
 @keyframes skeleton-shimmer {
   0% {
     background-position: 200% 0;
   }
-
   100% {
     background-position: -200% 0;
   }
@@ -428,38 +475,15 @@ article h4,
 .skeleton-luxury {
   background: linear-gradient(90deg,
       #F3F4F6 25%,
-      #E1EDF8 50%,
+      #E8E3D5 50%,
       #F3F4F6 75%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 2.2s ease-in-out infinite;
 }
 
-/* Pulsing Line Scroll Indicator */
-@keyframes pulse-height {
-
-  0%,
-  100% {
-    height: 10px;
-    opacity: 0.3;
-  }
-
-  50% {
-    height: 40px;
-    opacity: 1;
-  }
-}
-
-.indicator-pulse-line {
-  width: 2px;
-  background-color: var(--brand-blue);
-  animation: pulse-height 2s ease-in-out infinite;
-}
-
 /* ----------------------------------------------------
-   MAR Signature Luxury Buttons (Black, Gold & White)
+   MAR Signature Luxury Buttons (Explicit GPU transitions, Arabic weight <= 700)
    ---------------------------------------------------- */
-
-/* 1. Signature Gold & Orange-Amber Metallic Button (Directly from MAR Logo) */
 .btn-premium-gold,
 .btn-gold {
   position: relative;
@@ -467,10 +491,12 @@ article h4,
   background: linear-gradient(135deg, #CB841B 0%, #FDE36E 32%, #E6A821 68%, #B76F0B 100%);
   border: 1px solid rgba(255, 255, 255, 0.65);
   color: #111315 !important;
-  font-weight: 800;
+  font-weight: 700;
   border-radius: 9999px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -490,14 +516,15 @@ article h4,
   transform: translateY(0) scale(0.98);
 }
 
-/* 2. Soft Champagne Metallic Gold Button */
 .btn-soft-gold-metallic {
   background: linear-gradient(135deg, #CB841B 0%, #FDE36E 35%, #E6A821 70%, #B76F0B 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.6) !important;
   color: #111315 !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
   cursor: pointer !important;
 }
 
@@ -507,7 +534,6 @@ article h4,
   filter: brightness(1.03) !important;
 }
 
-/* 3. Obsidian Black Button with Gold Trim */
 .btn-mar-black,
 .btn-black-gold {
   position: relative;
@@ -518,7 +544,11 @@ article h4,
   font-weight: 700;
   border-radius: 9999px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.28s ease;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -530,20 +560,19 @@ article h4,
 .btn-black-gold:hover {
   background: #000000;
   border-color: #FDE36E;
-  color: #E6A821 !important;
+  color: #FDE36E !important;
   transform: translateY(-2px);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
-/* 4. MAR Outline Button */
 .btn-mar-outline {
   position: relative;
   background: transparent;
-  border: 1.5px solid #E6A821;
+  border: 1.5px solid #CAA048;
   color: #111315 !important;
   font-weight: 700;
   border-radius: 9999px;
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -554,22 +583,25 @@ article h4,
 .btn-mar-outline:hover {
   background: #111315;
   border-color: #E6A821;
-  color: #E6A821 !important;
+  color: #FDE36E !important;
 }
 
-/* 5. Translucent Dark Glass Button */
 .btn-premium-glass {
   position: relative;
   overflow: hidden;
-  background: rgba(17, 19, 21, 0.65) !important;
+  background: rgba(17, 19, 21, 0.72) !important;
   border: 1.5px solid rgba(230, 168, 33, 0.45) !important;
   color: #FFFFFF !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-weight: 700;
   border-radius: 9999px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.28s ease;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -578,9 +610,9 @@ article h4,
 }
 
 .btn-premium-glass:hover {
-  background: rgba(17, 19, 21, 0.9) !important;
+  background: rgba(17, 19, 21, 0.92) !important;
   border-color: #E6A821 !important;
-  color: #E6A821 !important;
+  color: #FDE36E !important;
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
@@ -589,9 +621,6 @@ article h4,
   transform: translateY(0) scale(0.98);
 }
 
-/* ----------------------------------------------------
-   Luxury Tabs Architecture (التابات: أسود، جولد، أبيض)
-   ---------------------------------------------------- */
 .tab-luxury-active {
   background-color: #111315 !important;
   color: #FFFFFF !important;
@@ -601,9 +630,9 @@ article h4,
 
 .tab-luxury-inactive {
   background-color: #FFFFFF !important;
-  color: #4A4A4A !important;
+  color: #404040 !important;
   border: 1px solid #E5E7EB !important;
-  transition: all 0.25s ease !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease !important;
 }
 
 .tab-luxury-inactive:hover {
@@ -612,15 +641,12 @@ article h4,
   background-color: #FAF8F5 !important;
 }
 
-/* ----------------------------------------------------
-   Luxury Card Borders Architecture (بوردر الكروت: أسود، جولد، أبيض)
-   ---------------------------------------------------- */
 .card-luxury {
   background-color: #FFFFFF;
   border: 1px solid rgba(229, 231, 235, 0.9);
-  transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-luxury:hover {
@@ -633,7 +659,6 @@ article h4,
    4. Accessibility & prefers-reduced-motion
    ---------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -644,7 +669,6 @@ article h4,
   }
 }
 
-/* Footer skyline parallax - fixed doesn't work on mobile browsers */
 .footer-parallax-bg {
   background-image: url('/footer shape.webp');
   background-position: center calc(100% + 4vh);
@@ -652,7 +676,6 @@ article h4,
   background-size: contain;
   background-attachment: scroll;
   opacity: 0.15;
-
 }
 
 @media (min-width: 768px) {
@@ -662,17 +685,17 @@ article h4,
   }
 }
 
-/* Premium Architectural Engraved / Chiseled Typography (حفر معماري فاخر وبارز للأوجه) */
+/* Premium Architectural Engraved Typography (Zero letter-spacing for Arabic cursive) */
 .heading-engraved,
 .liquid-gold-heading {
   position: relative;
   color: #121212;
   text-shadow:
     0 1px 0 rgba(255, 255, 255, 0.95),
-    0 -1px 1px rgba(0, 0, 0, 0.28),
+    0 -1px 1px rgba(0, 0, 0, 0.22),
     0 2px 4px rgba(0, 0, 0, 0.04);
-  letter-spacing: -0.015em;
-  transition: text-shadow 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+  letter-spacing: 0;
+  transition: text-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
 }
 
 .heading-engraved:hover,
@@ -681,8 +704,8 @@ article h4,
   color: #0f172a;
   text-shadow:
     0 1px 0 #ffffff,
-    0 -1px 1.5px rgba(0, 0, 0, 0.38),
-    0 0 20px rgba(230, 168, 33, 0.28);
+    0 -1px 1.5px rgba(0, 0, 0, 0.32),
+    0 0 20px rgba(230, 168, 33, 0.25);
 }
 
 /* ----------------------------------------------------
@@ -693,9 +716,6 @@ article h4,
   background: #FAF8F5;
 }
 
-/* The docked search is close to the bottom edge of the hero. When its
-   advanced filters are opened, let the panel extend into the content area
-   instead of being clipped by the cinematic viewport. */
 #mar-story:has(#mobile-search-filter-section [aria-expanded="true"]) {
   z-index: 30;
 }
@@ -704,9 +724,6 @@ article h4,
   overflow: visible !important;
 }
 
-/* Docked filters should always unfold below the search bar on both mobile
-   and desktop. SearchBarSection uses bottom-full for docked mode by default;
-   these overrides intentionally flip that placement. */
 #mobile-search-filter-section form > .bottom-full {
   top: calc(100% + 0.75rem) !important;
   bottom: auto !important;
