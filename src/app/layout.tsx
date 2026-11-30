@@ -1,44 +1,22 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next';
-import { Almarai, Alexandria, Cairo, Tajawal, Cormorant_Garamond } from 'next/font/google';
+import '@fontsource/almarai/300.css';
+import '@fontsource/almarai/400.css';
+import '@fontsource/almarai/700.css';
+import '@fontsource/almarai/800.css';
+import '@fontsource/tajawal/300.css';
+import '@fontsource/tajawal/400.css';
+import '@fontsource/tajawal/500.css';
+import '@fontsource/tajawal/700.css';
+import '@fontsource/tajawal/800.css';
+import '@fontsource/cairo/400.css';
+import '@fontsource/cairo/500.css';
+import '@fontsource/cairo/600.css';
+import '@fontsource/cairo/700.css';
+import '@fontsource/cairo/800.css';
 import '../styles/globals.css';
 import { BRAND } from '@/config/brand';
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider';
-
-const almarai = Almarai({
-  subsets: ['arabic'],
-  variable: '--font-mar-almarai',
-  display: 'swap',
-  weight: ['300', '400', '700', '800'],
-});
-
-const alexandria = Alexandria({
-  subsets: ['arabic', 'latin'],
-  variable: '--font-mar-alexandria',
-  display: 'swap',
-  weight: ['400', '500', '600', '700', '800', '900'],
-});
-
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  variable: '--font-mar-cairo',
-  display: 'swap',
-  weight: ['400', '500', '600', '700', '800', '900'],
-});
-
-const tajawal = Tajawal({
-  subsets: ['arabic'],
-  variable: '--font-mar-tajawal',
-  display: 'swap',
-  weight: ['300', '400', '500', '700', '800'],
-});
-
-const latinDisplay = Cormorant_Garamond({
-  subsets: ['latin'],
-  variable: '--font-mar-latin-display',
-  display: 'swap',
-  weight: ['500', '600', '700'],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.website),
@@ -71,7 +49,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${almarai.variable} ${alexandria.variable} ${cairo.variable} ${tajawal.variable} ${latinDisplay.variable} bg-white font-tajawal text-brand-black antialiased`}>
+      <body className="bg-white font-tajawal text-brand-black antialiased">
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>

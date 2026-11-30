@@ -94,6 +94,13 @@ html {
 :root {
   direction: rtl;
 
+  /* Self-hosted Font Families (bundled via @fontsource for deterministic Turbopack & Vercel builds) */
+  --font-mar-almarai: 'Almarai';
+  --font-mar-tajawal: 'Tajawal';
+  --font-mar-cairo: 'Cairo';
+  --font-mar-alexandria: 'Cairo';
+  --font-mar-latin-display: Georgia, serif;
+
   /* Official MAR Brand Colors */
   --brand-black: #121212;
   --brand-black-pure: #000000;
