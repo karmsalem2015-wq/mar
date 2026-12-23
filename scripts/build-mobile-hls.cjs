@@ -19,3 +19,60 @@ if (result.error || result.status !== 0) throw result.error || new Error('Mobile
 const manifest = fs.readFileSync(path.join(output, 'index.m3u8'), 'utf8');
 if (!manifest.includes('#EXT-X-ENDLIST')) throw new Error('Incomplete mobile HLS playlist');
 console.log('Mobile HLS packaged without video re-encoding.');
+
+// Build a separate immutable ABR namespace. The original v3 playlist and
+// its high-quality bitstream remain byte-preserving and are reused.
+const abr = path.join(root, 'public/media/hero/mobile-hls-abr-v1');
+fs.mkdirSync(abr, { recursive: true });
+const durations = [...manifest.matchAll(/#EXTINF:([\d.]+),/g)].map(x => Number(x[1]));
+const cuts = [0];
+for (const duration of durations.slice(0, -1)) cuts.push(cuts[cuts.length - 1] + duration);
+const keyframes = cuts.map(t => t.toFixed(6)).join(',');
+const variants = [
+  { width: 240, height: 426, bitrate: '75k', maxrate: '90k', bufsize: '120k' },
+  { width: 360, height: 640, bitrate: '200k', maxrate: '240k', bufsize: '320k' },
+  { width: 480, height: 854, bitrate: '500k', maxrate: '650k', bufsize: '850k' },
+  { width: 720, height: 1280, bitrate: '1300k', maxrate: '1600k', bufsize: '2200k' },
+];
+function details(dir) {
+  const list = fs.readFileSync(path.join(dir, 'index.m3u8'), 'utf8');
+  const parts = [...list.matchAll(/#EXTINF:([\d.]+),\r?\n([^\r\n#]+)/g)].map(x => ({
+    duration: Number(x[1]), bytes: fs.statSync(path.join(dir, x[2])).size,
+  }));
+  if (!list.includes('#EXT-X-ENDLIST') || parts.length !== durations.length) throw new Error('Variant segments do not align: ' + dir);
+  for (let i = 0; i < durations.length; i++) {
+    if (Math.abs(parts[i].duration - durations[i]) > 0.05) throw new Error('Variant timeline mismatch at segment ' + i + ': ' + dir);
+  }
+  const init = fs.readFileSync(path.join(dir, 'init.mp4'));
+  const avcc = init.indexOf('avcC');
+  if (avcc < 0) throw new Error('Missing AVC config');
+  const codec = 'avc1.' + init.subarray(avcc + 5, avcc + 8).toString('hex');
+  const average = Math.ceil(parts.reduce((sum, x) => sum + x.bytes * 8, 0) / parts.reduce((sum, x) => sum + x.duration, 0));
+  const peak = Math.ceil(Math.max(...parts.map(x => x.bytes * 8 / x.duration)));
+  return { codec, average, peak };
+}
+const master = ['#EXTM3U', '#EXT-X-VERSION:7', '#EXT-X-INDEPENDENT-SEGMENTS'];
+function addVariant(dir, uri, width, height) {
+  const { codec, average, peak } = details(dir);
+  master.push('#EXT-X-STREAM-INF:BANDWIDTH=' + peak + ',AVERAGE-BANDWIDTH=' + average +
+    ',RESOLUTION=' + width + 'x' + height + ',FRAME-RATE=24.000,CODECS="' + codec + '"', uri);
+  console.log(width + 'x' + height + ': mean ' + Math.round(average/1000) + ' kbps, peak ' + Math.round(peak/1000) + ' kbps');
+}
+for (const v of variants) {
+  const dir = path.join(abr, String(v.width));
+  fs.mkdirSync(dir, { recursive: true });
+  const encoded = spawnSync(ffmpeg, [
+    '-hide_banner', '-loglevel', 'error', '-y', '-i', input, '-map', '0:v:0', '-an',
+    '-vf', 'scale=' + v.width + ':' + v.height + ':flags=lanczos,setsar=1',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '2', '-profile:v', 'high',
+    '-pix_fmt', 'yuv420p', '-b:v', v.bitrate, '-maxrate', v.maxrate, '-bufsize', v.bufsize,
+    '-g', '48', '-keyint_min', '1', '-sc_threshold', '0', '-force_key_frames', keyframes,
+    '-f', 'hls', '-hls_segment_type', 'fmp4', '-hls_time', '1', '-hls_playlist_type', 'vod',
+    '-hls_flags', 'independent_segments', '-hls_fmp4_init_filename', 'init.mp4',
+    '-hls_segment_filename', path.join(dir, 'segment_%03d.m4s'), path.join(dir, 'index.m3u8'),
+  ], { stdio: 'inherit' });
+  if (encoded.error || encoded.status !== 0) throw encoded.error || new Error('Encoding variant failed: ' + v.width);
+  addVariant(dir, v.width + '/index.m3u8', v.width, v.height);
+}
+addVariant(output, '../mobile-hls-v3/index.m3u8', 1080, 1920);
+fs.writeFileSync(path.join(abr, 'master.m3u8'), master.join('\n') + '\n');

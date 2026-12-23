@@ -1,6 +1,6 @@
 import type Hls from 'hls.js';
 
-const PLAYLIST = '/media/hero/mobile-hls-v3/index.m3u8';
+const PLAYLIST = '/media/hero/mobile-hls-abr-v1/master.m3u8';
 
 export function createMobileHeroHls(
   video: HTMLVideoElement,
@@ -49,23 +49,30 @@ export function createMobileHeroHls(
     if (inactive()) return Promise.resolve();
     pending = new Promise<void>((done) => { resolvePending = done; });
     video.preload = 'auto';
-    // Native HLS on supported Safari devices; use MSE elsewhere.
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    // Prefer MSE where supported for explicit, conservative bandwidth probing.
+    // Safari without MSE uses native adaptive HLS with the same master playlist.
+    const nativeHls = () => {
+      if (!video.canPlayType('application/vnd.apple.mpegurl')) return false;
       mode = 'native';
       video.dataset.heroTransport = 'hls-native';
       video.src = PLAYLIST;
       resolve();
-      return pending;
-    }
+      return true;
+    };
 
     setupTimeout = window.setTimeout(() => fallback(), 8000);
     void import('hls.js').then(({ default: HlsPlayer }) => {
       if (inactive() || mode === 'mp4') { resolve(); return; }
-      if (!HlsPlayer.isSupported()) { fallback(); return; }
+      if (!HlsPlayer.isSupported()) { if (!nativeHls()) fallback(); return; }
       mode = 'hls';
       video.dataset.heroTransport = 'hls';
       hls = new HlsPlayer({
         // Keep pre-buffering bounded; fetch complete fragments in order.
+        startLevel: -1,
+        abrEwmaDefaultEstimate: 160_000,
+        abrEwmaDefaultEstimateMax: 10_000_000,
+        abrBandWidthFactor: 0.75,
+        abrBandWidthUpFactor: 0.65,
         maxBufferLength: 10,
         maxMaxBufferLength: 12,
         maxBufferSize: 8 * 1024 * 1024,
@@ -84,7 +91,7 @@ export function createMobileHeroHls(
         if (data.fatal) fallback();
       });
       hls.attachMedia(video);
-    }).catch(() => fallback());
+    }).catch(() => { if (!nativeHls()) fallback(); });
     return pending;
   }
 

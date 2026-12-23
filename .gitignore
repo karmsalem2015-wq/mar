@@ -57,3 +57,4 @@ scratch/
 
 # Generated lossless HLS video segments (packaged during build)
 /public/media/hero/mobile-hls-v3/
+/public/media/hero/mobile-hls-abr-v1/
