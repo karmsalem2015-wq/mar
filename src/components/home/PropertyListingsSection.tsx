@@ -474,9 +474,9 @@ export default function PropertyListingsSection({
               تصفح آخر العروض والفرص الحالية
             </h2>
           </RevealTitle>
-          <RevealText delay={0.18}>
-            <p className="mar-section-lead max-w-[29rem] mx-auto font-cairo text-balance">
-              اختر من مجموعة حصرية من الوحدات السكنية والاستثمارية، المصممة بأعلى معايير الجودة والخصوصية.
+          <RevealText delay={0.18} className="w-full">
+            <p className="mar-section-lead w-full max-w-[36rem] mx-auto font-cairo text-balance">
+              وحدات سكنية واستثمارية مختارة بعناية، تجمع الجودة والخصوصية.
             </p>
           </RevealText>
         </div>

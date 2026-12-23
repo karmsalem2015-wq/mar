@@ -68,7 +68,7 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
               <span>تجربة غامرة فريدة</span>
             </span>
           </RevealEyebrow>
-          <RevealTitle delay={0.08} accentLine="start">
+          <RevealTitle delay={0.08} accentLine="start" className="max-lg:[&>span]:mx-auto max-lg:[&>span]:origin-center">
             <h2 className="mar-section-title font-bold text-brand-black font-heading heading-engraved">
               جولة افتراضية تفاعلية 360°
             </h2>

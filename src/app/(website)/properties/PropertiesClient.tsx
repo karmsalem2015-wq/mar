@@ -918,7 +918,7 @@ export default function PropertiesClient({ initialProperties }: PropertiesClient
             <span>قائمة الوحدات المتاحة</span>
           </h2>
 
-          <div className="flex items-center gap-1 bg-gray-100 border border-gray-200 rounded-xl p-1 shrink-0 select-none shadow-xs">
+          <div className="grid grid-cols-4 w-full sm:flex sm:w-auto items-center gap-1 bg-gray-100 border border-gray-200 rounded-xl p-1 shrink-0 select-none shadow-xs">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
