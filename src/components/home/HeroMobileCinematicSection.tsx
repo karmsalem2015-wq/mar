@@ -480,7 +480,7 @@ export default function HeroMobileCinematicSection({
   }, [stopUiLoop]);
 
   useEffect(() => {
-    if (!isBuffering) {
+    if (!isBuffering || isVideoReady) {
       setLoadingPercent(null);
       return;
     }
@@ -488,7 +488,7 @@ export default function HeroMobileCinematicSection({
     sample();
     const timer = window.setInterval(sample, 125);
     return () => window.clearInterval(timer);
-  }, [isBuffering]);
+  }, [isBuffering, isVideoReady]);
 
   const displayedStop = shouldReduceMotion
     ? HERO_STORY_STOPS[0]
@@ -597,7 +597,7 @@ export default function HeroMobileCinematicSection({
           aria-hidden="true"
         />
 
-        {isBuffering && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
+        {isBuffering && !isVideoReady && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
           <div className="pointer-events-none absolute right-4 top-20 z-30 w-[min(15rem,calc(100%-2rem))] rounded-xl border border-[#C98A42]/35 bg-[#111315]/90 px-3.5 py-2.5 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
             <div className="flex items-center justify-between gap-2">
               <span role="status" className="flex items-center gap-1.5">
