@@ -54,3 +54,6 @@ scratch/
 # Root video exports
 /*.mp4
 *.zip
+
+# Generated lossless HLS video segments (packaged during build)
+/public/media/hero/mobile-hls-v3/

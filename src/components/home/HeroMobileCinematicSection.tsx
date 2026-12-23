@@ -1,7 +1,7 @@
 'use client';
 
 import HeroPoster from './HeroPoster';
-import { warmHeroMedia } from './heroMediaWarmup';
+import { createMobileHeroHls } from './mobileHeroHls';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, Building2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -133,6 +133,7 @@ export default function HeroMobileCinematicSection({
 }: HeroMobileCinematicSectionProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const transportRef = useRef<ReturnType<typeof createMobileHeroHls> | null>(null);
   const progressTrackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const uiRafRef = useRef<number | null>(null);
@@ -255,7 +256,6 @@ export default function HeroMobileCinematicSection({
     setHintMode(null);
     video.dataset.heroIntent = 'true';
     video.preload = 'auto';
-    if (!video.getAttribute('src')) video.src = HERO_MEDIA.mobile.src;
     video.playbackRate = MOBILE_PLAYBACK_RATE;
     startUiLoop();
 
@@ -264,13 +264,23 @@ export default function HeroMobileCinematicSection({
     const attempt = ++playAttemptRef.current;
     playPendingRef.current = true;
     playStartsRef.current += 1;
-    void video.play().then(() => {
+    setIsBuffering(video.readyState < 3);
+    const transport = transportRef.current;
+    const prepare = transport
+      ? transport.prepare()
+      : Promise.resolve().then(() => { if (!video.getAttribute('src')) video.src = HERO_MEDIA.mobile.src; });
+    void prepare.then(() => {
+      if (attempt !== playAttemptRef.current || tourCompletedRef.current || !video.isConnected) return;
+      video.playbackRate = MOBILE_PLAYBACK_RATE;
+      return video.play();
+    }).then(() => {
       if (attempt !== playAttemptRef.current || tourCompletedRef.current) return;
       playPendingRef.current = false;
       startUiLoop();
     }).catch(() => {
       if (attempt !== playAttemptRef.current || tourCompletedRef.current) return;
       playPendingRef.current = false;
+      setIsBuffering(false);
       setHintMode('resume');
     });
   }, [startUiLoop, videoFailed]);
@@ -307,7 +317,13 @@ export default function HeroMobileCinematicSection({
       source: HERO_MEDIA.mobile.src,
     };
     const video = videoRef.current;
-    if (video) return warmHeroMedia(video, HERO_MEDIA.mobile.src, () => tourCompletedRef.current);
+    if (!video) return;
+    const transport = createMobileHeroHls(video, HERO_MEDIA.mobile.src, () => tourCompletedRef.current);
+    transportRef.current = transport;
+    return () => {
+      transport.dispose();
+      if (transportRef.current === transport) transportRef.current = null;
+    };
   }, [shouldReduceMotion]);
 
   const markMediaReady = useCallback(() => {
@@ -325,6 +341,7 @@ export default function HeroMobileCinematicSection({
       completeTour();
       setWasSkipped(true);
       const video = videoRef.current;
+      transportRef.current?.dispose();
       if (video?.getAttribute('src')) {
         video.removeAttribute('src');
         video.load();
@@ -425,7 +442,7 @@ export default function HeroMobileCinematicSection({
         engine: 'mobile-one-swipe-native-playback',
         transportMode: video && !video.paused ? 'playback' : 'idle',
         oneWay: true,
-        sourceMode: video?.currentSrc ? 'direct' : 'none',
+        sourceMode: video?.dataset.heroTransport || (video?.currentSrc ? 'direct' : 'none'),
         currentTime: video?.currentTime ?? 0,
         duration: video?.duration ?? 0,
         playbackRate: video?.playbackRate ?? MOBILE_PLAYBACK_RATE,
@@ -542,6 +559,7 @@ export default function HeroMobileCinematicSection({
             onEnded={() => completeTour()}
             onError={() => {
               if (tourCompletedRef.current) return;
+              if (transportRef.current?.fallback()) return;
               (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
                 status: 'error',
                 variant: 'mobile',
