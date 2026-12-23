@@ -1,7 +1,7 @@
 'use client';
 
 import HeroPoster from './HeroPoster';
-import { createMobileHeroHls } from './mobileHeroHls';
+import { createMobileHeroHls, MOBILE_HLS_PLAYLIST } from './mobileHeroHls';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, Building2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -247,6 +247,7 @@ export default function HeroMobileCinematicSection({
     const video = videoRef.current;
     if (
       !video ||
+      !transportRef.current ||
       videoFailed ||
       tourCompletedRef.current ||
       playPendingRef.current
@@ -266,11 +267,8 @@ export default function HeroMobileCinematicSection({
     playStartsRef.current += 1;
     setIsBuffering(video.readyState < 3);
     const transport = transportRef.current;
-    const prepare = transport
-      ? transport.prepare()
-      : Promise.resolve().then(() => { if (!video.getAttribute('src')) video.src = HERO_MEDIA.mobile.src; });
-    void prepare.then(() => {
-      if (attempt !== playAttemptRef.current || tourCompletedRef.current || !video.isConnected) return;
+    void transport.prepare().then((ready) => {
+      if (!ready || attempt !== playAttemptRef.current || tourCompletedRef.current || !video.isConnected) return;
       video.playbackRate = MOBILE_PLAYBACK_RATE;
       return video.play();
     }).then(() => {
@@ -314,24 +312,33 @@ export default function HeroMobileCinematicSection({
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
       status: 'idle',
       variant: 'mobile',
-      source: HERO_MEDIA.mobile.src,
+      source: MOBILE_HLS_PLAYLIST,
     };
     const video = videoRef.current;
     if (!video) return;
-    const transport = createMobileHeroHls(video, HERO_MEDIA.mobile.src, () => tourCompletedRef.current);
+    const transport = createMobileHeroHls(
+      video,
+      () => tourCompletedRef.current,
+      () => {
+        if (tourCompletedRef.current) return;
+        setVideoFailed(true);
+        completeTour();
+      },
+      MOBILE_PLAYBACK_RATE,
+    );
     transportRef.current = transport;
     return () => {
       transport.dispose();
       if (transportRef.current === transport) transportRef.current = null;
     };
-  }, [shouldReduceMotion]);
+  }, [shouldReduceMotion, completeTour]);
 
   const markMediaReady = useCallback(() => {
     if (tourCompletedRef.current) return;
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
       status: 'ready',
       variant: 'mobile',
-      source: HERO_MEDIA.mobile.src,
+      source: MOBILE_HLS_PLAYLIST,
     };
     window.dispatchEvent(new Event('mar:hero-media-ready'));
   }, []);
@@ -515,7 +522,7 @@ export default function HeroMobileCinematicSection({
               (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
                 status: 'loading',
                 variant: 'mobile',
-                source: HERO_MEDIA.mobile.src,
+                source: MOBILE_HLS_PLAYLIST,
               };
             }}
             onLoadedData={(event) => {
@@ -559,11 +566,11 @@ export default function HeroMobileCinematicSection({
             onEnded={() => completeTour()}
             onError={() => {
               if (tourCompletedRef.current) return;
-              if (transportRef.current?.fallback()) return;
+              if (transportRef.current?.recover()) return;
               (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
                 status: 'error',
                 variant: 'mobile',
-                source: HERO_MEDIA.mobile.src,
+                source: MOBILE_HLS_PLAYLIST,
                 error: 'Unable to play the cinematic tour',
               };
               setVideoFailed(true);

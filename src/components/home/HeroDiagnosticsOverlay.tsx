@@ -21,7 +21,9 @@ type Metrics = {
   duration: number;
   width: number;
   height: number;
-  sourceMode: 'blob' | 'direct' | 'none';
+  sourceMode: string;
+  bufferedAhead: number;
+  bandwidthKbps: number;
 };
 
 const INITIAL: Metrics = {
@@ -44,6 +46,8 @@ const INITIAL: Metrics = {
   width: 0,
   height: 0,
   sourceMode: 'none',
+  bufferedAhead: 0,
+  bandwidthKbps: 0,
 };
 
 export default function HeroDiagnosticsOverlay() {
@@ -150,7 +154,15 @@ export default function HeroDiagnosticsOverlay() {
         m.duration = Number.isFinite(video.duration) ? video.duration : 0;
         m.width = video.videoWidth;
         m.height = video.videoHeight;
-        m.sourceMode = video.currentSrc.startsWith('blob:') ? 'blob' : video.currentSrc ? 'direct' : 'none';
+        m.sourceMode = video.dataset.heroTransport || (video.currentSrc.startsWith('blob:') ? 'blob' : video.currentSrc ? 'direct' : 'none');
+        m.bandwidthKbps = Number(video.dataset.heroBandwidth) || 0;
+        m.bufferedAhead = 0;
+        for (let i = 0; i < video.buffered.length; i++) {
+          if (video.buffered.start(i) <= video.currentTime + 0.05 && video.buffered.end(i) >= video.currentTime) {
+            m.bufferedAhead = video.buffered.end(i) - video.currentTime;
+            break;
+          }
+        }
       }
 
       raf = requestAnimationFrame(tick);
@@ -190,7 +202,7 @@ export default function HeroDiagnosticsOverlay() {
   return (
     <div
       dir="ltr"
-      className="fixed left-3 top-3 z-[99999] w-[310px] rounded-xl border border-white/20 bg-black/90 p-3 font-mono text-[11px] leading-5 text-white shadow-2xl backdrop-blur-md"
+      className="pointer-events-none fixed left-3 top-3 z-[99999] w-[310px] rounded-xl border border-white/20 bg-black/90 p-3 font-mono text-[11px] leading-5 text-white shadow-2xl backdrop-blur-md"
     >
       <div className="mb-2 flex items-center justify-between gap-2 border-b border-white/10 pb-2">
         <strong className="text-[#DA9A4E]">MAR HERO PROFILER</strong>
@@ -198,6 +210,7 @@ export default function HeroDiagnosticsOverlay() {
       </div>
       <div>Diagnosis: <strong>{diagnosis}</strong></div>
       <div>Source: {metrics.sourceMode} | readyState: {metrics.readyState}</div>
+      <div>Buffer: {metrics.bufferedAhead.toFixed(1)} s | Network: {metrics.bandwidthKbps || '—'} kbps</div>
       <div>Seek avg/max: {avgSeek.toFixed(1)} / {metrics.maxSeekMs.toFixed(1)} ms</div>
       <div>Seeking/seeked: {metrics.seekingEvents} / {metrics.seekedEvents}</div>
       <div>Waiting/stalled: {metrics.waitingEvents} / {metrics.stalledEvents}</div>

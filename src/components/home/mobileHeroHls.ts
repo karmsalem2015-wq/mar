@@ -1,73 +1,87 @@
 import type Hls from 'hls.js';
 
-const PLAYLIST = '/media/hero/mobile-hls-abr-v1/master.m3u8';
+export const MOBILE_HLS_PLAYLIST = '/media/hero/mobile-hls-abr-v1/master.m3u8';
 
 export function createMobileHeroHls(
   video: HTMLVideoElement,
-  original: string,
   finished: () => boolean,
+  failed: () => void,
+  playbackRate: number,
 ) {
   let hls: Hls | null = null;
   let disposed = false;
-  let mode: 'idle' | 'hls' | 'native' | 'mp4' = 'idle';
-  let pending: Promise<void> | undefined;
-  let resolvePending: (() => void) | undefined;
-  let setupTimeout: number | undefined;
+  let mode: 'idle' | 'hls' | 'native' | 'failed' = 'idle';
+  let pending: Promise<boolean> | undefined;
+  let resolvePending: ((ready: boolean) => void) | undefined;
   let warmupTimer: number | undefined;
   const poster = video.closest('#mar-story')?.querySelector<HTMLImageElement>('picture img');
 
   const inactive = () => disposed || finished() || !video.isConnected;
-  const resolve = () => {
-    window.clearTimeout(setupTimeout);
-    resolvePending?.();
+  const resolve = (ready: boolean) => {
+    resolvePending?.(ready);
     resolvePending = undefined;
   };
 
-  function fallback() {
-    if (inactive() || mode === 'mp4') return false;
+  function fail() {
+    if (inactive() || mode === 'failed') return;
+    mode = 'failed';
+    video.dataset.heroTransport = 'hls-error';
+    hls?.destroy();
+    hls = null;
+    resolve(false);
+    failed();
+  }
+
+  // If MSE fails, the only alternate transport is native HLS using the SAME
+  // adaptive playlist. Under no circumstances request the original mobile MP4.
+  function nativeHls() {
+    if (inactive() || mode === 'native' || mode === 'failed' ||
+        !video.canPlayType('application/vnd.apple.mpegurl')) return false;
     const position = video.currentTime || 0;
-    const shouldResume = !video.paused && video.dataset.heroIntent === 'true';
-    mode = 'mp4';
-    video.dataset.heroTransport = 'mp4';
+    const resume = !video.paused && video.dataset.heroIntent === 'true';
+    mode = 'native';
+    video.dataset.heroTransport = 'hls-native';
+    delete video.dataset.heroBandwidth;
     hls?.destroy();
     hls = null;
     video.preload = 'auto';
-    video.src = original;
-    if (position > 0.05 || shouldResume) {
+    video.defaultPlaybackRate = playbackRate;
+    video.playbackRate = playbackRate;
+    video.src = MOBILE_HLS_PLAYLIST;
+    if (position > 0.05 || resume) {
       video.addEventListener('loadedmetadata', () => {
-        if (inactive() || mode !== 'mp4') return;
+        if (inactive() || mode !== 'native') return;
         if (position > 0.05) video.currentTime = Math.min(position, video.duration || position);
-        if (shouldResume) void video.play().catch(() => {});
+        if (resume) void video.play().catch(() => {});
       }, { once: true });
     }
-    resolve();
+    resolve(true);
     return true;
   }
 
-  function prepare(): Promise<void> {
-    if (pending) return pending;
-    if (inactive()) return Promise.resolve();
-    pending = new Promise<void>((done) => { resolvePending = done; });
-    video.preload = 'auto';
-    // Prefer MSE where supported for explicit, conservative bandwidth probing.
-    // Safari without MSE uses native adaptive HLS with the same master playlist.
-    const nativeHls = () => {
-      if (!video.canPlayType('application/vnd.apple.mpegurl')) return false;
-      mode = 'native';
-      video.dataset.heroTransport = 'hls-native';
-      video.src = PLAYLIST;
-      resolve();
-      return true;
-    };
+  function recover() {
+    if (inactive()) return true;
+    if (!nativeHls()) fail();
+    return true;
+  }
 
-    setupTimeout = window.setTimeout(() => fallback(), 8000);
-    void import('hls.js').then(({ default: HlsPlayer }) => {
-      if (inactive() || mode === 'mp4') { resolve(); return; }
-      if (!HlsPlayer.isSupported()) { if (!nativeHls()) fallback(); return; }
+  function prepare(): Promise<boolean> {
+    if (pending) return pending;
+    if (inactive()) return Promise.resolve(false);
+    pending = new Promise<boolean>((done) => { resolvePending = done; });
+    video.preload = 'auto';
+    video.defaultPlaybackRate = playbackRate;
+    video.playbackRate = playbackRate;
+    video.dataset.heroTransport = 'hls-loading';
+
+    // No time-based fallback: slow visitors may need longer to load the player.
+    // The light browser build excludes unused streaming/DRM features.
+    void import('hls.js/light').then(({ default: HlsPlayer }) => {
+      if (inactive()) { resolve(false); return; }
+      if (!HlsPlayer.isSupported()) { recover(); return; }
       mode = 'hls';
       video.dataset.heroTransport = 'hls';
-      hls = new HlsPlayer({
-        // Keep pre-buffering bounded; fetch complete fragments in order.
+      const player = new HlsPlayer({
         startLevel: -1,
         abrEwmaDefaultEstimate: 160_000,
         abrEwmaDefaultEstimateMax: 10_000_000,
@@ -78,20 +92,26 @@ export function createMobileHeroHls(
         maxBufferSize: 8 * 1024 * 1024,
         backBufferLength: 6,
         startFragPrefetch: true,
-        // The existing CSP has no blob worker permission. fMP4 is already
-        // remuxed at build time, so avoid a worker policy change.
         enableWorker: false,
       });
-      hls.on(HlsPlayer.Events.MEDIA_ATTACHED, () => {
+      hls = player;
+      player.on(HlsPlayer.Events.MEDIA_ATTACHED, () => {
         if (inactive() || mode !== 'hls') return;
-        hls?.loadSource(PLAYLIST);
-        resolve();
+        hls?.loadSource(MOBILE_HLS_PLAYLIST);
+        resolve(true);
       });
-      hls.on(HlsPlayer.Events.ERROR, (_event, data) => {
-        if (data.fatal) fallback();
+      player.on(HlsPlayer.Events.FRAG_LOADED, () => {
+        if (mode === 'hls' && hls) video.dataset.heroBandwidth = String(Math.round(hls.bandwidthEstimate / 1000));
       });
-      hls.attachMedia(video);
-    }).catch(() => { if (!nativeHls()) fallback(); });
+      player.on(HlsPlayer.Events.LEVEL_SWITCHED, (_event, data) => {
+        const level = hls?.levels[data.level];
+        if (level) video.dataset.heroLevel = String(level.width);
+      });
+      player.on(HlsPlayer.Events.ERROR, (_event, data) => {
+        if (data.fatal) recover();
+      });
+      player.attachMedia(video);
+    }).catch(() => recover());
     return pending;
   }
 
@@ -111,10 +131,9 @@ export function createMobileHeroHls(
     window.clearTimeout(warmupTimer);
     poster?.removeEventListener('load', afterPoster);
     poster?.removeEventListener('error', afterPoster);
-    resolve();
+    resolve(false);
     hls?.destroy();
     hls = null;
   }
-
-  return { prepare, fallback, dispose };
+  return { prepare, recover, dispose };
 }
