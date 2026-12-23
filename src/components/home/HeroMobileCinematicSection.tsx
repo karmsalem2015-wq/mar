@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import HeroPoster from './HeroPoster';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, Building2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -22,7 +22,7 @@ type HintMode = 'start' | 'resume' | null;
 type HeroRuntimeWindow = Window & {
   __MAR_HERO_DIAG__?: () => unknown;
   __MAR_HERO_PRELOAD__?: {
-    status: 'loading' | 'ready' | 'direct-fallback' | 'error';
+    status: 'idle' | 'loading' | 'ready' | 'direct-fallback' | 'error';
     variant?: 'mobile';
     bytes?: number;
     totalBytes?: number;
@@ -141,6 +141,7 @@ export default function HeroMobileCinematicSection({
   const lastAriaPercentRef = useRef(-1);
   const tourCompletedRef = useRef(false);
   const playPendingRef = useRef(false);
+  const playAttemptRef = useRef(0);
   const hasStartedRef = useRef(false);
   const waitingEventsRef = useRef(0);
   const stalledEventsRef = useRef(0);
@@ -151,8 +152,9 @@ export default function HeroMobileCinematicSection({
   const [isStoryCompleted, setIsStoryCompleted] = useState(false);
   const [wasSkipped, setWasSkipped] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const [hintMode, setHintMode] = useState<HintMode>(null);
+  const [hintMode, setHintMode] = useState<HintMode>('start');
   const shouldReduceMotion = useReducedMotion();
   const openInquiry = useInquiryStore((state) => state.open);
 
@@ -223,6 +225,7 @@ export default function HeroMobileCinematicSection({
   const pauseForTouch = useCallback(() => {
     const video = videoRef.current;
     playPendingRef.current = false;
+    playAttemptRef.current += 1;
     if (!video || tourCompletedRef.current) return;
 
     if (!video.paused) {
@@ -242,7 +245,6 @@ export default function HeroMobileCinematicSection({
     const video = videoRef.current;
     if (
       !video ||
-      !isVideoReady ||
       videoFailed ||
       tourCompletedRef.current ||
       playPendingRef.current
@@ -250,21 +252,25 @@ export default function HeroMobileCinematicSection({
 
     hasStartedRef.current = true;
     setHintMode(null);
+    if (!video.getAttribute('src')) video.src = HERO_MEDIA.mobile.src;
     video.playbackRate = MOBILE_PLAYBACK_RATE;
     startUiLoop();
 
     if (!video.paused) return;
 
+    const attempt = ++playAttemptRef.current;
     playPendingRef.current = true;
     playStartsRef.current += 1;
     void video.play().then(() => {
+      if (attempt !== playAttemptRef.current || tourCompletedRef.current) return;
       playPendingRef.current = false;
       startUiLoop();
     }).catch(() => {
+      if (attempt !== playAttemptRef.current || tourCompletedRef.current) return;
       playPendingRef.current = false;
       setHintMode('resume');
     });
-  }, [isVideoReady, startUiLoop, videoFailed]);
+  }, [startUiLoop, videoFailed]);
 
   const completeTour = useCallback(() => {
     if (tourCompletedRef.current) return;
@@ -293,7 +299,7 @@ export default function HeroMobileCinematicSection({
   useEffect(() => {
     if (shouldReduceMotion) return;
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
-      status: 'loading',
+      status: 'idle',
       variant: 'mobile',
       source: HERO_MEDIA.mobile.src,
     };
@@ -314,6 +320,11 @@ export default function HeroMobileCinematicSection({
     const skip = () => {
       completeTour();
       setWasSkipped(true);
+      const video = videoRef.current;
+      if (video?.getAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
     };
     window.addEventListener('mar:tour-skip', skip);
     if ((window as Window & { __MAR_HERO_SKIPPED__?: boolean }).__MAR_HERO_SKIPPED__) {
@@ -338,7 +349,7 @@ export default function HeroMobileCinematicSection({
     };
 
     const handleTouchStart = (event: TouchEvent) => {
-      if (tourCompletedRef.current || !isVideoReady || videoFailed || isInteractiveTarget(event.target)) return;
+      if (tourCompletedRef.current || videoFailed || isInteractiveTarget(event.target)) return;
       const touch = event.touches[0];
       touchStartYRef.current = touch?.clientY ?? null;
 
@@ -349,12 +360,12 @@ export default function HeroMobileCinematicSection({
     };
 
     const handleTouchMove = (event: TouchEvent) => {
-      if (tourCompletedRef.current || !isVideoReady || videoFailed || isInteractiveTarget(event.target)) return;
+      if (tourCompletedRef.current || videoFailed || isInteractiveTarget(event.target)) return;
       event.preventDefault();
     };
 
     const handleTouchEnd = (event: TouchEvent) => {
-      if (tourCompletedRef.current || !isVideoReady || videoFailed || isInteractiveTarget(event.target)) return;
+      if (tourCompletedRef.current || videoFailed || isInteractiveTarget(event.target)) return;
 
       const startY = touchStartYRef.current;
       touchStartYRef.current = null;
@@ -373,7 +384,7 @@ export default function HeroMobileCinematicSection({
     };
 
     const handleWheel = (event: WheelEvent) => {
-      if (tourCompletedRef.current || !isVideoReady || videoFailed || event.ctrlKey || event.deltaY === 0) return;
+      if (tourCompletedRef.current || videoFailed || event.ctrlKey || event.deltaY === 0 || isInteractiveTarget(event.target)) return;
       event.preventDefault();
       if (event.deltaY > 0) startPlayback();
       else if (event.deltaY <= -14) pauseForTouch();
@@ -390,7 +401,7 @@ export default function HeroMobileCinematicSection({
       section.removeEventListener('touchend', handleTouchEnd);
       section.removeEventListener('wheel', handleWheel);
     };
-  }, [pauseForTouch, shouldReduceMotion, startPlayback, isVideoReady, videoFailed]);
+  }, [pauseForTouch, shouldReduceMotion, startPlayback, videoFailed]);
 
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -452,7 +463,7 @@ export default function HeroMobileCinematicSection({
       data-pf-full-bleed="true"
       aria-label="جولة مار العقارية"
       className="relative h-[100svh] w-full bg-[#060D1A] overscroll-none"
-      style={{ touchAction: isStoryCompleted || !isVideoReady || videoFailed || shouldReduceMotion ? 'pan-y' : 'none' }}
+      style={{ touchAction: isStoryCompleted || videoFailed || shouldReduceMotion ? 'pan-y' : 'none' }}
     >
       <div className="relative h-[100svh] w-full overflow-hidden bg-[#060D1A]">
         <div
@@ -461,39 +472,35 @@ export default function HeroMobileCinematicSection({
             isVideoReady && !wasSkipped && !videoFailed && !shouldReduceMotion ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
         >
-          <Image
-            src={HERO_MEDIA.mobile.poster}
-            alt="واجهة مشروع سكني من مار العقارية"
-            fill
-            priority
-            quality={95}
-            sizes="100vw"
-            data-pf-overlap-ok="true"
-            className="object-cover"
-          />
+          <HeroPoster />
         </div>
 
         {!shouldReduceMotion && !wasSkipped && (
           <video
             ref={videoRef}
-            src={HERO_MEDIA.mobile.src}
-            poster={HERO_MEDIA.mobile.poster}
-            preload="auto"
+            preload="none"
             muted
             playsInline
             disablePictureInPicture
             aria-hidden="true"
             tabIndex={-1}
             data-pf-overlap-ok="true"
-            className={`absolute inset-0 size-full object-cover transform-gpu transition-opacity duration-300 ${
+            className={`absolute inset-0 size-full object-cover landscape:object-contain transform-gpu transition-opacity duration-300 ${
               isVideoReady ? 'opacity-100' : 'opacity-0'
             }`}
+            onLoadStart={() => {
+              if (tourCompletedRef.current) return;
+              setIsBuffering(true);
+              (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
+                status: 'loading',
+                variant: 'mobile',
+                source: HERO_MEDIA.mobile.src,
+              };
+            }}
             onLoadedData={(event) => {
               const video = event.currentTarget;
-              video.pause();
               video.playbackRate = MOBILE_PLAYBACK_RATE;
               markMediaReady();
-              setHintMode('start');
               syncPresentation();
             }}
             onCanPlay={markMediaReady}
@@ -502,6 +509,7 @@ export default function HeroMobileCinematicSection({
               startUiLoop();
             }}
             onPause={() => {
+              setIsBuffering(false);
               playPendingRef.current = false;
               stopUiLoop();
               syncPresentation();
@@ -516,7 +524,9 @@ export default function HeroMobileCinematicSection({
             }}
             onWaiting={() => {
               waitingEventsRef.current += 1;
+              setIsBuffering(true);
             }}
+            onPlaying={() => setIsBuffering(false)}
             onStalled={() => {
               stalledEventsRef.current += 1;
             }}
@@ -541,11 +551,11 @@ export default function HeroMobileCinematicSection({
           aria-hidden="true"
         />
 
-        {!isVideoReady && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
+        {isBuffering && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
           <div className="absolute right-4 top-20 z-30 min-w-40 rounded-full border border-[#C98A42]/35 bg-[#111315]/90 px-3.5 py-1.5 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
             <div className="flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
-              <span>جارٍ تحميل الجولة السينمائية…</span>
+              <span role="status">جارٍ تحميل الجولة السينمائية…</span>
             </div>
           </div>
         )}
@@ -559,7 +569,7 @@ export default function HeroMobileCinematicSection({
         {!isStoryCompleted && (
           <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(3.5rem,11svh,6.5rem)] z-40 flex flex-col items-center gap-2 px-3 pb-[env(safe-area-inset-bottom)]">
             <AnimatePresence>
-              {hintMode && isVideoReady && !videoFailed && (
+              {hintMode && !videoFailed && (
                 <motion.div
                   key={hintMode}
                   initial={{ opacity: 0, y: 8 }}
@@ -570,6 +580,7 @@ export default function HeroMobileCinematicSection({
                   <button
                     type="button"
                     data-hero-interactive="true"
+                    data-hero-start="true"
                     onClick={startPlayback}
                     className="pointer-events-auto flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#C98A42]/45 bg-black/80 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md active:scale-[0.98] transition-transform duration-150 font-cairo"
                   >

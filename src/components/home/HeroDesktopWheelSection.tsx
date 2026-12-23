@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import HeroPoster from './HeroPoster';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, Building2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -19,7 +19,7 @@ const DESKTOP_PLAYBACK_RATE = 1.5;
 type HeroRuntimeWindow = Window & {
   __MAR_HERO_DIAG__?: () => unknown;
   __MAR_HERO_PRELOAD__?: {
-    status: 'loading' | 'ready' | 'direct-fallback' | 'error';
+    status: 'idle' | 'loading' | 'ready' | 'direct-fallback' | 'error';
     variant?: 'desktop';
     bytes?: number;
     totalBytes?: number;
@@ -153,6 +153,7 @@ export default function HeroDesktopWheelSection({
   const [isStoryCompleted, setIsStoryCompleted] = useState(false);
   const [wasSkipped, setWasSkipped] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const openInquiry = useInquiryStore((state) => state.open);
@@ -258,7 +259,7 @@ export default function HeroDesktopWheelSection({
   useEffect(() => {
     if (shouldReduceMotion) return;
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
-      status: 'loading',
+      status: 'idle',
       variant: 'desktop',
       source: HERO_MEDIA.desktop.src,
     };
@@ -279,6 +280,11 @@ export default function HeroDesktopWheelSection({
     const skip = () => {
       completeTour(false);
       setWasSkipped(true);
+      const video = videoRef.current;
+      if (video?.getAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
     };
     window.addEventListener('mar:tour-skip', skip);
     if ((window as Window & { __MAR_HERO_SKIPPED__?: boolean }).__MAR_HERO_SKIPPED__) {
@@ -345,24 +351,13 @@ export default function HeroDesktopWheelSection({
             isVideoReady && !wasSkipped && !videoFailed && !shouldReduceMotion ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
         >
-          <Image
-            src={HERO_MEDIA.desktop.poster}
-            alt="واجهة مشروع سكني من مار العقارية"
-            fill
-            priority
-            quality={95}
-            sizes="100vw"
-            data-pf-overlap-ok="true"
-            className="object-cover"
-          />
+          <HeroPoster />
         </div>
 
         {!shouldReduceMotion && !wasSkipped && (
           <video
             ref={videoRef}
-            src={HERO_MEDIA.desktop.src}
-            poster={HERO_MEDIA.desktop.poster}
-            preload="auto"
+            preload="none"
             muted
             playsInline
             disablePictureInPicture
@@ -372,9 +367,17 @@ export default function HeroDesktopWheelSection({
             className={`absolute inset-0 size-full object-cover transform-gpu transition-opacity duration-300 ${
               isVideoReady ? 'opacity-100' : 'opacity-0'
             }`}
+            onLoadStart={() => {
+              if (tourCompletedRef.current) return;
+              setIsBuffering(true);
+              (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
+                status: 'loading',
+                variant: 'desktop',
+                source: HERO_MEDIA.desktop.src,
+              };
+            }}
             onLoadedData={(event) => {
               const video = event.currentTarget;
-              video.pause();
               video.playbackRate = DESKTOP_PLAYBACK_RATE;
               markMediaReady();
               syncPresentation();
@@ -385,6 +388,7 @@ export default function HeroDesktopWheelSection({
               startUiLoop();
             }}
             onPause={() => {
+              setIsBuffering(false);
               stopUiLoop();
               syncPresentation();
             }}
@@ -398,7 +402,9 @@ export default function HeroDesktopWheelSection({
             }}
             onWaiting={() => {
               waitingEventsRef.current += 1;
+              setIsBuffering(true);
             }}
+            onPlaying={() => setIsBuffering(false)}
             onStalled={() => {
               stalledEventsRef.current += 1;
             }}
@@ -423,11 +429,11 @@ export default function HeroDesktopWheelSection({
           aria-hidden="true"
         />
 
-        {!isVideoReady && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
+        {isBuffering && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
           <div className="absolute left-1/2 -translate-x-1/2 top-24 z-30 min-w-44 rounded-full border border-[#C98A42]/35 bg-[#111315]/90 px-4 py-2 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-[#C98A42]" aria-hidden="true" />
-              <span>جارٍ تحميل الجولة السينمائية…</span>
+              <span role="status">جارٍ تحميل الجولة السينمائية…</span>
             </div>
           </div>
         )}

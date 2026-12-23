@@ -5,8 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import HeroDesktopWheelSection from './HeroDesktopWheelSection';
 import HeroMobileCinematicSection from './HeroMobileCinematicSection';
 import { HERO_MEDIA } from './heroStory';
-
-const DESKTOP_MEDIA_QUERY = '(min-width: 768px) and (orientation: landscape)';
+import HeroPoster, { DESKTOP_MEDIA_QUERY } from './HeroPoster';
 const DESKTOP_FINAL_FRAME = '/media/hero/frames/desktop/frame_0381.webp';
 // Smooth 1.5x cadence: zero dropped frames on 60Hz/120Hz displays & mobile decoders
 const DESKTOP_CONTINUOUS_PLAYBACK_RATE = 1.5;
@@ -16,7 +15,7 @@ type DesktopHintMode = 'start' | 'resume' | null;
 
 type HeroPreloadWindow = Window & {
   __MAR_HERO_PRELOAD__?: {
-    status?: 'loading' | 'ready' | 'direct-fallback' | 'error';
+    status?: 'idle' | 'loading' | 'ready' | 'direct-fallback' | 'error';
   };
 };
 
@@ -34,13 +33,15 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
   const mobileRootRef = useRef<HTMLDivElement>(null);
   const desktopTourCompletedRef = useRef(false);
   const desktopStartedRef = useRef(false);
+  const pendingStartRef = useRef(false);
 
   const startDesktopPlayback = useCallback(() => {
     const root = desktopRootRef.current;
     const video = root?.querySelector('video');
-    if (!video || desktopTourCompletedRef.current || video.ended || video.readyState < 2 || video.error) return;
+    if (!video || desktopTourCompletedRef.current || video.ended || video.error) return;
     desktopStartedRef.current = true;
     setDesktopHintMode(null);
+    if (!video.getAttribute('src')) video.src = HERO_MEDIA.desktop.src;
     video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
     if (video.paused) {
       void video.play().catch(() => {
@@ -85,8 +86,8 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     const handleWheelCapture = (event: WheelEvent) => {
       if (event.ctrlKey || desktopTourCompletedRef.current || event.deltaY === 0) return;
       const video = getVideo();
-      // Keep page scrollable while video data is unavailable or failed.
-      if (!video || video.readyState < 2 || video.error) return;
+      // Start loading on the first intentional wheel gesture, not on page load.
+      if (!video || video.error || isInteractiveTarget(event.target)) return;
       event.preventDefault();
       event.stopPropagation();
 
@@ -109,7 +110,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
       if (isInteractiveTarget(event.target)) return;
       if (event.key === 'ArrowDown' || event.key === ' ') {
         const video = getVideo();
-        if (!video || video.readyState < 2 || video.error) return;
+        if (!video || video.error) return;
         event.preventDefault();
         if (video.paused) startDesktopPlayback();
         else if (event.key === ' ') pauseDesktopPlayback();
@@ -188,23 +189,34 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     };
   }, [isDesktop]);
 
+  useEffect(() => {
+    if (isDesktop === null || !pendingStartRef.current) return;
+    pendingStartRef.current = false;
+    const root = isDesktop ? desktopRootRef.current : mobileRootRef.current;
+    root?.querySelector<HTMLButtonElement>('[data-hero-start]')?.click();
+  }, [isDesktop]);
+
   if (isDesktop === null) {
     return (
-      <div
+      <section
+        id="mar-story"
+        aria-label="جولة مار العقارية"
         data-pf-full-bleed="true"
         className="relative h-[100svh] w-full overflow-hidden bg-[#060D1A]"
       >
-        <picture>
-          <source media={DESKTOP_MEDIA_QUERY} srcSet={HERO_MEDIA.desktop.poster} />
-          <img
-            src={HERO_MEDIA.mobile.poster}
-            alt="جولة سينمائية داخل مشاريع مار العقارية"
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover"
-          />
-        </picture>
+        <HeroPoster />
         <div className="pointer-events-none absolute inset-0 bg-black/20" aria-hidden="true" />
-      </div>
+        <div className="absolute inset-x-0 bottom-[clamp(3.5rem,11svh,6.5rem)] z-40 flex justify-center px-3 motion-reduce:hidden">
+          <button
+            type="button"
+            onClick={() => { pendingStartRef.current = true; }}
+            className="flex min-h-9 items-center gap-1.5 rounded-full border border-[#C98A42]/45 bg-black/80 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md font-cairo"
+          >
+            <span aria-hidden="true" className="text-[#DA9A4E]">↓</span>
+            شاهد الجولة
+          </button>
+        </div>
+      </section>
     );
   }
 
@@ -233,6 +245,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
           <button
             type="button"
             data-hero-interactive="true"
+            data-hero-start="true"
             onClick={startDesktopPlayback}
             className="pointer-events-auto flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#C98A42]/45 bg-black/78 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-[#DA9A4E] hover:bg-black/88 active:scale-[0.98] font-cairo"
           >
