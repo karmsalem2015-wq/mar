@@ -91,20 +91,20 @@ function StoryCardBody({
         aria-hidden="true"
       />
 
-      <div className="mb-1 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C98A42]/35 bg-[#C98A42]/18 px-2 py-0.5 text-xs font-bold text-[#DA9A4E] font-cairo">
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <span className="inline-flex h-6 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#C98A42]/35 bg-[#C98A42]/18 px-2.5 text-xs font-bold leading-none text-[#DA9A4E] font-cairo">
           <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
-          <span>{stop.eyebrow}</span>
+          <span className="block leading-none">{stop.eyebrow}</span>
         </span>
-        <span className="font-mono text-xs font-bold tabular-nums text-white/75" dir="ltr">
+        <span className="font-mono text-xs font-semibold leading-none tabular-nums text-white/70" dir="ltr">
           {stop.sceneNumber} / 05
         </span>
       </div>
 
-      <h2 className="text-balance text-sm font-bold leading-snug text-white font-heading drop-shadow-md">
+      <h2 className="text-balance text-[15px] font-bold leading-[1.35] text-white font-heading drop-shadow-md">
         {stop.title}
       </h2>
-      <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white/95 font-cairo drop-shadow-xs">
+      <p className="mt-0.5 line-clamp-2 text-xs leading-[1.45] text-white/85 font-cairo drop-shadow-xs">
         {stop.description}
       </p>
 
@@ -557,7 +557,7 @@ export default function HeroMobileCinematicSection({
         )}
 
         {!isStoryCompleted && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(4.5rem,16svh,9.5rem)] z-40 flex flex-col items-center gap-2 px-3 pb-[env(safe-area-inset-bottom)]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(3.5rem,11svh,6.5rem)] z-40 flex flex-col items-center gap-2 px-3 pb-[env(safe-area-inset-bottom)]">
             <AnimatePresence>
               {hintMode && isVideoReady && !videoFailed && (
                 <motion.div
