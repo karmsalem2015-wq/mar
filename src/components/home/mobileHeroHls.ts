@@ -125,6 +125,28 @@ export function createMobileHeroHls(
     poster.addEventListener('error', afterPoster, { once: true });
   }
 
+  // Report actual fragment transfer progress when the browser exposes the
+  // total bytes. Native HLS/unknown Content-Length has no byte percentage;
+  // use the observed playable buffer instead, never a timer-based fake.
+  function readProgress(): number | null {
+    if (video.readyState >= 3) return 100;
+    if (mode === 'hls' && hls) {
+      const stats = hls.inFlightFragments.main.frag?.stats;
+      if (stats && stats.total > 0 && Number.isFinite(stats.loaded)) {
+        return Math.max(0, Math.min(100, Math.floor((stats.loaded / stats.total) * 100)));
+      }
+    }
+    const position = video.currentTime;
+    for (let i = 0; i < video.buffered.length; i++) {
+      if (video.buffered.start(i) <= position + 0.05 && video.buffered.end(i) >= position) {
+        // A segment lasts roughly 2s. The bar represents readiness, not
+        // total-tour bytes, when native HLS does not expose download stats.
+        return Math.max(0, Math.min(99, Math.floor((video.buffered.end(i) - position) / 2 * 100)));
+      }
+    }
+    return null;
+  }
+
   function dispose() {
     if (disposed) return;
     disposed = true;
@@ -135,5 +157,5 @@ export function createMobileHeroHls(
     hls?.destroy();
     hls = null;
   }
-  return { prepare, recover, dispose };
+  return { prepare, recover, readProgress, dispose };
 }

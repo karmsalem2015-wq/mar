@@ -155,6 +155,7 @@ export default function HeroMobileCinematicSection({
   const [wasSkipped, setWasSkipped] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
+  const [loadingPercent, setLoadingPercent] = useState<number | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
   const [hintMode, setHintMode] = useState<HintMode>('start');
   const shouldReduceMotion = useReducedMotion();
@@ -478,6 +479,17 @@ export default function HeroMobileCinematicSection({
     };
   }, [stopUiLoop]);
 
+  useEffect(() => {
+    if (!isBuffering) {
+      setLoadingPercent(null);
+      return;
+    }
+    const sample = () => setLoadingPercent(transportRef.current?.readProgress() ?? null);
+    sample();
+    const timer = window.setInterval(sample, 125);
+    return () => window.clearInterval(timer);
+  }, [isBuffering]);
+
   const displayedStop = shouldReduceMotion
     ? HERO_STORY_STOPS[0]
     : activeStopIndex >= 0
@@ -586,10 +598,28 @@ export default function HeroMobileCinematicSection({
         />
 
         {isBuffering && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
-          <div className="absolute right-4 top-20 z-30 min-w-40 rounded-full border border-[#C98A42]/35 bg-[#111315]/90 px-3.5 py-1.5 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
-            <div className="flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
-              <span role="status">جارٍ تحميل الجولة السينمائية…</span>
+          <div className="pointer-events-none absolute right-4 top-20 z-30 w-[min(15rem,calc(100%-2rem))] rounded-xl border border-[#C98A42]/35 bg-[#111315]/90 px-3.5 py-2.5 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
+            <div className="flex items-center justify-between gap-2">
+              <span role="status" className="flex items-center gap-1.5">
+                <span className="size-1.5 shrink-0 rounded-full bg-[#C98A42]" aria-hidden="true" />
+                {loadingPercent === null ? 'جارٍ تجهيز الجولة…' : 'جارٍ تحميل الجولة…'}
+              </span>
+              {loadingPercent !== null && (
+                <span className="shrink-0 font-bold tabular-nums text-[#F7CD73]" dir="ltr" aria-hidden="true">{loadingPercent}%</span>
+              )}
+            </div>
+            <div
+              className="mt-2 h-1 overflow-hidden rounded-full bg-white/15"
+              role="progressbar"
+              aria-label="جاهزية المقطع الحالي"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={loadingPercent ?? undefined}
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-l from-[#B87B36] to-[#F7CD73] transition-[width] duration-150 ease-out motion-reduce:transition-none"
+                style={{ width: `${loadingPercent ?? 0}%` }}
+              />
             </div>
           </div>
         )}
