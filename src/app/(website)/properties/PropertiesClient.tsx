@@ -1052,11 +1052,11 @@ export default function PropertiesClient({ initialProperties }: PropertiesClient
                   transition={{ duration: 0.35 }}
                   className="w-full py-2 relative"
                 >
-                  <RTLContinuousCarousel gap="gap-6">
+                  <RTLContinuousCarousel gap="gap-4 sm:gap-6">
                     {carouselPropertiesList.map((property) => (
                       <div
                         key={property.id}
-                        className="w-[290px] sm:w-[350px] shrink-0 ps-1 h-full flex"
+                        className="w-[min(86vw,21rem)] shrink-0 h-full flex"
                       >
                         <PropertyCard property={property} />
                       </div>

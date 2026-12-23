@@ -21,14 +21,11 @@ import {
   CheckCircle2,
   Upload,
   Share2,
-  Instagram,
-  Facebook,
-  Youtube,
-  Linkedin,
   Mail,
   MapPin,
   ExternalLink,
 } from 'lucide-react';
+import { Instagram, Facebook, Youtube, Linkedin } from '@/components/ui/SocialBrandIcons';
 
 // Platform Brand SVG Icons
 const XIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (

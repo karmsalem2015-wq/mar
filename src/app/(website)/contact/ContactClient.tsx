@@ -17,9 +17,6 @@ import {
   Clock,
   CheckCircle,
   Send,
-  Instagram,
-  Facebook,
-  Youtube,
   MessageCircle,
   ArrowUpLeft,
   Navigation,
@@ -28,6 +25,7 @@ import {
   PhoneCall,
   Share2,
 } from 'lucide-react';
+import { Instagram, Facebook, Youtube } from '@/components/ui/SocialBrandIcons';
 import { createSubmission } from '@/app/actions/submissions';
 import { BRAND, WHATSAPP_MESSAGE, WHATSAPP_URL } from '@/config/brand';
 import type { SiteSettingsData } from '@/app/actions/settings';
@@ -78,7 +76,7 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: shouldReduceMotion ? 0.05 : 0.45, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: shouldReduceMotion ? 0.05 : 0.45, ease: [0.22, 1, 0.36, 1] as const },
     },
   };
 

@@ -4,13 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   Clock,
-  Instagram,
   Mail,
   MapPin,
   Phone,
   ShieldCheck,
-  Youtube,
 } from 'lucide-react';
+import { Instagram, Youtube } from '@/components/ui/SocialBrandIcons';
 import BrandMark from '@/components/brand/BrandMark';
 import { BRAND } from '@/config/brand';
 import type { SiteSettingsData } from '@/app/actions/settings';

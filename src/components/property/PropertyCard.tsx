@@ -85,7 +85,7 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
         delay: shouldReduceMotion ? 0 : (index % 3) * 0.065,
         ease: LUXURY_EASE,
       }}
-      className="group relative flex flex-col h-full mar-card-luxury rounded-[1.5rem] overflow-hidden hover:-translate-y-1.5 font-cairo"
+      className="group relative flex flex-col w-full h-full mar-card-luxury rounded-[1.5rem] overflow-hidden hover:-translate-y-1.5 font-cairo"
     >
       <div
         className="mar-card-hairline absolute top-0 start-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#C98A42]/90 to-transparent z-20"

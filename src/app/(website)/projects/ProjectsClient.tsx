@@ -246,7 +246,7 @@ const ProjectCard = ({
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
       transition={{ duration: 0.56, delay: (index % 3) * 0.065, ease: LUXURY_EASE }}
-      className="group relative mar-card-luxury rounded-[1.5rem] overflow-hidden hover:-translate-y-1.5 flex flex-col h-full text-right font-cairo"
+      className="group relative w-full mar-card-luxury rounded-[1.5rem] overflow-hidden hover:-translate-y-1.5 flex flex-col h-full text-right font-cairo"
     >
       <div
         className="mar-card-hairline absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C98A42]/90 to-transparent z-20"
@@ -877,11 +877,11 @@ export default function ProjectsClient({ initialProjects }: ProjectsClientProps)
                 transition={{ duration: 0.25 }}
                 className="w-full py-2 relative"
               >
-                <RTLContinuousCarousel gap="gap-6">
+                <RTLContinuousCarousel gap="gap-4 sm:gap-6">
                   {filteredProjects.slice(0, 18).map((project) => (
                     <div
                       key={project.id}
-                      className="w-[290px] sm:w-[350px] shrink-0 ps-1 h-full flex"
+                      className="w-[min(86vw,21rem)] shrink-0 h-full flex"
                     >
                       <ProjectCard project={project} />
                     </div>
