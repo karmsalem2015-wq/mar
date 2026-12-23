@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import HeroDesktopWheelSection from './HeroDesktopWheelSection';
 import HeroMobileCinematicSection from './HeroMobileCinematicSection';
-import { HERO_MEDIA } from './heroStory';
+import type { DesktopHeroHlsTransport } from './desktopHeroHls';
 import HeroPoster, { DESKTOP_MEDIA_QUERY } from './HeroPoster';
 const DESKTOP_FINAL_FRAME = '/media/hero/frames/desktop/frame_0381.webp';
 // Smooth 1.5x cadence: zero dropped frames on 60Hz/120Hz displays & mobile decoders
@@ -34,28 +34,42 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
   const desktopTourCompletedRef = useRef(false);
   const desktopStartedRef = useRef(false);
   const pendingStartRef = useRef(false);
+  const desktopTransportRef = useRef<DesktopHeroHlsTransport | null>(null);
+  const desktopPlayPendingRef = useRef(false);
+  const desktopPlayAttemptRef = useRef(0);
 
   const startDesktopPlayback = useCallback(() => {
     const root = desktopRootRef.current;
     const video = root?.querySelector('video');
-    if (!video || desktopTourCompletedRef.current || video.ended || video.error) return;
+    const transport = desktopTransportRef.current;
+    if (!video || !transport || desktopTourCompletedRef.current || video.ended || video.error || desktopPlayPendingRef.current) return;
     desktopStartedRef.current = true;
     setDesktopHintMode(null);
     video.dataset.heroIntent = 'true';
     video.preload = 'auto';
-    if (!video.getAttribute('src')) video.src = HERO_MEDIA.desktop.src;
     video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
-    if (video.paused) {
-      void video.play().catch(() => {
+    if (!video.paused) return;
+    const attempt = ++desktopPlayAttemptRef.current;
+    desktopPlayPendingRef.current = true;
+    void transport.prepare().then((ready) => {
+      if (!ready || attempt !== desktopPlayAttemptRef.current || desktopTourCompletedRef.current || !video.isConnected) return;
+      video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
+      return video.play();
+    }).catch(() => {
+      if (attempt === desktopPlayAttemptRef.current && !desktopTourCompletedRef.current) {
         setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
-      });
-    }
+      }
+    }).finally(() => {
+      if (attempt === desktopPlayAttemptRef.current) desktopPlayPendingRef.current = false;
+    });
   }, []);
 
   const pauseDesktopPlayback = useCallback(() => {
     const root = desktopRootRef.current;
     const video = root?.querySelector('video');
     if (!video || desktopTourCompletedRef.current) return;
+    desktopPlayPendingRef.current = false;
+    desktopPlayAttemptRef.current += 1;
     if (!video.paused) video.pause();
     video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
     setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
@@ -104,7 +118,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     const handlePointerDownCapture = (event: PointerEvent) => {
       if (desktopTourCompletedRef.current || isInteractiveTarget(event.target)) return;
       const video = getVideo();
-      if (video && !video.paused) pauseDesktopPlayback();
+      if (video && (!video.paused || desktopPlayPendingRef.current)) pauseDesktopPlayback();
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -171,6 +185,8 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
 
     const handleTourComplete = () => {
       desktopTourCompletedRef.current = true;
+      desktopPlayPendingRef.current = false;
+      desktopPlayAttemptRef.current += 1;
       setDesktopHintMode(null);
       preloadFinalFrame();
       setShowDesktopFinal(true);
@@ -202,6 +218,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     return (
       <section
         id="mar-story"
+        data-mar-tour-active="true"
         aria-label="جولة مار العقارية"
         data-pf-full-bleed="true"
         className="relative h-[100svh] w-full overflow-hidden bg-[#060D1A]"
@@ -212,9 +229,9 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
           <button
             type="button"
             onClick={() => { pendingStartRef.current = true; }}
-            className="flex min-h-9 items-center gap-1.5 rounded-full border border-[#C98A42]/45 bg-black/80 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md font-cairo"
+            className="flex min-h-9 items-center gap-1.5 rounded-full border border-[#E6B657]/45 bg-black/80 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md font-cairo"
           >
-            <span aria-hidden="true" className="text-[#DA9A4E]">↓</span>
+            <span aria-hidden="true" className="text-[#F3C76B]">↓</span>
             شاهد الجولة
           </button>
         </div>
@@ -240,7 +257,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
       data-pf-full-bleed="true"
       className="relative h-[100svh] w-full bg-[#060D1A]"
     >
-      <HeroDesktopWheelSection searchBar={searchBar} />
+      <HeroDesktopWheelSection searchBar={searchBar} transportRef={desktopTransportRef} />
 
       {desktopHintMode && !showDesktopFinal && (
         <div className="pointer-events-none absolute inset-x-0 bottom-7 z-[65] flex justify-center px-4">
@@ -249,10 +266,10 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
             data-hero-interactive="true"
             data-hero-start="true"
             onClick={startDesktopPlayback}
-            className="pointer-events-auto flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#C98A42]/45 bg-black/78 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-[#DA9A4E] hover:bg-black/88 active:scale-[0.98] font-cairo"
+            className="pointer-events-auto flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#E6B657]/45 bg-black/78 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-[#F3C76B] hover:bg-black/88 active:scale-[0.98] font-cairo"
           >
             <span
-              className="flex size-7 items-center justify-center rounded-full border border-[#C98A42]/45 bg-[#C98A42]/18 text-[#DA9A4E]"
+              className="flex size-7 items-center justify-center rounded-full border border-[#E6B657]/45 bg-[#E6B657]/10 text-[#F3C76B]"
               aria-hidden="true"
             >
               <span className="text-sm leading-none">↓</span>

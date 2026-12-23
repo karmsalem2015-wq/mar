@@ -1,11 +1,11 @@
 'use client';
 
 import HeroPoster from './HeroPoster';
-import { warmHeroMedia } from './heroMediaWarmup';
+import { createDesktopHeroHls, DESKTOP_HLS_PLAYLIST, type DesktopHeroHlsTransport } from './desktopHeroHls';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, Building2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useInquiryStore } from '@/store/useInquiryStore';
 import {
   getActiveHeroStopByVideoProgress,
@@ -46,7 +46,7 @@ function StoryAction({
   const content = (
     <>
       {action.kind === 'inquiry' ? (
-        <MessageCircle className="size-3.5 text-[#DA9A4E]" aria-hidden="true" />
+        <MessageCircle className="size-3.5 text-[#F3C76B]" aria-hidden="true" />
       ) : (
         <Building2 className="size-3.5" aria-hidden="true" />
       )}
@@ -117,7 +117,7 @@ function StoryCardBody({
       {stop.sceneNumber === '01' && !shouldReduceMotion && (
         <div className="mt-2 flex items-center gap-1.5 border-t border-white/15 pt-1.5 text-xs text-white/85 font-cairo">
           <span
-            className="size-4 rounded-full bg-[#C98A42]/20 border border-[#C98A42]/40 flex items-center justify-center text-[#DA9A4E] shrink-0"
+            className="size-4 rounded-full bg-[#E6B657]/10 border border-[#E6B657]/35 flex items-center justify-center text-[#F3C76B] shrink-0"
             aria-hidden="true"
           >
             <ArrowDown className="size-2.5" aria-hidden="true" />
@@ -131,11 +131,13 @@ function StoryCardBody({
 
 interface HeroDesktopWheelSectionProps {
   searchBar?: ReactNode;
+  transportRef: RefObject<DesktopHeroHlsTransport | null>;
 }
 
 export default function HeroDesktopWheelSection({
   searchBar,
-}: HeroDesktopWheelSectionProps = {}) {
+  transportRef,
+}: HeroDesktopWheelSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressTrackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -154,6 +156,7 @@ export default function HeroDesktopWheelSection({
   const [wasSkipped, setWasSkipped] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
+  const [loadingPercent, setLoadingPercent] = useState<number | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const openInquiry = useInquiryStore((state) => state.open);
@@ -261,18 +264,33 @@ export default function HeroDesktopWheelSection({
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
       status: 'idle',
       variant: 'desktop',
-      source: HERO_MEDIA.desktop.src,
+      source: DESKTOP_HLS_PLAYLIST,
     };
     const video = videoRef.current;
-    if (video) return warmHeroMedia(video, HERO_MEDIA.desktop.src, () => tourCompletedRef.current);
-  }, [shouldReduceMotion]);
+    if (!video) return;
+    const transport = createDesktopHeroHls(
+      video,
+      () => tourCompletedRef.current,
+      () => {
+        if (tourCompletedRef.current) return;
+        setVideoFailed(true);
+        completeTour(false);
+      },
+      DESKTOP_PLAYBACK_RATE,
+    );
+    transportRef.current = transport;
+    return () => {
+      transport.dispose();
+      if (transportRef.current === transport) transportRef.current = null;
+    };
+  }, [shouldReduceMotion, completeTour, transportRef]);
 
   const markMediaReady = useCallback(() => {
     if (tourCompletedRef.current) return;
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
       status: 'ready',
       variant: 'desktop',
-      source: HERO_MEDIA.desktop.src,
+      source: DESKTOP_HLS_PLAYLIST,
     };
     window.dispatchEvent(new Event('mar:hero-media-ready'));
   }, []);
@@ -281,6 +299,7 @@ export default function HeroDesktopWheelSection({
     const skip = () => {
       completeTour(false);
       setWasSkipped(true);
+      transportRef.current?.dispose();
       const video = videoRef.current;
       if (video?.getAttribute('src')) {
         video.removeAttribute('src');
@@ -292,7 +311,7 @@ export default function HeroDesktopWheelSection({
       skip();
     }
     return () => window.removeEventListener('mar:tour-skip', skip);
-  }, [completeTour]);
+  }, [completeTour, transportRef]);
 
   useEffect(() => {
     if (shouldReduceMotion) completeTour(false);
@@ -306,7 +325,7 @@ export default function HeroDesktopWheelSection({
         engine: 'desktop-wheel-native-playback',
         transportMode: video && !video.paused ? 'playback' : 'idle',
         oneWay: true,
-        sourceMode: video?.currentSrc ? 'direct' : 'none',
+        sourceMode: video?.dataset.heroTransport ?? 'none',
         currentTime: video?.currentTime ?? 0,
         duration: video?.duration ?? 0,
         playbackRate: video?.playbackRate ?? DESKTOP_PLAYBACK_RATE,
@@ -332,6 +351,17 @@ export default function HeroDesktopWheelSection({
     };
   }, [stopUiLoop]);
 
+  useEffect(() => {
+    if (!isBuffering || isVideoReady) {
+      setLoadingPercent(null);
+      return;
+    }
+    const sample = () => setLoadingPercent(transportRef.current?.readProgress() ?? null);
+    sample();
+    const timer = window.setInterval(sample, 125);
+    return () => window.clearInterval(timer);
+  }, [isBuffering, isVideoReady, transportRef]);
+
   const displayedStop = shouldReduceMotion
     ? HERO_STORY_STOPS[0]
     : activeStopIndex >= 0
@@ -341,6 +371,7 @@ export default function HeroDesktopWheelSection({
   return (
     <section
       id="mar-story"
+      data-mar-tour-active={!isStoryCompleted && !videoFailed && !shouldReduceMotion ? "true" : undefined}
       data-pf-full-bleed="true"
       aria-label="جولة مار العقارية"
       className="relative h-[100svh] w-full bg-[#060D1A]"
@@ -374,7 +405,7 @@ export default function HeroDesktopWheelSection({
               (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
                 status: 'loading',
                 variant: 'desktop',
-                source: HERO_MEDIA.desktop.src,
+                source: DESKTOP_HLS_PLAYLIST,
               };
             }}
             onLoadedData={(event) => {
@@ -417,10 +448,11 @@ export default function HeroDesktopWheelSection({
             onEnded={() => completeTour(false)}
             onError={() => {
               if (tourCompletedRef.current) return;
+              if (transportRef.current?.recover()) return;
               (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
                 status: 'error',
                 variant: 'desktop',
-                source: HERO_MEDIA.desktop.src,
+                source: DESKTOP_HLS_PLAYLIST,
                 error: 'Unable to play the cinematic tour',
               };
               setVideoFailed(true);
@@ -435,11 +467,14 @@ export default function HeroDesktopWheelSection({
           aria-hidden="true"
         />
 
-        {isBuffering && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
-          <div className="absolute left-1/2 -translate-x-1/2 top-24 z-30 min-w-44 rounded-full border border-[#C98A42]/35 bg-[#111315]/90 px-4 py-2 text-xs text-white backdrop-blur-md font-cairo shadow-lg">
-            <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-[#C98A42]" aria-hidden="true" />
-              <span role="status">جارٍ تحميل الجولة السينمائية…</span>
+        {isBuffering && !isVideoReady && !shouldReduceMotion && !videoFailed && !isStoryCompleted && (
+          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-24 z-30 w-60 rounded-xl border border-[#E6B657]/35 bg-[#111315]/90 px-4 py-2.5 text-xs text-white backdrop-blur-sm font-cairo shadow-lg">
+            <div className="flex items-center justify-between gap-2">
+              <span role="status">{loadingPercent === null ? 'جارٍ تجهيز الجولة…' : 'جارٍ تحميل الجولة…'}</span>
+              {loadingPercent !== null && <span className="font-bold tabular-nums text-[#F3C76B]" dir="ltr" aria-hidden="true">{loadingPercent}%</span>}
+            </div>
+            <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-label="جاهزية المقطع الحالي" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadingPercent ?? undefined}>
+              <div className="h-full rounded-full bg-gradient-to-l from-[#C9903A] to-[#F3C76B] transition-[width] duration-150 motion-reduce:transition-none" style={{ width: `${loadingPercent ?? 0}%` }} />
             </div>
           </div>
         )}
@@ -515,7 +550,7 @@ export default function HeroDesktopWheelSection({
           >
             <div
               ref={progressBarRef}
-              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#B87B36] via-[#C98A42] to-[#DA9A4E] will-change-transform"
+              className="h-full origin-right scale-x-0 bg-gradient-to-l from-[#C9903A] via-[#E6B657] to-[#F3C76B] will-change-transform"
             />
           </div>
         )}

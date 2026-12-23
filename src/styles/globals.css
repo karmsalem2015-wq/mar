@@ -1019,3 +1019,13 @@ article h4,
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
+
+/* The tour owns scrolling until it completes or is skipped, including the
+   server-rendered poster before the interactive video has loaded. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#mar-story[data-mar-tour-active="true"]),
+  html:has(#mar-story[data-mar-tour-active="true"]) body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}

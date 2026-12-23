@@ -27,6 +27,8 @@ export default function Navbar() {
 
   const handleSkipTour = () => {
     (window as Window & { __MAR_HERO_SKIPPED__?: boolean }).__MAR_HERO_SKIPPED__ = true;
+    // Unlock immediately, even if the hero is still hydrating.
+    document.getElementById('mar-story')?.removeAttribute('data-mar-tour-active');
     window.dispatchEvent(new Event('mar:tour-skip'));
     setIsTourCompleted(true);
     window.dispatchEvent(new Event('mar:tour-complete'));
@@ -153,19 +155,19 @@ export default function Navbar() {
                 aria-current={isActive ? 'page' : undefined}
                 className={`pf-control relative min-h-11 gap-2 rounded-xl px-[clamp(0.75rem,1.25vw,1.25rem)] text-[length:var(--pf-type-label)] font-semibold whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-[#DA9A4E] font-bold'
+                    ? 'text-[#F3C76B] font-bold'
                     : 'text-white/90 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="mar-active-navigation"
-                    className="absolute inset-0 rounded-xl border border-[#C98A42]/55 bg-white/12 shadow-inner"
+                    className="absolute inset-0 rounded-xl border border-[#E6B657]/45 bg-[#E6B657]/10 shadow-inner"
                     transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
                 <Icon className="relative z-10 hidden xl:inline-block size-4 shrink-0" aria-hidden="true" />
-                <span className="relative z-10 whitespace-nowrap">{link.label}</span>
+                <span className={`relative z-10 whitespace-nowrap ${isActive ? "bg-[image:var(--grad-gold)] bg-clip-text text-transparent forced-colors:text-[CanvasText]" : ""}`}>{link.label}</span>
               </Link>
             );
           })}
@@ -177,11 +179,11 @@ export default function Navbar() {
               type="button"
               onClick={handleSkipTour}
               aria-label="تخطي الجولة"
-              className="group pf-control h-10 min-h-10 [min-block-size:2.5rem] sm:h-[45px] sm:min-h-[45px] sm:[min-block-size:45px] py-0 px-2.5 sm:px-[clamp(0.75rem,1.25vw,1.125rem)] lg:w-[9.25rem] gap-1.5 sm:gap-2 text-[length:var(--pf-type-label)] leading-none font-bold text-white/95 hover:text-[#DA9A4E] bg-[#111315]/78 hover:bg-[#111315]/95 border border-[#C98A42]/50 hover:border-[#DA9A4E] rounded-full backdrop-blur-md transition-[transform,background-color,border-color,color,box-shadow] duration-250 shadow-[0_4px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+              className="group pf-control h-10 min-h-10 [min-block-size:2.5rem] sm:h-[45px] sm:min-h-[45px] sm:[min-block-size:45px] py-0 px-2.5 sm:px-[clamp(0.75rem,1.25vw,1.125rem)] lg:w-[9.25rem] gap-1.5 sm:gap-2 text-[length:var(--pf-type-label)] leading-none font-bold text-white/95 hover:text-[#F3C76B] bg-[#111315]/78 hover:bg-[#111315]/95 border border-[#E6B657]/50 hover:border-[#F3C76B] rounded-full backdrop-blur-md transition-[transform,background-color,border-color,color,box-shadow] duration-250 shadow-[0_4px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <span>تخطي <span className="hidden sm:inline">الجولة</span></span>
               <span
-                className="flex size-5 items-center justify-center rounded-full bg-[#C98A42]/18 border border-[#C98A42]/40 text-[#DA9A4E] transition-transform duration-250 group-hover:translate-y-0.5 shrink-0"
+                className="flex size-5 items-center justify-center rounded-full bg-[#E6B657]/10 border border-[#E6B657]/35 text-[#F3C76B] transition-transform duration-250 group-hover:translate-y-0.5 shrink-0"
                 aria-hidden="true"
               >
                 <ArrowDown className="size-3" strokeWidth={2.25} />
@@ -235,7 +237,7 @@ export default function Navbar() {
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-[length:var(--pf-type-label)] font-semibold transition-colors ${
                     isActive
-                      ? 'bg-white/10 font-bold text-[#DA9A4E] border border-[#C98A42]/45'
+                      ? 'bg-[#E6B657]/10 font-bold text-[#F3C76B] border border-[#E6B657]/45'
                       : 'text-white/85 hover:bg-white/10 hover:text-white'
                   }`}
                 >
