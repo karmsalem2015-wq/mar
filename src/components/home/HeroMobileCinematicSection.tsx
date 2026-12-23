@@ -88,24 +88,23 @@ function StoryCardBody({
   return (
     <>
       <div
-        className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C98A42] to-transparent opacity-85"
+        className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E6B657] to-transparent opacity-75"
         aria-hidden="true"
       />
 
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="inline-flex h-6 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#C98A42]/35 bg-[#C98A42]/18 px-2.5 text-xs font-bold leading-none text-[#DA9A4E] font-cairo">
-          <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
-          <span className="block leading-none">{stop.eyebrow}</span>
+        <span className="shrink-0 text-[13px] font-bold leading-normal text-[#F3C76B] font-cairo">
+          {stop.eyebrow}
         </span>
-        <span className="font-mono text-xs font-semibold leading-none tabular-nums text-white/70" dir="ltr">
+        <span className="font-mono text-xs font-medium leading-none tabular-nums text-white/65" dir="ltr">
           {stop.sceneNumber} / 05
         </span>
       </div>
 
-      <h2 className="text-balance text-[15px] font-bold leading-[1.35] text-white font-heading drop-shadow-md">
+      <h2 className="text-balance text-base font-bold leading-[1.35] text-[#FFF9EE] font-heading">
         {stop.title}
       </h2>
-      <p className="mt-0.5 line-clamp-2 text-xs leading-[1.45] text-white/85 font-cairo drop-shadow-xs">
+      <p className="mt-1 line-clamp-2 text-[13px] leading-[1.5] text-white/80 font-cairo">
         {stop.description}
       </p>
 
@@ -631,7 +630,7 @@ export default function HeroMobileCinematicSection({
         )}
 
         {!isStoryCompleted && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(3.5rem,11svh,6.5rem)] z-40 flex flex-col items-center gap-2 px-3 pb-[env(safe-area-inset-bottom)]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[max(1.5rem,calc(clamp(3.5rem,11svh,6.5rem)_-_5svh))] z-40 flex flex-col items-center gap-2 px-3 pb-[env(safe-area-inset-bottom)]">
             <AnimatePresence>
               {hintMode && !videoFailed && (
                 <motion.div
@@ -668,7 +667,7 @@ export default function HeroMobileCinematicSection({
                   animate={{ opacity: 1, y: 0 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6, scale: 0.985 }}
                   transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="pointer-events-auto relative w-full max-w-[19.5rem] overflow-hidden rounded-xl border border-white/20 bg-black/52 px-3 py-2 text-right text-white shadow-[0_14px_30px_rgba(0,0,0,0.36)] backdrop-blur-md"
+                  className="pointer-events-auto relative w-full max-w-[19.5rem] overflow-hidden rounded-xl border border-[#E6B657]/25 bg-[#111315]/80 px-3 py-2.5 text-right text-white shadow-[0_8px_24px_rgba(0,0,0,0.24)] backdrop-blur-sm"
                 >
                   <StoryCardBody
                     stop={displayedStop}

@@ -82,24 +82,23 @@ function StoryCardBody({
   return (
     <>
       <div
-        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C98A42] to-transparent opacity-85"
+        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#E6B657] to-transparent opacity-75"
         aria-hidden="true"
       />
 
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C98A42]/18 px-2.5 py-0.5 text-xs font-bold text-[#DA9A4E] border border-[#C98A42]/35 font-cairo shadow-xs">
-          <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
-          <span>{stop.eyebrow}</span>
+        <span className="shrink-0 text-sm font-bold leading-normal text-[#F3C76B] font-cairo">
+          {stop.eyebrow}
         </span>
-        <span className="font-mono text-xs font-bold text-white/80 tabular-nums" dir="ltr">
+        <span className="font-mono text-xs font-medium text-white/65 tabular-nums" dir="ltr">
           {stop.sceneNumber} / 05
         </span>
       </div>
 
-      <h2 className="text-balance text-sm sm:text-base md:text-lg font-bold leading-snug text-white font-heading drop-shadow-md">
+      <h2 className="text-balance text-sm sm:text-base md:text-lg font-bold leading-snug text-[#FFF9EE] font-heading">
         {stop.title}
       </h2>
-      <p className="mt-1 text-xs sm:text-[0.8125rem] leading-snug text-white/95 font-cairo drop-shadow-xs">
+      <p className="mt-1 text-xs sm:text-sm leading-relaxed text-white/80 font-cairo">
         {stop.description}
       </p>
 
@@ -463,7 +462,7 @@ export default function HeroDesktopWheelSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto w-full max-w-[24rem] rounded-2xl border border-white/20 hover:border-[#C98A42]/50 bg-black/48 px-4 py-3 text-right text-white shadow-[0_14px_32px_rgba(0,0,0,0.38)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
+                className="pointer-events-auto w-full max-w-[24rem] rounded-2xl border border-[#E6B657]/25 hover:border-[#E6B657]/50 bg-[#111315]/80 px-4 py-3 text-right text-white shadow-[0_8px_24px_rgba(0,0,0,0.24)] backdrop-blur-sm relative overflow-hidden transition-colors duration-200"
               >
                 <StoryCardBody stop={displayedStop} shouldReduceMotion={shouldReduceMotion} openInquiry={openInquiry} />
               </motion.article>
@@ -483,7 +482,7 @@ export default function HeroDesktopWheelSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto w-full max-w-[24rem] rounded-2xl border border-white/20 hover:border-[#C98A42]/50 bg-black/48 px-4 py-3 text-right text-white shadow-[0_14px_32px_rgba(0,0,0,0.38)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
+                className="pointer-events-auto w-full max-w-[24rem] rounded-2xl border border-[#E6B657]/25 hover:border-[#E6B657]/50 bg-[#111315]/80 px-4 py-3 text-right text-white shadow-[0_8px_24px_rgba(0,0,0,0.24)] backdrop-blur-sm relative overflow-hidden transition-colors duration-200"
               >
                 <StoryCardBody stop={displayedStop} shouldReduceMotion={shouldReduceMotion} openInquiry={openInquiry} />
               </motion.article>
