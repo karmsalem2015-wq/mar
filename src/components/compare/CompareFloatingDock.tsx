@@ -29,11 +29,11 @@ function hasSavedCompareItems(): boolean {
 export default function CompareFloatingDock() {
   const pathname = usePathname();
   const [activated, setActivated] = useState(false);
+  const [hiddenByHomeHero, setHiddenByHomeHero] = useState(pathname === '/');
 
   useEffect(() => {
     if (hasSavedCompareItems()) {
       setActivated(true);
-      return;
     }
     const onActivate = () => setActivated(true);
     window.addEventListener(COMPARE_ACTIVE_EVENT, onActivate);
@@ -44,7 +44,44 @@ export default function CompareFloatingDock() {
     };
   }, []);
 
-  if (!activated || pathname === '/compare') return null;
+  useEffect(() => {
+    if (pathname !== '/') {
+      setHiddenByHomeHero(false);
+      return;
+    }
+
+    const checkHeroOverlap = () => {
+      const skipped = Boolean(
+        (window as Window & { __MAR_HERO_SKIPPED__?: boolean }).__MAR_HERO_SKIPPED__,
+      );
+      if (skipped) {
+        setHiddenByHomeHero(false);
+        return;
+      }
+      const contentStart = document.getElementById('content-start');
+      if (contentStart) {
+        const rect = contentStart.getBoundingClientRect();
+        setHiddenByHomeHero(rect.top > window.innerHeight * 0.65);
+        return;
+      }
+      setHiddenByHomeHero(window.scrollY < 260);
+    };
+
+    const handleTourDone = () => setHiddenByHomeHero(false);
+    checkHeroOverlap();
+    window.addEventListener('scroll', checkHeroOverlap, { passive: true });
+    window.addEventListener('resize', checkHeroOverlap, { passive: true });
+    window.addEventListener('mar:tour-complete', handleTourDone);
+    window.addEventListener('mar:tour-skip', handleTourDone);
+    return () => {
+      window.removeEventListener('scroll', checkHeroOverlap);
+      window.removeEventListener('resize', checkHeroOverlap);
+      window.removeEventListener('mar:tour-complete', handleTourDone);
+      window.removeEventListener('mar:tour-skip', handleTourDone);
+    };
+  }, [pathname]);
+
+  if (!activated || pathname === '/compare' || hiddenByHomeHero) return null;
 
   return (
     <Suspense fallback={null}>

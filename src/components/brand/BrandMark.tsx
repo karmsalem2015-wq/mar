@@ -98,7 +98,7 @@ export default function BrandMark({
         >
           <span
             className={`font-heading text-[length:var(--pf-type-label)] sm:text-[length:var(--pf-type-body)] xl:text-[length:var(--pf-type-lead)] font-bold leading-tight whitespace-nowrap transition-colors duration-200 ${
-              isWhite ? 'text-[#F7D894]' : 'text-brand-black'
+              isWhite ? 'text-[#DA9A4E]' : 'text-brand-black'
             }`}
           >
             {BRAND.nameAr}

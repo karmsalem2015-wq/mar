@@ -168,7 +168,7 @@ export default function Navbar() {
               type="button"
               onClick={handleSkipTour}
               aria-label="تخطي الجولة"
-              className="group pf-control min-h-11 gap-2 text-[length:var(--pf-type-label)] font-bold text-white/95 hover:text-[#DA9A4E] bg-[#111315]/78 hover:bg-[#111315]/95 border border-[#C98A42]/50 hover:border-[#DA9A4E] rounded-full backdrop-blur-md transition-[transform,background-color,border-color,color,box-shadow] duration-250 shadow-[0_4px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+              className="group pf-control h-[45px] min-h-[45px] py-0 px-[clamp(0.75rem,1.25vw,1.125rem)] lg:w-[9.25rem] gap-2 text-[length:var(--pf-type-label)] leading-none font-bold text-white/95 hover:text-[#DA9A4E] bg-[#111315]/78 hover:bg-[#111315]/95 border border-[#C98A42]/50 hover:border-[#DA9A4E] rounded-full backdrop-blur-md transition-[transform,background-color,border-color,color,box-shadow] duration-250 shadow-[0_4px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <span>تخطي <span className="hidden sm:inline">الجولة</span></span>
               <span
@@ -183,7 +183,7 @@ export default function Navbar() {
           <div className="hidden items-center lg:flex">
             <button
               type="button"
-              className="btn-premium-gold pf-control min-h-11 text-[length:var(--pf-type-label)] font-bold cursor-pointer whitespace-nowrap"
+              className="btn-premium-gold pf-control h-[45px] min-h-[45px] py-0 px-[clamp(0.75rem,1.25vw,1.125rem)] lg:w-[9.25rem] text-[length:var(--pf-type-label)] leading-none font-bold cursor-pointer whitespace-nowrap"
               onClick={openInquiry}
             >
               احجز استشارتك
