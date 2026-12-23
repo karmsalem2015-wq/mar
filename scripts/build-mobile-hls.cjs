@@ -76,3 +76,32 @@ for (const v of variants) {
 }
 addVariant(output, '../mobile-hls-v3/index.m3u8', 1080, 1920);
 fs.writeFileSync(path.join(abr, 'master.m3u8'), master.join('\n') + '\n');
+
+// Keep previous immutable playlists and their segments available to cached clients.
+// Only the newly encoded variants and their master have new versioned URLs.
+const optimized = path.join(root, 'public/media/hero/mobile-hls-abr-v2');
+fs.mkdirSync(optimized, { recursive: true });
+master.splice(3);
+for (const v of [
+  { width: 240, height: 426, crf: 30, maxrate: '60k', bufsize: '120k' },
+  { width: 360, height: 640, crf: 28, maxrate: '160k', bufsize: '320k' },
+  { width: 480, height: 854, crf: 25, maxrate: '380k', bufsize: '760k' },
+  { width: 720, height: 1280, crf: 23, maxrate: '850k', bufsize: '1700k' },
+  { width: 1080, height: 1920, crf: 21, maxrate: '3000k', bufsize: '6000k' },
+]) {
+  const dir = path.join(optimized, String(v.width));
+  fs.mkdirSync(dir, { recursive: true });
+  const encoded = spawnSync(ffmpeg, [
+    '-hide_banner', '-loglevel', 'error', '-y', '-i', input, '-map', '0:v:0', '-an',
+    '-vf', 'scale=' + v.width + ':' + v.height + ':flags=lanczos,setsar=1',
+    '-c:v', 'libx264', '-preset', 'slow', '-threads', '4', '-profile:v', 'high',
+    '-pix_fmt', 'yuv420p', '-crf', String(v.crf), '-maxrate', v.maxrate, '-bufsize', v.bufsize,
+    '-g', '48', '-keyint_min', '1', '-sc_threshold', '0', '-force_key_frames', keyframes,
+    '-f', 'hls', '-hls_segment_type', 'fmp4', '-hls_time', '1', '-hls_playlist_type', 'vod',
+    '-hls_flags', 'independent_segments', '-hls_fmp4_init_filename', 'init.mp4',
+    '-hls_segment_filename', path.join(dir, 'segment_%03d.m4s'), path.join(dir, 'index.m3u8'),
+  ], { stdio: 'inherit' });
+  if (encoded.error || encoded.status !== 0) throw encoded.error || new Error('Optimized encoding failed: ' + v.width);
+  addVariant(dir, v.width + '/index.m3u8', v.width, v.height);
+}
+fs.writeFileSync(path.join(optimized, 'master.m3u8'), master.join('\n') + '\n');

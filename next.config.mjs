@@ -108,15 +108,15 @@ const nextConfig = {
         headers: [{ key: 'Content-Type', value: 'video/iso.segment' }],
       },
       {
-        source: '/media/hero/mobile-hls-abr-v1/master.m3u8',
+        source: '/media/hero/mobile-hls-abr-:version(v1|v2)/master.m3u8',
         headers: [{ key: 'Content-Type', value: 'application/vnd.apple.mpegurl' }],
       },
       {
-        source: '/media/hero/mobile-hls-abr-v1/:quality/index.m3u8',
+        source: '/media/hero/mobile-hls-abr-:version(v1|v2)/:quality/index.m3u8',
         headers: [{ key: 'Content-Type', value: 'application/vnd.apple.mpegurl' }],
       },
       {
-        source: '/media/hero/mobile-hls-abr-v1/:quality/:file.m4s',
+        source: '/media/hero/mobile-hls-abr-:version(v1|v2)/:quality/:file.m4s',
         headers: [{ key: 'Content-Type', value: 'video/iso.segment' }],
       },
       {
