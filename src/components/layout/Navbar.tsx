@@ -103,6 +103,7 @@ export default function Navbar() {
     pathname.startsWith('/property/') ||
     (pathname.startsWith('/projects/') && pathname !== '/projects');
   const showDarkHeader = isPastHero || isSinglePage || showMobileMenu;
+  const isHomeTour = pathname === '/' && !isPastHero && !isTourCompleted;
 
   useEffect(() => {
     setShowMobileMenu(false);
@@ -123,7 +124,15 @@ export default function Navbar() {
       }`}
     >
       <div className="mar-header-bar w-full mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-8 2xl:w-[76vw] 2xl:px-0 flex min-h-16 sm:min-h-20 py-2 flex-nowrap lg:flex-wrap items-center justify-between gap-x-2 gap-y-2 lg:gap-x-3">
-        <BrandMark priority variant="white" size="md" withArabicText className="shrink min-w-0 max-[420px]:[&_img]:h-7" />
+        <BrandMark
+          priority
+          variant="white"
+          size="md"
+          withArabicText
+          className={`shrink min-w-0 ${isHomeTour
+            ? 'max-sm:[&_img]:h-9 max-sm:[&_span:first-child]:text-base'
+            : 'max-[420px]:[&_img]:h-7'}`}
+        />
 
         <nav
           className={`hidden items-center justify-center flex-wrap gap-1 rounded-2xl p-1 transition-[background-color,border-color] duration-200 lg:flex max-w-full ${
@@ -168,7 +177,7 @@ export default function Navbar() {
               type="button"
               onClick={handleSkipTour}
               aria-label="تخطي الجولة"
-              className="group pf-control h-[45px] min-h-[45px] py-0 px-[clamp(0.75rem,1.25vw,1.125rem)] lg:w-[9.25rem] gap-2 text-[length:var(--pf-type-label)] leading-none font-bold text-white/95 hover:text-[#DA9A4E] bg-[#111315]/78 hover:bg-[#111315]/95 border border-[#C98A42]/50 hover:border-[#DA9A4E] rounded-full backdrop-blur-md transition-[transform,background-color,border-color,color,box-shadow] duration-250 shadow-[0_4px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+              className="group pf-control h-10 min-h-10 [min-block-size:2.5rem] sm:h-[45px] sm:min-h-[45px] sm:[min-block-size:45px] py-0 px-2.5 sm:px-[clamp(0.75rem,1.25vw,1.125rem)] lg:w-[9.25rem] gap-1.5 sm:gap-2 text-[length:var(--pf-type-label)] leading-none font-bold text-white/95 hover:text-[#DA9A4E] bg-[#111315]/78 hover:bg-[#111315]/95 border border-[#C98A42]/50 hover:border-[#DA9A4E] rounded-full backdrop-blur-md transition-[transform,background-color,border-color,color,box-shadow] duration-250 shadow-[0_4px_16px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <span>تخطي <span className="hidden sm:inline">الجولة</span></span>
               <span
@@ -193,7 +202,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setShowMobileMenu((isOpen) => !isOpen)}
-            className="flex size-11 items-center justify-center rounded-xl border border-white/25 text-white bg-black/45 backdrop-blur-md hover:bg-black/60 transition-colors lg:hidden"
+            className={`flex ${isHomeTour ? 'size-10 sm:size-11' : 'size-11'} items-center justify-center rounded-xl border border-white/25 text-white bg-black/45 backdrop-blur-md hover:bg-black/60 transition-colors lg:hidden`}
             aria-label={showMobileMenu ? 'إغلاق القائمة' : 'فتح القائمة'}
             aria-expanded={showMobileMenu}
             aria-controls="mobile-navigation"

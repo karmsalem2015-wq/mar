@@ -79,11 +79,9 @@ function StoryAction({
 
 function StoryCardBody({
   stop,
-  shouldReduceMotion,
   openInquiry,
 }: {
   stop: HeroStoryStop;
-  shouldReduceMotion?: boolean | null;
   openInquiry: () => void;
 }) {
   return (
@@ -93,8 +91,8 @@ function StoryCardBody({
         aria-hidden="true"
       />
 
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C98A42]/35 bg-[#C98A42]/18 px-2.5 py-0.5 text-xs font-bold text-[#DA9A4E] font-cairo">
+      <div className="mb-1 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C98A42]/35 bg-[#C98A42]/18 px-2 py-0.5 text-xs font-bold text-[#DA9A4E] font-cairo">
           <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
           <span>{stop.eyebrow}</span>
         </span>
@@ -106,7 +104,7 @@ function StoryCardBody({
       <h2 className="text-balance text-sm font-bold leading-snug text-white font-heading drop-shadow-md">
         {stop.title}
       </h2>
-      <p className="mt-1 line-clamp-1 text-xs leading-snug text-white/95 font-cairo drop-shadow-xs">
+      <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white/95 font-cairo drop-shadow-xs">
         {stop.description}
       </p>
 
@@ -119,18 +117,6 @@ function StoryCardBody({
               onOpenInquiry={openInquiry}
             />
           ))}
-        </div>
-      )}
-
-      {stop.sceneNumber === '01' && !shouldReduceMotion && (
-        <div className="mt-2 flex items-center gap-1.5 border-t border-white/15 pt-1.5 text-xs text-white/80 font-cairo">
-          <span
-            className="flex size-4 shrink-0 items-center justify-center rounded-full border border-[#C98A42]/40 bg-[#C98A42]/20 text-[#DA9A4E]"
-            aria-hidden="true"
-          >
-            <ArrowDown className="size-2.5 rotate-180" aria-hidden="true" />
-          </span>
-          <span>اسحب لأعلى مرة واحدة لبدء الجولة</span>
         </div>
       )}
     </>
@@ -571,7 +557,7 @@ export default function HeroMobileCinematicSection({
         )}
 
         {!isStoryCompleted && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(4.5rem,16svh,9.5rem)] z-40 flex flex-col items-center gap-2.5 px-3 pb-[env(safe-area-inset-bottom)]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(4.5rem,16svh,9.5rem)] z-40 flex flex-col items-center gap-2 px-3 pb-[env(safe-area-inset-bottom)]">
             <AnimatePresence>
               {hintMode && isVideoReady && !videoFailed && (
                 <motion.div
@@ -585,7 +571,7 @@ export default function HeroMobileCinematicSection({
                     type="button"
                     data-hero-interactive="true"
                     onClick={startPlayback}
-                    className="pointer-events-auto flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-[#C98A42]/45 bg-black/80 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md active:scale-[0.98] transition-transform duration-150 font-cairo"
+                    className="pointer-events-auto flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#C98A42]/45 bg-black/80 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md active:scale-[0.98] transition-transform duration-150 font-cairo"
                   >
                     <span
                       className="flex size-6 items-center justify-center rounded-full border border-[#C98A42]/45 bg-[#C98A42]/18 text-[#DA9A4E]"
@@ -607,11 +593,10 @@ export default function HeroMobileCinematicSection({
                   animate={{ opacity: 1, y: 0 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6, scale: 0.985 }}
                   transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="pointer-events-auto relative w-full max-w-[21.5rem] overflow-hidden rounded-2xl border border-white/20 bg-black/52 px-3.5 py-2.5 text-right text-white shadow-[0_14px_30px_rgba(0,0,0,0.36)] backdrop-blur-md"
+                  className="pointer-events-auto relative w-full max-w-[19.5rem] overflow-hidden rounded-xl border border-white/20 bg-black/52 px-3 py-2 text-right text-white shadow-[0_14px_30px_rgba(0,0,0,0.36)] backdrop-blur-md"
                 >
                   <StoryCardBody
                     stop={displayedStop}
-                    shouldReduceMotion={shouldReduceMotion}
                     openInquiry={openInquiry}
                   />
                 </motion.div>
