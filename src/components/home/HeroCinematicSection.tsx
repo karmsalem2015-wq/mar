@@ -41,6 +41,8 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     if (!video || desktopTourCompletedRef.current || video.ended || video.error) return;
     desktopStartedRef.current = true;
     setDesktopHintMode(null);
+    video.dataset.heroIntent = 'true';
+    video.preload = 'auto';
     if (!video.getAttribute('src')) video.src = HERO_MEDIA.desktop.src;
     video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
     if (video.paused) {

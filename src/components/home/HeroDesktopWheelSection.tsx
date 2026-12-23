@@ -1,6 +1,7 @@
 'use client';
 
 import HeroPoster from './HeroPoster';
+import { warmHeroMedia } from './heroMediaWarmup';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, Building2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -263,11 +264,12 @@ export default function HeroDesktopWheelSection({
       variant: 'desktop',
       source: HERO_MEDIA.desktop.src,
     };
+    const video = videoRef.current;
+    if (video) return warmHeroMedia(video, HERO_MEDIA.desktop.src, () => tourCompletedRef.current);
   }, [shouldReduceMotion]);
 
   const markMediaReady = useCallback(() => {
     if (tourCompletedRef.current) return;
-    setIsVideoReady(true);
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
       status: 'ready',
       variant: 'desktop',
@@ -367,9 +369,9 @@ export default function HeroDesktopWheelSection({
             className={`absolute inset-0 size-full object-cover transform-gpu transition-opacity duration-300 ${
               isVideoReady ? 'opacity-100' : 'opacity-0'
             }`}
-            onLoadStart={() => {
+            onLoadStart={(event) => {
               if (tourCompletedRef.current) return;
-              setIsBuffering(true);
+              if (event.currentTarget.dataset.heroIntent === 'true') setIsBuffering(true);
               (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
                 status: 'loading',
                 variant: 'desktop',
@@ -383,7 +385,8 @@ export default function HeroDesktopWheelSection({
               syncPresentation();
             }}
             onCanPlay={markMediaReady}
-            onPlay={() => {
+            onPlay={(event) => {
+              if (event.currentTarget.readyState < 3) setIsBuffering(true);
               playStartsRef.current += 1;
               startUiLoop();
             }}
@@ -400,11 +403,15 @@ export default function HeroDesktopWheelSection({
                 syncPresentation();
               }
             }}
-            onWaiting={() => {
+            onWaiting={(event) => {
               waitingEventsRef.current += 1;
-              setIsBuffering(true);
+              if (event.currentTarget.dataset.heroIntent === 'true') setIsBuffering(true);
             }}
-            onPlaying={() => setIsBuffering(false)}
+            onPlaying={() => {
+              if (tourCompletedRef.current) return;
+              setIsVideoReady(true);
+              setIsBuffering(false);
+            }}
             onStalled={() => {
               stalledEventsRef.current += 1;
             }}

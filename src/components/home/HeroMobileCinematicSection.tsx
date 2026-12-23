@@ -1,6 +1,7 @@
 'use client';
 
 import HeroPoster from './HeroPoster';
+import { warmHeroMedia } from './heroMediaWarmup';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, Building2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -252,6 +253,8 @@ export default function HeroMobileCinematicSection({
 
     hasStartedRef.current = true;
     setHintMode(null);
+    video.dataset.heroIntent = 'true';
+    video.preload = 'auto';
     if (!video.getAttribute('src')) video.src = HERO_MEDIA.mobile.src;
     video.playbackRate = MOBILE_PLAYBACK_RATE;
     startUiLoop();
@@ -303,11 +306,12 @@ export default function HeroMobileCinematicSection({
       variant: 'mobile',
       source: HERO_MEDIA.mobile.src,
     };
+    const video = videoRef.current;
+    if (video) return warmHeroMedia(video, HERO_MEDIA.mobile.src, () => tourCompletedRef.current);
   }, [shouldReduceMotion]);
 
   const markMediaReady = useCallback(() => {
     if (tourCompletedRef.current) return;
-    setIsVideoReady(true);
     (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
       status: 'ready',
       variant: 'mobile',
@@ -488,9 +492,9 @@ export default function HeroMobileCinematicSection({
             className={`absolute inset-0 size-full object-cover landscape:object-contain transform-gpu transition-opacity duration-300 ${
               isVideoReady ? 'opacity-100' : 'opacity-0'
             }`}
-            onLoadStart={() => {
+            onLoadStart={(event) => {
               if (tourCompletedRef.current) return;
-              setIsBuffering(true);
+              if (event.currentTarget.dataset.heroIntent === 'true') setIsBuffering(true);
               (window as HeroRuntimeWindow).__MAR_HERO_PRELOAD__ = {
                 status: 'loading',
                 variant: 'mobile',
@@ -504,7 +508,8 @@ export default function HeroMobileCinematicSection({
               syncPresentation();
             }}
             onCanPlay={markMediaReady}
-            onPlay={() => {
+            onPlay={(event) => {
+              if (event.currentTarget.readyState < 3) setIsBuffering(true);
               setHintMode(null);
               startUiLoop();
             }}
@@ -522,11 +527,15 @@ export default function HeroMobileCinematicSection({
                 syncPresentation();
               }
             }}
-            onWaiting={() => {
+            onWaiting={(event) => {
               waitingEventsRef.current += 1;
-              setIsBuffering(true);
+              if (event.currentTarget.dataset.heroIntent === 'true') setIsBuffering(true);
             }}
-            onPlaying={() => setIsBuffering(false)}
+            onPlaying={() => {
+              if (tourCompletedRef.current) return;
+              setIsVideoReady(true);
+              setIsBuffering(false);
+            }}
             onStalled={() => {
               stalledEventsRef.current += 1;
             }}
