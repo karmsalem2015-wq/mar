@@ -1,7 +1,7 @@
 'use client';
 
 import HeroPoster from './HeroPoster';
-import { warmHeroMedia } from './heroMediaWarmup';
+import { cancelInitialHeroBuffer, warmHeroMedia } from './heroMediaWarmup';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, Building2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -265,7 +265,17 @@ export default function HeroDesktopWheelSection({
       source: HERO_MEDIA.desktop.src,
     };
     const video = videoRef.current;
-    if (video) return warmHeroMedia(video, HERO_MEDIA.desktop.src, () => tourCompletedRef.current);
+    if (!video) return;
+    const startBuffer = () => setIsBuffering(true);
+    const stopBuffer = () => setIsBuffering(false);
+    video.addEventListener('mar:hero-buffer-start', startBuffer);
+    video.addEventListener('mar:hero-buffer-stop', stopBuffer);
+    const cleanup = warmHeroMedia(video, HERO_MEDIA.desktop.src, () => tourCompletedRef.current);
+    return () => {
+      cleanup();
+      video.removeEventListener('mar:hero-buffer-start', startBuffer);
+      video.removeEventListener('mar:hero-buffer-stop', stopBuffer);
+    };
   }, [shouldReduceMotion]);
 
   const markMediaReady = useCallback(() => {
@@ -284,6 +294,7 @@ export default function HeroDesktopWheelSection({
       setWasSkipped(true);
       const video = videoRef.current;
       if (video?.getAttribute('src')) {
+        cancelInitialHeroBuffer(video);
         video.removeAttribute('src');
         video.load();
       }
@@ -386,11 +397,13 @@ export default function HeroDesktopWheelSection({
             }}
             onCanPlay={markMediaReady}
             onPlay={(event) => {
+              if (event.currentTarget.dataset.heroPriming === 'true') return;
               if (event.currentTarget.readyState < 3) setIsBuffering(true);
               playStartsRef.current += 1;
               startUiLoop();
             }}
-            onPause={() => {
+            onPause={(event) => {
+              if (event.currentTarget.dataset.heroPriming === 'true') return;
               setIsBuffering(false);
               stopUiLoop();
               syncPresentation();
@@ -407,8 +420,8 @@ export default function HeroDesktopWheelSection({
               waitingEventsRef.current += 1;
               if (event.currentTarget.dataset.heroIntent === 'true') setIsBuffering(true);
             }}
-            onPlaying={() => {
-              if (tourCompletedRef.current) return;
+            onPlaying={(event) => {
+              if (tourCompletedRef.current || event.currentTarget.dataset.heroPriming === 'true') return;
               setIsVideoReady(true);
               setIsBuffering(false);
             }}
