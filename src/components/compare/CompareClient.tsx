@@ -1256,9 +1256,9 @@ export default function CompareClient({
         </div>
 
         <div className="relative z-10 mar-container pt-8 sm:pt-12 pb-6 text-center flex flex-col items-center">
-          <span className="inline-flex items-center gap-2 py-2 px-4 text-sm font-bold text-[#F7D894] bg-black/60 border border-[#C98A42]/45 rounded-full mb-4 backdrop-blur-sm">
-            <ArrowLeftRight className="w-4 h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
-            <span>أداة القرار العقاري • شركة مار العقارية</span>
+          <span className="inline-flex items-center gap-2 py-2 px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#F7D894] bg-black/60 border border-[#C98A42]/45 rounded-full mb-4 backdrop-blur-sm whitespace-nowrap">
+            <ArrowLeftRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
+            <span>أداة القرار • مار العقارية</span>
           </span>
           <h1 className="mar-page-title text-[length:var(--pf-type-h1)] font-bold text-white font-heading drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]">
             المقارنة <span className="text-[#DA9A4E]">الذكية</span>

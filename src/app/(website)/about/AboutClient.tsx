@@ -171,9 +171,9 @@ export default function AboutClient() {
 
         <div className="relative z-20 mar-container py-4 sm:py-6 text-center flex flex-col items-center">
           <RevealEyebrow immediate delay={0.02} className="mb-4">
-            <span className="inline-flex items-center gap-2 py-2 px-4 text-sm font-bold text-white bg-black/65 border border-[#C98A42]/45 rounded-full font-cairo shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-sm">
-              <Award className="w-4 h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
-              <span>مسيرة الريادة والتميز المعماري • شركة مار العقارية</span>
+            <span className="inline-flex items-center gap-2 py-2 px-3 sm:px-4 text-xs sm:text-sm font-bold text-white bg-black/65 border border-[#C98A42]/45 rounded-full font-cairo shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-sm whitespace-nowrap">
+              <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
+              <span>مسيرة الريادة • مار العقارية</span>
             </span>
           </RevealEyebrow>
 

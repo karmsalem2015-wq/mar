@@ -75,8 +75,8 @@ export default function LegalDocumentLayout({
 
         <div className="relative z-10 mar-container pt-8 sm:pt-12 text-center flex flex-col items-center">
           <RevealEyebrow immediate delay={0.02} className="mb-4">
-            <span className="inline-flex items-center gap-2 py-2 px-4 text-sm font-bold text-white bg-white/[0.06] border border-[#C98A42]/45 rounded-full font-cairo backdrop-blur-sm">
-              <ShieldCheck className="w-4 h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 py-2 px-3 sm:px-4 text-xs sm:text-sm font-bold text-white bg-white/[0.06] border border-[#C98A42]/45 rounded-full font-cairo backdrop-blur-sm whitespace-nowrap">
+              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>{eyebrow}</span>
             </span>
           </RevealEyebrow>

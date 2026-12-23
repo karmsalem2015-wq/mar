@@ -156,7 +156,7 @@ export default function TestimonialsSection() {
       className="relative w-full overflow-x-clip mar-section-space bg-[#F7F7F7] border-y border-gray-200/80 z-10"
     >
       <div className="relative mar-container z-10">
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+        <div className="flex flex-col items-center text-center mb-8 sm:mb-12">
           <RevealEyebrow className="mb-4">
             <span className="inline-flex items-center gap-2 py-2 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
               <Quote className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
@@ -175,10 +175,10 @@ export default function TestimonialsSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
           transition={{ duration: shouldReduceMotion ? 0.05 : 0.6, ease: LUXURY_EASE }}
-          className="relative max-w-4xl mx-auto px-2 sm:px-12"
+          className="relative max-w-4xl mx-auto"
         >
           <div
-            className="group relative mar-card-featured rounded-[2rem] p-6 sm:p-8 md:p-12 overflow-hidden text-center min-h-[340px] sm:min-h-[320px] flex flex-col justify-between"
+            className="group relative mar-card-featured rounded-[2rem] p-6 sm:p-8 md:p-12 overflow-hidden text-center min-h-[380px] sm:min-h-[360px] flex flex-col justify-between"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
@@ -235,51 +235,54 @@ export default function TestimonialsSection() {
                 </p>
               </motion.div>
             </AnimatePresence>
-          </div>
 
-          <div className="flex justify-center md:block mt-6 md:mt-0">
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="md:absolute md:top-1/2 md:-start-6 md:-translate-y-1/2 mx-2 md:mx-0 p-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
-              aria-label="التقييم السابق"
-            >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
-            </button>
+            {/* Unified in-card navigation dock (arrows + compact indicators) */}
+            <div className="mt-6 pt-6 border-t border-gray-100 flex items-center justify-center">
+              <div className="inline-flex items-center gap-2 sm:gap-3 rounded-full border border-gray-200/80 bg-[#FAF8F5] p-1 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  className="flex size-11 p-0 items-center justify-center rounded-full bg-white border border-gray-200/80 text-[#111315] hover:border-[#C98A42] hover:bg-[#111315] hover:text-[#DA9A4E] shadow-xs hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer shrink-0"
+                  aria-label="التقييم السابق"
+                >
+                  <ChevronRight className="size-4.5" aria-hidden="true" />
+                </button>
 
-            <button
-              type="button"
-              onClick={handleNext}
-              className="md:absolute md:top-1/2 md:-end-6 md:-translate-y-1/2 mx-2 md:mx-0 p-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
-              aria-label="التقييم التالي"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-          </div>
+                <div className="flex items-center gap-1 px-1">
+                  {TESTIMONIALS.map((t, idx) => {
+                    const isActive = idx === currentTestimonialIndex;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => goToIndex(idx)}
+                        className={`group relative flex h-11 p-0 items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C98A42] rounded-full transition-[width] duration-300 ${
+                          isActive ? 'w-8' : 'w-4'
+                        }`}
+                        aria-label={`التقييم ${idx + 1}`}
+                        aria-current={isActive ? 'true' : undefined}
+                      >
+                        <span
+                          className={`block h-2 rounded-full transition-[width,background-color,box-shadow] duration-300 ${
+                            isActive
+                              ? 'w-7 bg-[#C98A42] shadow-[0_2px_8px_rgba(201,138,66,0.45)]'
+                              : 'w-2 bg-gray-300 group-hover:bg-[#C98A42]/65'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
 
-          <div className="flex items-center justify-center mt-8">
-            <div className="inline-flex items-center gap-0 rounded-full border border-gray-200/90 bg-white/95 px-2 py-0 shadow-[0_4px_25px_rgba(0,0,0,0.05)]">
-              {TESTIMONIALS.map((t, idx) => {
-                const isActive = idx === currentTestimonialIndex;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => goToIndex(idx)}
-                    className="group relative flex min-h-[45px] min-w-[45px] p-0 items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C98A42] rounded-full"
-                    aria-label={`التقييم ${idx + 1}`}
-                    aria-current={isActive ? 'true' : undefined}
-                  >
-                    <span
-                      className={`block rounded-full transition-[width,background-color] duration-300 ${
-                        isActive
-                          ? 'h-2.5 w-7 bg-[#C98A42] shadow-[0_2px_10px_rgba(201,138,66,0.45)]'
-                          : 'size-2.5 bg-gray-400 group-hover:bg-gray-600'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="flex size-11 p-0 items-center justify-center rounded-full bg-white border border-gray-200/80 text-[#111315] hover:border-[#C98A42] hover:bg-[#111315] hover:text-[#DA9A4E] shadow-xs hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer shrink-0"
+                  aria-label="التقييم التالي"
+                >
+                  <ChevronLeft className="size-4.5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         </motion.div>

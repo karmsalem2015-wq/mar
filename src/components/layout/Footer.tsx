@@ -120,17 +120,17 @@ export default function Footer({ settings }: FooterProps) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mar-container pt-12 sm:pt-16 pb-12">
+      <div className="relative z-10 mar-container pt-8 pb-6">
         <div
           id="footer-columns-grid"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.85fr)_minmax(0,0.8fr)_minmax(0,1.15fr)] gap-8 lg:gap-6 xl:gap-12 pb-12 border-b border-white/[0.08]"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.85fr)_minmax(0,0.8fr)_minmax(0,1.15fr)] gap-6 lg:gap-6 xl:gap-8 pb-6 border-b border-white/[0.08]"
         >
           {/* Column 1: Brand, Accreditation & Social Media */}
-          <div className="w-full md:col-span-2 lg:col-span-1 flex flex-col justify-between space-y-6">
+          <div className="w-full md:col-span-2 lg:col-span-1 flex flex-col justify-between space-y-4">
             <div>
               <div className="flex flex-row items-center gap-3">
                 <div className="shrink-0 flex items-center">
-                  <BrandMark size="lg" variant="footer" />
+                  <BrandMark size="md" variant="footer" />
                 </div>
                 <div className="flex flex-col justify-center min-w-0">
                   <div className="flex items-center gap-2">
@@ -141,12 +141,12 @@ export default function Footer({ settings }: FooterProps) {
                   </div>
                 </div>
               </div>
-              <p className="mt-3 pf-measure [--pf-measure:48ch] text-[length:var(--pf-type-micro)] leading-relaxed text-[#D0D6E0] font-cairo">
+              <p className="mt-2 pf-measure [--pf-measure:48ch] text-[length:var(--pf-type-micro)] leading-relaxed text-[#D0D6E0] font-cairo">
                 {BRAND.storyAr}
               </p>
 
-              <div className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-4 backdrop-blur-sm">
-                <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="mt-3 rounded-2xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-sm">
+                <div className="flex items-center justify-between gap-2 mb-2">
                   <div className="inline-flex items-center gap-2 text-[length:var(--pf-type-micro)] font-bold text-[#DA9A4E] font-cairo">
                     <ShieldCheck className="size-4 text-[#DA9A4E]" aria-hidden="true" />
                     <span>معتمد ومرخص رسميا</span>
@@ -155,7 +155,7 @@ export default function Footer({ settings }: FooterProps) {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="relative h-11 rounded-xl bg-white px-3 py-1 shadow-sm flex items-center justify-center transition-transform hover:scale-[1.02]">
+                  <div className="relative h-10 rounded-xl bg-white px-3 py-1 shadow-sm flex items-center justify-center transition-transform hover:scale-[1.02]">
                     <Image
                       src="/rega_logo.webp"
                       alt="الهيئة العامة للعقار - REGA"
@@ -163,10 +163,10 @@ export default function Footer({ settings }: FooterProps) {
                       height={36}
                       sizes="140px"
                       data-pf-overlap-ok="true"
-                      className="h-9 w-auto max-w-full object-contain"
+                      className="h-8 w-auto max-w-full object-contain"
                     />
                   </div>
-                  <div className="relative h-11 rounded-xl bg-white px-3 py-1 shadow-sm flex items-center justify-center transition-transform hover:scale-[1.02]">
+                  <div className="relative h-10 rounded-xl bg-white px-3 py-1 shadow-sm flex items-center justify-center transition-transform hover:scale-[1.02]">
                     <Image
                       src="/fal.webp"
                       alt="رخصة فال العقارية - FAL"
@@ -174,18 +174,18 @@ export default function Footer({ settings }: FooterProps) {
                       height={36}
                       sizes="140px"
                       data-pf-overlap-ok="true"
-                      className="h-9 w-auto max-w-full object-contain"
+                      className="h-8 w-auto max-w-full object-contain"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2">
-              <span className="block text-[length:var(--pf-type-micro)] font-semibold text-white/80 font-cairo mb-3">
+            <div>
+              <span className="block text-[length:var(--pf-type-micro)] font-semibold text-white/80 font-cairo mb-2">
                 تابع مار العقارية على المنصات الرسمية
               </span>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2">
                 {dynamicSocialLinks.map(({ id, href, label, icon }) => (
                   <a
                     key={id}
@@ -212,7 +212,7 @@ export default function Footer({ settings }: FooterProps) {
               className="mt-2 block h-[2px] w-8 bg-gradient-to-r from-[#C98A42] to-[#B87B36] rounded-full"
               aria-hidden="true"
             />
-            <nav className="mt-4 flex flex-col items-start gap-1" aria-label="روابط المحفظة العقارية">
+            <nav className="mt-3 flex flex-col items-start gap-0" aria-label="روابط المحفظة العقارية">
               {PORTFOLIO_LINKS.map((link) => (
                 <Link
                   key={link.href}
@@ -238,7 +238,7 @@ export default function Footer({ settings }: FooterProps) {
               className="mt-2 block h-[2px] w-8 bg-gradient-to-r from-[#C98A42] to-[#B87B36] rounded-full"
               aria-hidden="true"
             />
-            <nav className="mt-4 flex flex-col items-start gap-1" aria-label="روابط الشركة والخدمات">
+            <nav className="mt-3 flex flex-col items-start gap-0" aria-label="روابط الشركة والخدمات">
               {COMPANY_LINKS.map((link) => (
                 <Link
                   key={link.href}
@@ -265,99 +265,119 @@ export default function Footer({ settings }: FooterProps) {
               aria-hidden="true"
             />
 
-            <div className="mt-4 space-y-4 font-cairo">
-              <div className="flex items-start gap-3">
-                <div className="size-8.5 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E]">
+            <div className="mt-3 space-y-2 font-cairo">
+              <div className="flex min-h-11 items-center gap-3">
+                <div className="size-8 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E]">
                   <MapPin className="size-4" aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 leading-tight">
                   <span className="block text-[length:var(--pf-type-micro)] font-medium text-white/70">المقر الرئيسي</span>
-                  <span className="text-[length:var(--pf-type-caption)] font-medium text-white/92">
+                  <span className="block text-[length:var(--pf-type-caption)] font-medium text-white/92">
                     {contact?.address || BRAND.contact.cityAr}
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="size-8.5 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E]">
-                  <Phone className="size-4" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-[length:var(--pf-type-micro)] leading-tight font-medium text-white/70">خدمة العملاء والمبيعات</span>
-                  <div className="flex flex-wrap items-center gap-2 text-[length:var(--pf-type-label)] font-mono text-white/92 tabular-nums">
-                    <a
-                      href={`tel:${(contact?.unifiedNumber || BRAND.contact.primaryPhone.display).replace(/[^0-9+]/g, '')}`}
-                      className="transition-colors hover:text-[#DA9A4E] inline-flex min-h-11 items-center text-[length:var(--pf-type-label)]"
-                      dir="ltr"
-                    >
-                      {contact?.unifiedNumber || BRAND.contact.primaryPhone.display}
-                    </a>
-                    {contact?.mobileNumber &&
-                      contact.mobileNumber !== (contact.unifiedNumber || BRAND.contact.primaryPhone.display) && (
-                        <>
-                          <span className="text-white/40" aria-hidden="true">|</span>
-                          <a
-                            href={`tel:${contact.mobileNumber.replace(/[^0-9+]/g, '')}`}
-                            className="transition-colors hover:text-[#DA9A4E] inline-flex min-h-11 items-center text-[length:var(--pf-type-label)]"
-                            dir="ltr"
-                          >
-                            {contact.mobileNumber}
-                          </a>
-                        </>
-                      )}
+              {contact?.mobileNumber &&
+              contact.mobileNumber !== (contact.unifiedNumber || BRAND.contact.primaryPhone.display) ? (
+                <div className="flex min-h-11 items-center gap-3">
+                  <div className="size-8 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E]">
+                    <Phone className="size-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 leading-tight">
+                    <span className="block text-[length:var(--pf-type-micro)] font-medium text-white/70">
+                      خدمة العملاء والمبيعات
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2 text-[length:var(--pf-type-label)] font-mono text-white/92 tabular-nums">
+                      <a
+                        href={`tel:${(contact?.unifiedNumber || BRAND.contact.primaryPhone.display).replace(/[^0-9+]/g, '')}`}
+                        className="transition-colors hover:text-[#DA9A4E] inline-flex min-h-11 items-center text-[length:var(--pf-type-label)]"
+                        dir="ltr"
+                      >
+                        {contact?.unifiedNumber || BRAND.contact.primaryPhone.display}
+                      </a>
+                      <span className="text-white/40" aria-hidden="true">|</span>
+                      <a
+                        href={`tel:${contact.mobileNumber.replace(/[^0-9+]/g, '')}`}
+                        className="transition-colors hover:text-[#DA9A4E] inline-flex min-h-11 items-center text-[length:var(--pf-type-label)]"
+                        dir="ltr"
+                      >
+                        {contact.mobileNumber}
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
+              ) : (
+                <a
+                  href={`tel:${(contact?.unifiedNumber || BRAND.contact.primaryPhone.display).replace(/[^0-9+]/g, '')}`}
+                  className="group flex min-h-11 items-center gap-3 text-[length:var(--pf-type-label)] text-white/92 transition-colors hover:text-[#DA9A4E]"
+                >
+                  <div className="size-8 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E] group-hover:border-[#C98A42] transition-colors">
+                    <Phone className="size-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 leading-tight">
+                    <span className="block text-[length:var(--pf-type-micro)] font-medium text-white/70">
+                      خدمة العملاء والمبيعات
+                    </span>
+                    <span className="block text-[length:var(--pf-type-label)] font-mono tabular-nums" dir="ltr">
+                      {contact?.unifiedNumber || BRAND.contact.primaryPhone.display}
+                    </span>
+                  </div>
+                </a>
+              )}
 
-              <div className="flex items-start gap-3 group">
-                <div className="size-8.5 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E] group-hover:border-[#C98A42] transition-colors">
+              <a
+                href={`mailto:${contact?.companyEmail || BRAND.contact.email}`}
+                className="group flex min-h-11 items-center gap-3 text-[length:var(--pf-type-label)] text-white/92 transition-colors hover:text-[#DA9A4E]"
+              >
+                <div className="size-8 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E] group-hover:border-[#C98A42] transition-colors">
                   <Mail className="size-4" aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
-                  <span className="block text-[length:var(--pf-type-micro)] font-medium text-white/70">البريد الإلكتروني الرسمي</span>
-                  <a
-                    href={`mailto:${contact?.companyEmail || BRAND.contact.email}`}
-                    className="inline-flex min-h-11 items-center text-[length:var(--pf-type-label)] font-medium text-white/92 font-mono hover:text-[#DA9A4E] transition-colors break-all"
-                    dir="ltr"
-                  >
+                <div className="min-w-0 leading-tight">
+                  <span className="block text-[length:var(--pf-type-micro)] font-medium text-white/70">
+                    البريد الإلكتروني الرسمي
+                  </span>
+                  <span className="block text-[length:var(--pf-type-label)] font-medium font-mono break-all" dir="ltr">
                     {contact?.companyEmail || BRAND.contact.email}
-                  </a>
+                  </span>
                 </div>
-              </div>
+              </a>
 
-              <div className="flex items-start gap-3">
-                <div className="size-8.5 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E]">
+              <div className="flex min-h-11 items-center gap-3">
+                <div className="size-8 rounded-xl bg-[#C98A42]/12 border border-[#C98A42]/30 flex items-center justify-center shrink-0 text-[#DA9A4E]">
                   <Clock className="size-4" aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 leading-tight">
                   <span className="block text-[length:var(--pf-type-micro)] font-medium text-white/70">ساعات استقبال العملاء</span>
-                  <span className="text-[length:var(--pf-type-micro)] text-white/88">السبت - الخميس: 9:00 ص - 9:00 م</span>
+                  <span className="block text-[length:var(--pf-type-micro)] text-white/88">السبت - الخميس: 9:00 ص - 9:00 م</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-white/12 bg-white/[0.04] backdrop-blur-sm p-4 sm:p-6 shadow-lg">
-          <div className="max-w-3xl mx-auto text-center space-y-3 font-cairo">
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[length:var(--pf-type-micro)] sm:text-[length:var(--pf-type-caption)] text-white/92">
-              <span className="inline-flex items-center gap-2">
-                <span className="text-white/75">رخصة فال للوساطة والتسويق:</span>{' '}
-                <strong className="font-mono text-[#DA9A4E] font-bold text-[length:var(--pf-type-caption)] sm:text-[length:var(--pf-type-body)] tabular-nums" dir="ltr">
-                  1200003346
-                </strong>
-              </span>
+        <div className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] backdrop-blur-sm px-4 py-3 sm:px-6 shadow-lg">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-2 lg:gap-6 text-center lg:text-start font-cairo">
+            <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[length:var(--pf-type-micro)] sm:text-[length:var(--pf-type-caption)] text-white/92 shrink-0">
+              <ShieldCheck className="size-4 text-[#DA9A4E] shrink-0" aria-hidden="true" />
+              <span className="text-white/75">رخصة فال للوساطة والتسويق:</span>
+              <strong
+                className="font-mono text-[#DA9A4E] font-bold text-[length:var(--pf-type-caption)] sm:text-[length:var(--pf-type-body)] tabular-nums"
+                dir="ltr"
+              >
+                1200003346
+              </strong>
             </div>
-            <p className="pf-measure mx-auto [--pf-measure:48ch] text-[length:var(--pf-type-caption)] text-white/80 leading-relaxed">
+            <p className="pf-measure [--pf-measure:65ch] text-[length:var(--pf-type-micro)] sm:text-[length:var(--pf-type-caption)] text-white/80 leading-normal">
               ملتزمون بكافة اشتراطات الكود السعودي للبناء، وتصاميم هندسية معتمدة وفق أعلى معايير الجودة والاستدامة.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Bottom Copyright & Legal Bar with generous bottom clearance for fixed FloatingContact FABs */}
-      <div className="relative z-10 border-t border-white/10 bg-[#060709] pt-6 pb-20">
-        <div className="mar-container flex flex-col sm:flex-row items-center justify-between gap-4 text-[length:var(--pf-type-micro)] sm:text-[length:var(--pf-type-caption)] font-cairo text-white/82">
+      {/* Bottom Copyright & Legal Bar with FAB clearance on mobile/tablet; desktop FABs sit in 12vw side gutters */}
+      <div className="relative z-10 border-t border-white/10 bg-[#060709] pt-3 pb-20 lg:py-3">
+        <div className="mar-container flex flex-col sm:flex-row items-center justify-between gap-3 text-[length:var(--pf-type-micro)] sm:text-[length:var(--pf-type-caption)] font-cairo text-white/82">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center sm:text-start">
             <p>
               © {new Date().getFullYear()}{' '}

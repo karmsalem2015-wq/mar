@@ -76,7 +76,7 @@ export default function PrivacyPage() {
   return (
     <LegalDocumentLayout
       activeTab="privacy"
-      eyebrow="الوثائق القانونية والامتثال • شركة مار العقارية"
+      eyebrow="الوثائق القانونية • مار العقارية"
       titleLead="سياسة"
       titleHighlight="الخصوصية"
       subtitle="نلتزم بحماية بياناتك الشخصية وصون سريتها، وفق نظام حماية البيانات الشخصية في المملكة."

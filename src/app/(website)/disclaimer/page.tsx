@@ -63,7 +63,7 @@ export default function DisclaimerPage() {
   return (
     <LegalDocumentLayout
       activeTab="disclaimer"
-      eyebrow="الوثائق القانونية والامتثال • شركة مار العقارية"
+      eyebrow="الوثائق القانونية • مار العقارية"
       titleLead="إخلاء"
       titleHighlight="المسؤولية"
       subtitle="إيضاحات شفافة حول الطبيعة الاسترشادية للبيانات، والصور التوضيحية والتقديرات التمويلية المعروضة بالمنصة."

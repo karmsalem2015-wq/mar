@@ -66,7 +66,7 @@ export default function TermsPage() {
   return (
     <LegalDocumentLayout
       activeTab="terms"
-      eyebrow="الوثائق القانونية والامتثال • شركة مار العقارية"
+      eyebrow="الوثائق القانونية • مار العقارية"
       titleLead="الشروط"
       titleHighlight="والأحكام"
       subtitle="الضوابط المنظمة لاستخدام منصة مار العقارية، والاستفادة من خدمات العرض والاستشارة وحجز المعاينات."
