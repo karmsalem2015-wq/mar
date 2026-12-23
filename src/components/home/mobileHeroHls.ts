@@ -1,6 +1,6 @@
 import type Hls from 'hls.js';
 
-export const MOBILE_HLS_PLAYLIST = '/media/hero/mobile-hls-abr-v2/master-hq.m3u8';
+export const MOBILE_HLS_PLAYLIST = '/media/hero/mobile-hls-abr-static-v1/master-hq.m3u8';
 
 export function createMobileHeroHls(
   video: HTMLVideoElement,

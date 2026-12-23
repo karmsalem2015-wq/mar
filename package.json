@@ -3,13 +3,12 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/build-mobile-hls.cjs && node scripts/build-desktop-hls.cjs && next dev",
-    "build": "node scripts/build-mobile-hls.cjs && node scripts/build-desktop-hls.cjs && next build",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
-    "@ffmpeg-installer/ffmpeg": "1.1.0",
     "@fontsource/almarai": "^5.3.1",
     "@fontsource/cairo": "^5.3.1",
     "@fontsource/tajawal": "^5.3.1",

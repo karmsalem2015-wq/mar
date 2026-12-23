@@ -60,3 +60,6 @@ scratch/
 /public/media/hero/mobile-hls-abr-v1/
 /public/media/hero/mobile-hls-abr-v2/
 /public/media/hero/desktop-hls-abr-v1/
+
+# Local-only source archive; production contains only committed HLS assets.
+/media-source/

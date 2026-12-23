@@ -4,6 +4,31 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/media/hero/mobile-hls-abr-v1/master.m3u8',
+        destination: '/media/hero/mobile-hls-abr-static-v1/master-hq.m3u8',
+        permanent: false,
+      },
+      {
+        source: '/media/hero/mobile-hls-abr-v2/master.m3u8',
+        destination: '/media/hero/mobile-hls-abr-static-v1/master-hq.m3u8',
+        permanent: false,
+      },
+      {
+        source: '/media/hero/mobile-hls-v3/index.m3u8',
+        destination: '/media/hero/mobile-hls-abr-static-v1/1080/index.m3u8',
+        permanent: false,
+      },
+      {
+        source: '/media/hero/mobile-hls-abr-v2/master-hq.m3u8',
+        destination: '/media/hero/mobile-hls-abr-static-v1/master-hq.m3u8',
+        permanent: false,
+      },
+      {
+        source: '/media/hero/desktop-hls-abr-v1/master.m3u8',
+        destination: '/media/hero/desktop-hls-abr-static-v1/master.m3u8',
+        permanent: false,
+      },
+      {
         source: '/dashboard',
         destination: '/mar-cp',
         permanent: false,
@@ -100,35 +125,27 @@ const nextConfig = {
         ],
       },
       {
-        source: '/media/hero/mobile-hls-v3/index.m3u8',
+        source: '/media/hero/mobile-hls-abr-static-v1/master-hq.m3u8',
         headers: [{ key: 'Content-Type', value: 'application/vnd.apple.mpegurl' }],
       },
       {
-        source: '/media/hero/mobile-hls-v3/:file.m4s',
+        source: '/media/hero/mobile-hls-abr-static-v1/:quality/index.m3u8',
+        headers: [{ key: 'Content-Type', value: 'application/vnd.apple.mpegurl' }],
+      },
+      {
+        source: '/media/hero/mobile-hls-abr-static-v1/:quality/:file.m4s',
         headers: [{ key: 'Content-Type', value: 'video/iso.segment' }],
       },
       {
-        source: '/media/hero/mobile-hls-abr-:version(v1|v2)/:manifest(master|master-hq).m3u8',
+        source: '/media/hero/desktop-hls-abr-static-v1/master.m3u8',
         headers: [{ key: 'Content-Type', value: 'application/vnd.apple.mpegurl' }],
       },
       {
-        source: '/media/hero/mobile-hls-abr-:version(v1|v2)/:quality/index.m3u8',
+        source: '/media/hero/desktop-hls-abr-static-v1/:quality/index.m3u8',
         headers: [{ key: 'Content-Type', value: 'application/vnd.apple.mpegurl' }],
       },
       {
-        source: '/media/hero/mobile-hls-abr-:version(v1|v2)/:quality/:file.m4s',
-        headers: [{ key: 'Content-Type', value: 'video/iso.segment' }],
-      },
-      {
-        source: '/media/hero/desktop-hls-abr-v1/master.m3u8',
-        headers: [{ key: 'Content-Type', value: 'application/vnd.apple.mpegurl' }],
-      },
-      {
-        source: '/media/hero/desktop-hls-abr-v1/:quality/index.m3u8',
-        headers: [{ key: 'Content-Type', value: 'application/vnd.apple.mpegurl' }],
-      },
-      {
-        source: '/media/hero/desktop-hls-abr-v1/:quality/:file.m4s',
+        source: '/media/hero/desktop-hls-abr-static-v1/:quality/:file.m4s',
         headers: [{ key: 'Content-Type', value: 'video/iso.segment' }],
       },
       {

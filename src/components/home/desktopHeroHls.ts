@@ -1,6 +1,6 @@
 import type Hls from 'hls.js';
 
-export const DESKTOP_HLS_PLAYLIST = '/media/hero/desktop-hls-abr-v1/master.m3u8';
+export const DESKTOP_HLS_PLAYLIST = '/media/hero/desktop-hls-abr-static-v1/master.m3u8';
 
 export function createDesktopHeroHls(
   video: HTMLVideoElement,
