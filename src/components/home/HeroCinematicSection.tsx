@@ -6,7 +6,6 @@ import HeroDesktopWheelSection from './HeroDesktopWheelSection';
 import HeroMobileCinematicSection from './HeroMobileCinematicSection';
 import { HERO_MEDIA } from './heroStory';
 import HeroPoster, { DESKTOP_MEDIA_QUERY } from './HeroPoster';
-import { cancelInitialHeroBuffer, waitForInitialHeroBuffer } from './heroMediaWarmup';
 const DESKTOP_FINAL_FRAME = '/media/hero/frames/desktop/frame_0381.webp';
 // Smooth 1.5x cadence: zero dropped frames on 60Hz/120Hz displays & mobile decoders
 const DESKTOP_CONTINUOUS_PLAYBACK_RATE = 1.5;
@@ -34,46 +33,29 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
   const mobileRootRef = useRef<HTMLDivElement>(null);
   const desktopTourCompletedRef = useRef(false);
   const desktopStartedRef = useRef(false);
-  const desktopPendingRef = useRef(false);
-  const desktopAttemptRef = useRef(0);
   const pendingStartRef = useRef(false);
 
   const startDesktopPlayback = useCallback(() => {
     const root = desktopRootRef.current;
     const video = root?.querySelector('video');
-    if (!video || desktopTourCompletedRef.current || video.ended || video.error || desktopPendingRef.current || !video.paused) return;
+    if (!video || desktopTourCompletedRef.current || video.ended || video.error) return;
     desktopStartedRef.current = true;
     setDesktopHintMode(null);
     video.dataset.heroIntent = 'true';
     video.preload = 'auto';
     if (!video.getAttribute('src')) video.src = HERO_MEDIA.desktop.src;
     video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
-    const attempt = ++desktopAttemptRef.current;
-    desktopPendingRef.current = true;
-    const cancelled = () => desktopTourCompletedRef.current || attempt !== desktopAttemptRef.current || !video.isConnected;
-    video.dispatchEvent(new Event('mar:hero-buffer-start'));
-    void waitForInitialHeroBuffer(video, cancelled).then(async (ready) => {
-      if (!ready || cancelled()) return;
-      video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
-      await video.play();
-    }).catch(() => {
-      if (!cancelled()) {
-        setDesktopHintMode('resume');
-        video.dispatchEvent(new Event('mar:hero-buffer-stop'));
-      }
-    }).finally(() => {
-      if (attempt === desktopAttemptRef.current) desktopPendingRef.current = false;
-    });
+    if (video.paused) {
+      void video.play().catch(() => {
+        setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
+      });
+    }
   }, []);
 
   const pauseDesktopPlayback = useCallback(() => {
     const root = desktopRootRef.current;
     const video = root?.querySelector('video');
     if (!video || desktopTourCompletedRef.current) return;
-    desktopAttemptRef.current += 1;
-    desktopPendingRef.current = false;
-    cancelInitialHeroBuffer(video);
-    video.dispatchEvent(new Event('mar:hero-buffer-stop'));
     if (!video.paused) video.pause();
     video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
     setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
@@ -91,8 +73,6 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     if (isDesktop !== true) {
       desktopTourCompletedRef.current = false;
       desktopStartedRef.current = false;
-      desktopPendingRef.current = false;
-      desktopAttemptRef.current += 1;
       setDesktopHintMode('start');
       return;
     }
@@ -124,7 +104,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     const handlePointerDownCapture = (event: PointerEvent) => {
       if (desktopTourCompletedRef.current || isInteractiveTarget(event.target)) return;
       const video = getVideo();
-      if (video && (!video.paused || desktopPendingRef.current)) pauseDesktopPlayback();
+      if (video && !video.paused) pauseDesktopPlayback();
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -134,7 +114,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
         const video = getVideo();
         if (!video || video.error) return;
         event.preventDefault();
-        if (video.paused && !desktopPendingRef.current) startDesktopPlayback();
+        if (video.paused) startDesktopPlayback();
         else if (event.key === ' ') pauseDesktopPlayback();
       }
     };
