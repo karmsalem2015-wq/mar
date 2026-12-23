@@ -1,17 +1,26 @@
-// Scope the cinematic intro to a browsing session, including refresh and back/forward.
-const TOUR_SESSION_KEY = 'mar:tour-dismissed:v1';
+// Dismissal belongs to the current document, not persistent browser storage.
+// Refreshing at the hero starts a fresh tour; refreshing farther down does not.
+const TOUR_POSITION_KEY = 'mar:tour-reload-position:v1';
 type TourWindow = Window & { __MAR_HERO_SKIPPED__?: boolean };
 
 export function hasDismissedTour(): boolean {
-  if ((window as TourWindow).__MAR_HERO_SKIPPED__) return true;
-  try { return sessionStorage.getItem(TOUR_SESSION_KEY) === '1'; }
-  catch { return false; }
+  return Boolean((window as TourWindow).__MAR_HERO_SKIPPED__);
 }
 
 export function rememberTourDismissed() {
   (window as TourWindow).__MAR_HERO_SKIPPED__ = true;
-  try { sessionStorage.setItem(TOUR_SESSION_KEY, '1'); }
-  catch { /* keep the in-memory flag when storage is unavailable */ }
+}
+
+export function rememberHeroPagePosition() {
+  try { sessionStorage.setItem(TOUR_POSITION_KEY, String(window.scrollY)); }
+  catch { /* browser restoration still works without storage */ }
+}
+
+export function reloadStartedOutsideHero(): boolean {
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (navigation?.type !== 'reload') return false;
+  try { return Number(sessionStorage.getItem(TOUR_POSITION_KEY) ?? 0) > 60; }
+  catch { return false; }
 }
 
 export function unlockHeroTour() {

@@ -6,7 +6,7 @@ import HeroDesktopWheelSection from './HeroDesktopWheelSection';
 import HeroMobileCinematicSection from './HeroMobileCinematicSection';
 import type { DesktopHeroHlsTransport } from './desktopHeroHls';
 import HeroPoster, { DESKTOP_MEDIA_QUERY } from './HeroPoster';
-import { hasDismissedTour, rememberTourDismissed, unlockHeroTour } from './heroTourSession';
+import { hasDismissedTour, rememberTourDismissed, rememberHeroPagePosition, reloadStartedOutsideHero, unlockHeroTour } from './heroTourSession';
 const DESKTOP_FINAL_FRAME = '/media/hero/frames/desktop/frame_0381.webp';
 // Smooth 1.5x cadence: zero dropped frames on 60Hz/120Hz displays & mobile decoders
 const DESKTOP_CONTINUOUS_PLAYBACK_RATE = 1.5;
@@ -77,10 +77,11 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
   }, []);
 
   // Wait for scroll restoration/deep-link navigation before locking anything.
-  // The lock belongs to the first tour at the top of the homepage only.
+  // A refresh at the hero starts a fresh tour; a restored section never locks.
   useEffect(() => {
     let dismissed = false;
     let frame = 0;
+    const reloadAway = reloadStartedOutsideHero();
     const complete = () => {
       dismissed = true;
       rememberTourDismissed();
@@ -99,7 +100,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
       try {
         if (location.hash) anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       } catch { /* invalid fragment */ }
-      const awayFromHero = window.scrollY > 60 || hero.getBoundingClientRect().bottom <= 80 ||
+      const awayFromHero = reloadAway || window.scrollY > 60 || hero.getBoundingClientRect().bottom <= 80 ||
         Boolean(anchor && anchor !== hero && !hero.contains(anchor));
       if (hasDismissedTour() || awayFromHero) {
         dismiss();
@@ -112,6 +113,7 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     };
     let restored = false;
     const onScroll = () => {
+      rememberHeroPagePosition();
       if (restored && window.scrollY > 60) dismiss();
     };
     const afterRestore = () => {
@@ -122,10 +124,8 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     });
     const timer = window.setTimeout(evaluatePosition, 150);
     const onPageHide = () => {
-      if (document.documentElement.dataset.marTourLock === 'true') {
-        rememberTourDismissed();
-        unlockHeroTour();
-      }
+      rememberHeroPagePosition();
+      document.documentElement.removeAttribute('data-mar-tour-lock');
     };
     window.addEventListener('mar:tour-complete', complete);
     window.addEventListener('mar:tour-skip', complete);
