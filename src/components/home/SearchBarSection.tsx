@@ -105,10 +105,10 @@ export default function SearchBarSection({
     >
       <form ref={formRef} onSubmit={handleSearch} className="relative w-full">
         {/* Fully rounded (pill) search bar container */}
-        <div className="p-2 bg-white/95 backdrop-blur-md border border-gray-200/90 rounded-full shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#C98A42]/50 relative z-50 transition-colors duration-250">
-          <div className="w-full bg-[#EAEAEA] hover:bg-[#E5E5E5] focus-within:bg-white border border-gray-300/90 focus-within:border-[#C98A42] focus-within:ring-2 focus-within:ring-[#C98A42]/25 rounded-full p-2 flex items-center justify-between gap-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.07)] transition-[background-color,border-color,box-shadow] duration-200">
+        <div className="p-1 sm:p-2 bg-white/95 backdrop-blur-md border border-gray-200/90 rounded-full shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#C98A42]/50 relative z-50 transition-colors duration-250">
+          <div className="w-full bg-[#EAEAEA] hover:bg-[#E5E5E5] focus-within:bg-white border border-gray-300/90 focus-within:border-[#C98A42] focus-within:ring-2 focus-within:ring-[#C98A42]/25 rounded-full p-1 sm:p-2 flex items-center justify-between gap-1.5 sm:gap-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.07)] transition-[background-color,border-color,box-shadow] duration-200">
             {/* Search Input */}
-            <div className="flex-1 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 min-w-0">
+            <div className="flex-1 flex items-center gap-1.5 sm:gap-3 px-2 sm:px-4 min-w-0">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white shadow-xs border border-gray-200/80 flex items-center justify-center shrink-0">
                 <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#945E24] shrink-0" aria-hidden="true" />
               </div>
@@ -139,7 +139,7 @@ export default function SearchBarSection({
             {/* Search Submit Button */}
             <button
               type="submit"
-              className="pf-control font-bold btn-premium-gold shrink-0 cursor-pointer font-cairo rounded-full whitespace-nowrap"
+              className="pf-control max-sm:px-2.5 max-sm:py-0 max-sm:h-[45px] font-bold btn-premium-gold shrink-0 cursor-pointer font-cairo rounded-full whitespace-nowrap"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
               <span>بحث</span>
