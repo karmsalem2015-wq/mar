@@ -68,12 +68,12 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
         <div className="flex items-center gap-2">
           <Calculator className="w-6 h-6 text-[#C98A42]" aria-hidden="true" />
-          <h3 className="text-lg font-bold text-brand-black font-cairo">برنامج إتمام للحلول التمويلية | حاسبة الدعم</h3>
+          <h3 className="text-[length:var(--pf-type-h3)] font-bold text-brand-black font-cairo">برنامج إتمام للحلول التمويلية | حاسبة الدعم</h3>
         </div>
         {onClose && (
-          <button 
+          <button
             type="button"
-            className="text-xs text-gray-600 hover:text-brand-black px-3 py-1.5 rounded-lg bg-gray-100 border border-gray-200 cursor-pointer transition-colors"
+            className="pf-control text-gray-600 hover:text-brand-black rounded-lg bg-gray-100 border border-gray-200 cursor-pointer transition-colors"
             onClick={onClose}
           >
             إغلاق
@@ -86,7 +86,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
         <div className="space-y-6">
           {/* Property Price Input */}
           <div>
-            <label htmlFor="mortgage-price" className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 mb-2 font-cairo">
+            <label htmlFor="mortgage-price" className="flex items-center gap-2 text-[length:var(--pf-type-label)] font-semibold text-gray-700 mb-2 font-cairo">
               <span>سعر العقار</span>
               <SaudiRiyalSymbol className="text-[#945E24]" />
             </label>
@@ -96,7 +96,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 type="number"
                 title="سعر العقار بالريال السعودي"
                 placeholder="أدخل سعر العقار"
-                className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] rounded-xl px-4 py-3 text-left font-mono font-bold text-brand-black text-base focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20"
+                className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#C98A42] rounded-xl pl-4 pr-12 py-3 text-left font-mono font-bold text-brand-black text-base focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20"
                 value={price}
                 onChange={(e) => setPrice(Math.max(0, Number(e.target.value)))}
               />
@@ -111,9 +111,9 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 <span>الدفعة الأولى:</span>
                 <SarPrice amount={downPaymentAmount} />
               </span>
-              <label htmlFor="mortgage-down-payment-pct" className="text-xs font-semibold text-gray-700 font-cairo">نسبة الدفعة الأولى ({downPaymentPct}%)</label>
+              <label htmlFor="mortgage-down-payment-pct" className="text-[length:var(--pf-type-label)] font-semibold text-gray-700 font-cairo">نسبة الدفعة الأولى ({downPaymentPct}%)</label>
             </div>
-            <div className="relative flex items-center">
+            <div className="relative flex items-center min-h-[44px]">
               <input
                 id="mortgage-down-payment-pct"
                 type="range"
@@ -121,7 +121,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 max="90"
                 step="5"
                 title="نسبة الدفعة الأولى"
-                className="w-full accent-[#C98A42] cursor-pointer h-1.5 bg-gray-200 rounded-lg"
+                className="w-full min-h-[44px] accent-[#C98A42] cursor-pointer rounded-lg"
                 value={downPaymentPct}
                 onChange={(e) => setDownPaymentPct(Number(e.target.value))}
               />
@@ -132,9 +132,9 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
           <div>
             <div className="flex justify-between items-center mb-2">
               <span className="text-xs text-gray-600 font-mono">عدد الأشهر: {years * 12} شهر</span>
-              <label htmlFor="mortgage-years" className="text-xs font-semibold text-gray-700 font-cairo">مدة التمويل ({years} سنة)</label>
+              <label htmlFor="mortgage-years" className="text-[length:var(--pf-type-label)] font-semibold text-gray-700 font-cairo">مدة التمويل ({years} سنة)</label>
             </div>
-            <div className="relative flex items-center">
+            <div className="relative flex items-center min-h-[44px]">
               <input
                 id="mortgage-years"
                 type="range"
@@ -142,7 +142,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 max="30"
                 step="1"
                 title="مدة التمويل بالسنوات"
-                className="w-full accent-[#C98A42] cursor-pointer h-1.5 bg-gray-200 rounded-lg"
+                className="w-full min-h-[44px] accent-[#C98A42] cursor-pointer rounded-lg"
                 value={years}
                 onChange={(e) => setYears(Number(e.target.value))}
               />
@@ -153,7 +153,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
           <div>
             <div className="flex justify-between items-center mb-2">
               <span className="text-xs text-gray-600 font-cairo">معدل الفائدة السنوي المتوقع</span>
-              <label htmlFor="mortgage-interest-rate" className="text-xs font-semibold text-gray-700 font-cairo">نسبة الفائدة ({interestRate}%)</label>
+              <label htmlFor="mortgage-interest-rate" className="text-[length:var(--pf-type-label)] font-semibold text-gray-700 font-cairo">نسبة الفائدة ({interestRate}%)</label>
             </div>
             <div className="relative">
               <input
@@ -164,7 +164,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
                 max="15"
                 title="نسبة الفائدة السنوية"
                 placeholder="مثال: 3.5"
-                className="w-full bg-gray-50 border border-gray-200 focus:border-[#C98A42] rounded-xl px-4 py-3 text-left font-mono font-bold text-brand-black text-base focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20"
+                className="w-full min-h-[44px] bg-gray-50 border border-gray-200 focus:border-[#C98A42] rounded-xl pl-4 pr-12 py-3 text-left font-mono font-bold text-brand-black text-base focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20"
                 value={interestRate}
                 onChange={(e) => setInterestRate(Math.max(0, Number(e.target.value)))}
               />
@@ -180,7 +180,7 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
             <h4 className="text-xs font-bold text-gray-600 uppercase mb-1 font-cairo">
               القسط الشهري المتوقع
             </h4>
-            <p className="text-3xl md:text-4xl font-bold text-[#945E24] font-cairo my-2">
+            <p className="text-[length:var(--pf-type-h2)] font-bold text-[#945E24] font-cairo my-2">
               <SarPrice amount={monthlyInstallment} fallback="0" />
             </p>
             <p className="text-xs text-gray-600 font-cairo">
@@ -219,10 +219,10 @@ export default function MortgageCalculator({ selectedProperty, onClose }: Mortga
           {/* Apply Action Button */}
           <div className="mt-6">
             <a
-              href={`https://wa.me/966568526666?text=${encodeURIComponent('مرحباً، أرغب في التقديم على برنامج إتمام للتمويلي بعد حساب القسط الشهري للعقار.')}`}
+              href={`https://wa.me/966568526666?text=${encodeURIComponent('مرحبا، أرغب في التقديم على برنامج إتمام للتمويلي بعد حساب القسط الشهري للعقار.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-premium-gold w-full block py-3 px-4 text-xs font-bold shadow-md rounded-xl transition-colors duration-200 cursor-pointer font-cairo text-center"
+              className="btn-premium-gold pf-control flex w-full font-bold shadow-md rounded-xl transition-colors duration-200 cursor-pointer font-cairo text-center"
             >
               قدم طلب التمويل الآن عبر الواتساب
             </a>

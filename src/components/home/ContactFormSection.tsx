@@ -99,11 +99,11 @@ function CustomSelect({
         aria-label={ariaLabel}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="w-full min-h-[42px] sm:min-h-[44px] rounded-xl border border-gray-300 bg-white px-2.5 sm:px-3 flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-brand-black shadow-xs focus:outline-none focus:ring-2 focus:ring-[#C98A42]/25 focus:border-[#C98A42] cursor-pointer"
+        className="w-full pf-control min-h-[45px] flex justify-between rounded-xl border border-gray-300 bg-white text-brand-black shadow-xs focus:outline-none focus:ring-2 focus:ring-[#C98A42]/25 focus:border-[#C98A42] cursor-pointer font-normal"
       >
-        <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#945E24] shrink-0" aria-hidden="true" />
+        <Icon className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
         <span className="flex-1 text-start truncate font-cairo">{selected?.label}</span>
-        <ChevronDown className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        <ChevronDown className={`w-4 h-4 text-gray-600 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open &&
         rect &&
@@ -120,7 +120,7 @@ function CustomSelect({
               role="listbox"
               aria-label={ariaLabel}
               dir="rtl"
-              className="fixed z-[9999] overflow-y-auto rounded-2xl sm:rounded-xl border border-[#E6E0D4] bg-white p-1.5 shadow-2xl"
+              className="fixed z-[9999] overflow-y-auto rounded-2xl sm:rounded-xl border border-[#E6E0D4] bg-white p-2 shadow-2xl"
               style={{
                 top: dropdownTop,
                 left: isMobile ? 16 : rect.left,
@@ -130,12 +130,12 @@ function CustomSelect({
             >
               {isMobile && (
                 <div className="flex items-center justify-between px-3 py-2 mb-1 border-b border-[#EFE9DC]">
-                  <span className="text-xs font-bold text-[#111315] font-heading">{ariaLabel}</span>
+                  <span className="text-sm font-bold text-[#111315] font-heading">{ariaLabel}</span>
                   <button
                     type="button"
                     aria-label="إغلاق"
                     onClick={() => setOpen(false)}
-                    className="p-1 rounded-lg text-gray-500 hover:text-[#111315] hover:bg-gray-100 cursor-pointer"
+                    className="p-0 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-gray-500 hover:text-[#111315] hover:bg-gray-100 cursor-pointer"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -151,8 +151,8 @@ function CustomSelect({
                     onChange(name, o.value);
                     setOpen(false);
                   }}
-                  className={`w-full rounded-lg px-3 py-2.5 text-start text-sm font-cairo hover:bg-[#C98A42]/10 cursor-pointer ${
-                    o.value === value ? 'bg-[#C98A42]/14 font-bold text-[#945E24]' : 'text-[#2E333B]'
+                  className={`w-full pf-control min-h-[45px] flex justify-start rounded-lg text-start font-cairo hover:bg-[#C98A42]/10 cursor-pointer ${
+                    o.value === value ? 'bg-[#C98A42]/14 font-bold text-[#945E24]' : 'text-[#2E333B] font-normal'
                   }`}
                 >
                   {o.label}
@@ -249,7 +249,7 @@ export default function ContactFormSection() {
         setSubmitError(res.error || 'حدث خطأ أثناء تقديم الطلب. الرجاء المحاولة مرة أخرى.');
       }
     } catch {
-      setSubmitError('تعذر الاتصال بالخادم. الرجاء المحاولة لاحقاً.');
+      setSubmitError('تعذر الاتصال بالخادم. الرجاء المحاولة لاحقا.');
     } finally {
       setIsSubmitting(false);
     }
@@ -266,9 +266,9 @@ export default function ContactFormSection() {
       />
 
       <div className="relative mar-container z-10 text-center">
-        <div className="space-y-3.5 max-w-3xl mx-auto">
+        <div className="space-y-4 max-w-3xl mx-auto">
           <RevealEyebrow className="flex items-center justify-center mb-1">
-            <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
+            <span className="inline-flex items-center gap-2 py-2 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
               <Headphones className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>تواصل معنا</span>
             </span>
@@ -279,8 +279,8 @@ export default function ContactFormSection() {
             </h2>
           </RevealTitle>
           <RevealText delay={0.18}>
-            <p className="mar-section-lead max-w-2xl sm:max-w-3xl mx-auto font-cairo text-pretty">
-              تمتلك شركتنا العقارية عدداً من القوائم الفاخرة والحصرية المثالية للعملاء الراغبين في التملك أو الاستثمار.
+            <p className="mar-section-lead max-w-md mx-auto font-cairo text-balance">
+              نوفر باقة حصرية من الخيارات السكنية والاستثمارية، المصممة لتلبي تطلعاتك نحو التملك الآمن.
             </p>
           </RevealText>
         </div>
@@ -290,25 +290,25 @@ export default function ContactFormSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
           transition={{ duration: shouldReduceMotion ? 0.05 : 0.6, ease: LUXURY_EASE }}
-          className="w-full max-w-4xl mx-auto mt-5 sm:mt-8 z-10"
+          className="w-full max-w-4xl mx-auto mt-6 sm:mt-8 z-10"
         >
-          <div className="group relative mar-card-luxury p-3.5 sm:p-7 rounded-[1.5rem] sm:rounded-3xl">
+          <div className="group relative mar-card-luxury p-4 sm:p-6 rounded-[1.5rem] sm:rounded-3xl">
             <div
               className="mar-card-hairline absolute top-0 start-10 end-10 h-[2px] bg-gradient-to-r from-transparent via-[#C98A42] to-transparent"
               aria-hidden="true"
             />
 
             {submitSuccess ? (
-              <div className="py-10 px-4 text-center space-y-4">
+              <div className="py-8 px-4 text-center space-y-4">
                 <CheckCircle className="w-16 h-16 text-emerald-700 mx-auto" aria-hidden="true" />
-                <h3 className="text-xl sm:text-2xl font-bold text-brand-black font-heading">تم إرسال طلبك بنجاح!</h3>
-                <p className="text-sm mar-text-body max-w-md mx-auto font-cairo">
-                  شكراً لتواصلك معنا. سيقوم مستشارنا العقاري بالاتصال بك في أقرب وقت.
+                <h3 className="text-[length:var(--pf-type-h3)] sm:text-[length:var(--pf-type-h2)] font-bold text-brand-black font-heading">تم إرسال طلبك بنجاح!</h3>
+                <p className="text-base mar-text-body max-w-md mx-auto font-cairo">
+                  شكرا لتواصلك معنا. سيقوم مستشارنا العقاري بالاتصال بك في أقرب وقت.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitSuccess(false)}
-                  className="mt-4 py-3 px-8 text-xs sm:text-sm font-bold btn-premium-gold rounded-full min-h-[44px] font-cairo cursor-pointer"
+                  className="mt-4 pf-control min-h-[45px] font-bold btn-premium-gold rounded-full font-cairo cursor-pointer"
                 >
                   إرسال طلب آخر
                 </button>
@@ -316,24 +316,24 @@ export default function ContactFormSection() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 text-start" noValidate>
                 {submitError && (
-                  <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-center gap-2 font-cairo">
+                  <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2 font-cairo">
                     <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                     <span>{submitError}</span>
                   </div>
                 )}
 
-                <div className="space-y-2.5 sm:space-y-3">
-                  <h3 className="text-xs sm:text-sm font-bold text-brand-black border-s-2 border-[#C98A42] ps-2.5 font-heading">
+                <div className="space-y-3 sm:space-y-4">
+                  <h3 className="text-base font-bold text-brand-black border-s-2 border-[#C98A42] ps-3 font-heading">
                     معلومات شخصية
                   </h3>
 
                   <div dir="rtl">
                     <div className="space-y-1">
-                      <label htmlFor="contact-full-name" className="block text-xs font-semibold text-[#2E333B] font-cairo text-start">
+                      <label htmlFor="contact-full-name" className="block text-[length:var(--pf-type-label)] font-semibold text-[#2E333B] font-cairo text-start">
                         الاسم الثلاثي *
                       </label>
-                      <div className="relative">
-                        <UserRound className="absolute top-1/2 -translate-y-1/2 right-2.5 sm:right-3 w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#945E24] pointer-events-none" aria-hidden="true" />
+                      <div className="flex items-center gap-2 bg-gray-50 border border-gray-300 focus-within:border-[#C98A42] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#C98A42]/20 rounded-xl px-3 min-h-[44px] transition-[border-color,background-color]">
+                        <UserRound className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                         <input
                           id="contact-full-name"
                           name="fullName"
@@ -343,20 +343,20 @@ export default function ContactFormSection() {
                           placeholder="اكتب الاسم الثلاثي"
                           value={formData.fullName}
                           onChange={handleChange}
-                          className="w-full bg-gray-50 border border-gray-300 focus:border-[#C98A42] focus:bg-white rounded-xl pl-3 pr-9 sm:pr-10 py-2 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 transition-[border-color,background-color] min-h-[42px] sm:min-h-[44px] font-cairo text-start"
+                          className="w-full min-h-[44px] bg-transparent border-0 p-0 text-[length:var(--pf-type-label)] text-brand-black placeholder:text-gray-500 focus:outline-none font-cairo text-start"
                         />
                       </div>
                       {errors.fullName && <p className="text-xs text-red-700 mt-1 font-cairo">{errors.fullName}</p>}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4" dir="rtl">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4" dir="rtl">
                     <div className="space-y-1 min-w-0">
-                      <label htmlFor="contact-email" className="block text-xs font-semibold text-[#2E333B] font-cairo text-start">
+                      <label htmlFor="contact-email" className="block text-[length:var(--pf-type-label)] font-semibold text-[#2E333B] font-cairo text-start">
                         البريد الإلكتروني *
                       </label>
-                      <div className="relative">
-                        <Mail className="absolute top-1/2 -translate-y-1/2 right-2.5 sm:right-3 w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#945E24] pointer-events-none" aria-hidden="true" />
+                      <div className="flex items-center gap-2 bg-gray-50 border border-gray-300 focus-within:border-[#C98A42] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#C98A42]/20 rounded-xl px-3 min-h-[44px] transition-[border-color,background-color]">
+                        <Mail className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                         <input
                           id="contact-email"
                           name="email"
@@ -366,18 +366,18 @@ export default function ContactFormSection() {
                           placeholder="name@example.com"
                           value={formData.email}
                           onChange={handleChange}
-                          className="w-full bg-gray-50 border border-gray-300 focus:border-[#C98A42] focus:bg-white rounded-xl pl-2.5 pr-8 sm:pr-10 py-2 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 min-h-[42px] sm:min-h-[44px] text-start"
+                          className="w-full min-h-[44px] bg-transparent border-0 p-0 text-[length:var(--pf-type-label)] text-brand-black placeholder:text-gray-500 focus:outline-none text-start"
                         />
                       </div>
                       {errors.email && <p className="text-xs text-red-700 mt-1 font-cairo">{errors.email}</p>}
                     </div>
 
                     <div className="space-y-1 min-w-0">
-                      <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#2E333B] font-cairo text-start">
+                      <label htmlFor="contact-phone" className="block text-[length:var(--pf-type-label)] font-semibold text-[#2E333B] font-cairo text-start">
                         رقم التليفون *
                       </label>
-                      <div className="relative">
-                        <Phone className="absolute top-1/2 -translate-y-1/2 right-2.5 sm:right-3 w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#945E24] pointer-events-none" aria-hidden="true" />
+                      <div className="flex items-center gap-2 bg-gray-50 border border-gray-300 focus-within:border-[#C98A42] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#C98A42]/20 rounded-xl px-3 min-h-[44px] transition-[border-color,background-color]">
+                        <Phone className="w-4 h-4 text-[#945E24] shrink-0" aria-hidden="true" />
                         <input
                           id="contact-phone"
                           name="phone"
@@ -388,7 +388,7 @@ export default function ContactFormSection() {
                           placeholder="05xxxxxxxx"
                           value={formData.phone}
                           onChange={handleChange}
-                          className="w-full bg-gray-50 border border-gray-300 focus:border-[#C98A42] focus:bg-white rounded-xl pl-2.5 pr-8 sm:pr-10 py-2 text-xs sm:text-sm text-brand-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C98A42]/20 min-h-[42px] sm:min-h-[44px] text-start font-mono"
+                          className="w-full min-h-[44px] bg-transparent border-0 p-0 text-[length:var(--pf-type-label)] text-brand-black placeholder:text-gray-500 focus:outline-none text-start font-mono"
                         />
                       </div>
                       {errors.phone && <p className="text-xs text-red-700 mt-1 font-cairo">{errors.phone}</p>}
@@ -396,14 +396,14 @@ export default function ContactFormSection() {
                   </div>
                 </div>
 
-                <div className="space-y-2.5 sm:space-y-3 pt-1">
-                  <h3 className="text-xs sm:text-sm font-bold text-brand-black border-s-2 border-[#C98A42] ps-2.5 font-heading">
+                <div className="space-y-3 sm:space-y-4 pt-1">
+                  <h3 className="text-base font-bold text-brand-black border-s-2 border-[#C98A42] ps-3 font-heading">
                     معلومات العقار المطلوب
                   </h3>
 
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="space-y-1 min-w-0">
-                      <span className="block text-xs font-semibold text-[#2E333B] font-cairo">نوع العقار</span>
+                      <span className="block text-[length:var(--pf-type-label)] font-semibold text-[#2E333B] font-cairo">نوع العقار</span>
                       <CustomSelect
                         name="propertyType"
                         value={formData.propertyType}
@@ -422,7 +422,7 @@ export default function ContactFormSection() {
                       />
                     </div>
                     <div className="space-y-1 min-w-0">
-                      <span className="block text-xs font-semibold text-[#2E333B] font-cairo">المدينة المفضلة</span>
+                      <span className="block text-[length:var(--pf-type-label)] font-semibold text-[#2E333B] font-cairo">المدينة المفضلة</span>
                       <CustomSelect
                         name="city"
                         value={formData.city}
@@ -434,9 +434,9 @@ export default function ContactFormSection() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="space-y-1 min-w-0">
-                      <span className="block text-xs font-semibold text-[#2E333B] font-cairo">عدد الغرف</span>
+                      <span className="block text-[length:var(--pf-type-label)] font-semibold text-[#2E333B] font-cairo">عدد الغرف</span>
                       <CustomSelect
                         name="bedrooms"
                         value={formData.bedrooms}
@@ -447,7 +447,7 @@ export default function ContactFormSection() {
                       />
                     </div>
                     <div className="space-y-1 min-w-0">
-                      <span className="block text-xs font-semibold text-[#2E333B] font-cairo">عدد الحمامات</span>
+                      <span className="block text-[length:var(--pf-type-label)] font-semibold text-[#2E333B] font-cairo">عدد الحمامات</span>
                       <CustomSelect
                         name="bathrooms"
                         value={formData.bathrooms}
@@ -460,7 +460,7 @@ export default function ContactFormSection() {
                   </div>
 
                   <div className="space-y-1">
-                    <span className="block text-xs font-semibold text-[#2E333B] font-cairo">الميزانية المتوقعة</span>
+                    <span className="block text-[length:var(--pf-type-label)] font-semibold text-[#2E333B] font-cairo">الميزانية المتوقعة</span>
                     <CustomSelect
                       name="budget"
                       value={formData.budget}
@@ -480,11 +480,11 @@ export default function ContactFormSection() {
                   </div>
                 </div>
 
-                <div className="pt-1.5">
+                <div className="pt-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 sm:py-3 px-6 text-xs sm:text-sm font-bold btn-premium-gold rounded-full shadow-md cursor-pointer flex items-center justify-center gap-2 min-h-[44px] font-cairo"
+                    className="w-full pf-control min-h-[45px] flex font-bold btn-premium-gold rounded-full shadow-md cursor-pointer font-cairo"
                   >
                     {isSubmitting ? (
                       <>

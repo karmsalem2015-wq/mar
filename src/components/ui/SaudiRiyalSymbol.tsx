@@ -47,13 +47,22 @@ export function SarPrice({
   }
 
   const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(amount);
+  const accessibleLabel = suffix
+    ? `${formatted} ريال سعودي ${suffix}`
+    : `${formatted} ريال سعودي`;
 
   return (
-    <span className={`inline-flex items-center gap-1 tabular-nums whitespace-nowrap ${className}`}>
-      <span>{formatted}</span>
+    <span
+      aria-label={accessibleLabel}
+      className={`inline-flex items-center gap-1 tabular-nums whitespace-nowrap ${className}`}
+    >
+      <span aria-hidden="true">{formatted}</span>
       <SaudiRiyalSymbol className={symbolClassName} />
-      {suffix ? <span className="text-[0.85em] font-normal opacity-80">{suffix}</span> : null}
-      <span className="sr-only">ريال سعودي</span>
+      {suffix ? (
+        <span aria-hidden="true" className="text-[length:var(--pf-type-micro)] font-normal opacity-80">
+          {suffix}
+        </span>
+      ) : null}
     </span>
   );
 }

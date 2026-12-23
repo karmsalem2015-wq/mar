@@ -13,7 +13,7 @@
       },
       "description": "صرح معماري استثنائي يجمع بين الفخامة المعاصرة والإطلالات المباشرة على البحر. يضم المشروع وحدات سكنية متطورة بأنظمة ذكية متكاملة، لاونج خاص للسكان، نادي صحي ومسابح إنفينيتي، ومواقف سفلية مجهزة بشواحن سيارات كهربائية.",
       "media": {
-        "hero": "/projects/amal-stars-showcase.webp",
+        "hero": "/projects/mar-project-showcase.webp",
         "gallery": [
           "/properties/penthouse.webp",
           "/properties/apartment.webp",
@@ -77,7 +77,7 @@
         "gallery": [
           "/properties/apartment.webp",
           "/properties/penthouse.webp",
-          "/projects/amal-stars-showcase.webp"
+          "/projects/mar-project-showcase.webp"
         ],
         "videos": ["https://assets.mixkit.co/videos/preview/mixkit-luxury-home-interior-41582-large.mp4"]
       },
@@ -106,7 +106,7 @@
         "hero": "/properties/apartment.webp",
         "gallery": [
           "/properties/penthouse.webp",
-          "/projects/amal-stars-showcase.webp"
+          "/projects/mar-project-showcase.webp"
         ],
         "videos": []
       },
@@ -161,7 +161,7 @@
       },
       "description": "فرصة استثمارية وسكنية واعدة في مكة المكرمة. يتميز المشروع ببنية تحتية فائقة وتصاميم هندسية متطورة تلائم الضيافة والاستقرار العائلي الراقي مع خدمات إدارة وصيانة دورية.",
       "media": {
-        "hero": "/projects/amal-stars-showcase.webp",
+        "hero": "/projects/mar-project-showcase.webp",
         "gallery": [
           "/properties/villa.webp",
           "/properties/apartment.webp"
@@ -345,7 +345,7 @@
       "media": {
         "images": [
           "/properties/apartment.webp",
-          "/projects/amal-stars-showcase.webp",
+          "/projects/mar-project-showcase.webp",
           "/properties/penthouse.webp"
         ],
         "thumbnail": "/properties/apartment.webp",
@@ -460,7 +460,7 @@
       "media": {
         "images": [
           "/properties/apartment.webp",
-          "/projects/amal-stars-showcase.webp"
+          "/projects/mar-project-showcase.webp"
         ],
         "thumbnail": "/properties/apartment.webp",
         "videos": []
@@ -685,11 +685,11 @@
       },
       "media": {
         "images": [
-          "/projects/amal-stars-showcase.webp",
+          "/projects/mar-project-showcase.webp",
           "/properties/apartment.webp",
           "/properties/penthouse.webp"
         ],
-        "thumbnail": "/projects/amal-stars-showcase.webp",
+        "thumbnail": "/projects/mar-project-showcase.webp",
         "videos": []
       },
       "description": "فرصة امتلاك عقار متميز في مكة المكرمة بحي العوالي الراقي. تجمع الوحدة بين راحة السكن العائلي وإمكانية تحقيق عوائد استثمارية موسمية ممتازة أثناء مواسم الحج والعمرة.",
@@ -800,10 +800,10 @@
       },
       "media": {
         "images": [
-          "/projects/amal-stars-showcase.webp",
+          "/projects/mar-project-showcase.webp",
           "/properties/apartment.webp"
         ],
-        "thumbnail": "/projects/amal-stars-showcase.webp",
+        "thumbnail": "/projects/mar-project-showcase.webp",
         "videos": []
       },
       "description": "تجربة سكنية فاخرة تناسب عشاق الإطلالات البحرية والحياة الحيوية بجوار واجهة جدة البحرية والمطاعم العالمية.",

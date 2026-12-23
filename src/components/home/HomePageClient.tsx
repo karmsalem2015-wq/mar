@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import type { Property, Project } from '@/lib/mockData';
 import { getHomePropertiesPage, getPublicProjectsList } from '@/app/actions/properties';
 import { USE_DATABASE } from '@/config/brand';
@@ -18,7 +19,58 @@ import VirtualTourSection from '@/components/home/VirtualTourSection';
 import WhyUsSection from '@/components/home/WhyUsSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import PartnersMarquee from '@/components/home/PartnersMarquee';
-import ContactFormSection from '@/components/home/ContactFormSection';
+
+const ContactSectionPlaceholder = () => (
+  <section
+    id="contact-section"
+    aria-label="تواصل معنا"
+    className="relative w-full overflow-hidden mar-section-space bg-[#F7F7F7] border-y border-gray-200/80 z-10 min-h-[760px] sm:min-h-[720px]"
+  />
+);
+
+const ContactFormSection = dynamic(
+  () => import('@/components/home/ContactFormSection'),
+  {
+    ssr: false,
+    loading: ContactSectionPlaceholder,
+  },
+);
+
+function LazyContactFormSection() {
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = triggerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px', threshold: 0 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  if (shouldLoad) {
+    return <ContactFormSection />;
+  }
+
+  return (
+    <div ref={triggerRef}>
+      <ContactSectionPlaceholder />
+    </div>
+  );
+}
 
 interface HomePageClientProps {
   initialProperties: Property[];
@@ -226,7 +278,7 @@ export default function HomePageClient({
       <VirtualTourSection onOpenInquiry={openInquiry} />
 
       {/* 7. Contact Form Section */}
-      <ContactFormSection />
+      <LazyContactFormSection />
 
       {/* 8. Why Us Section */}
       <WhyUsSection />

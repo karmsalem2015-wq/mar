@@ -53,13 +53,13 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
   };
 
   return (
-    <div className="h-[clamp(22rem,56svh,44rem)] md:h-[clamp(28rem,68svh,48rem)] flex flex-col bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-xl">
+    <div className="h-[26rem] sm:h-[32rem] md:h-[36rem] flex flex-col bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-xl">
       {/* Media Switcher Header */}
-      <div className="flex flex-wrap border-b border-gray-200 bg-gray-50/80 p-2 gap-2 shrink-0">
+      <div className="min-h-[60px] flex flex-wrap items-center border-b border-gray-200 bg-gray-50/80 p-2 gap-2 shrink-0">
         <button
           type="button"
           onClick={() => setActiveTab('photos')}
-          className={`flex min-h-[40px] items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
+          className={`pf-control rounded-full font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
             activeTab === 'photos'
               ? 'bg-[#111315] text-white border border-[#C98A42] shadow-md'
               : 'text-gray-700 hover:text-brand-black hover:bg-gray-100 border border-transparent'
@@ -73,7 +73,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
           <button
             type="button"
             onClick={() => setActiveTab('video')}
-            className={`flex min-h-[40px] items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
+            className={`pf-control rounded-full font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
               activeTab === 'video'
                 ? 'bg-[#111315] text-white border border-[#C98A42] shadow-md'
                 : 'text-gray-700 hover:text-brand-black hover:bg-gray-100 border border-transparent'
@@ -88,7 +88,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
           <button
             type="button"
             onClick={() => setActiveTab('tour')}
-            className={`flex min-h-[40px] items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
+            className={`pf-control rounded-full font-bold transition-[background-color,color,border-color] cursor-pointer font-cairo ${
               activeTab === 'tour'
                 ? 'bg-[#111315] text-white border border-[#C98A42] shadow-md'
                 : 'text-gray-700 hover:text-brand-black hover:bg-gray-100 border border-transparent'
@@ -150,7 +150,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
                 className="w-full h-full border-0"
                 allowFullScreen
                 allow="xr-spatial-tracking; gyroscope; accelerometer"
-                title={`الجولة الافتراضية 3D لـ ${title}`}
+                title={`الجولة الافتراضية 3D: ${title}`}
               />
             )}
           </div>
@@ -163,7 +163,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
               type="button"
               onClick={handlePrevImage}
               aria-label="الصورة السابقة"
-              className="absolute top-1/2 -translate-y-1/2 start-4 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/95 hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42] shadow-lg transition-[background-color,color,border-color] duration-200 cursor-pointer z-20"
+              className="absolute top-1/2 -translate-y-1/2 start-4 p-0 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/95 hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42] shadow-lg transition-[background-color,color,border-color] duration-200 cursor-pointer z-20"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -171,7 +171,7 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
               type="button"
               onClick={handleNextImage}
               aria-label="الصورة التالية"
-              className="absolute top-1/2 -translate-y-1/2 end-4 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/95 hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42] shadow-lg transition-[background-color,color,border-color] duration-200 cursor-pointer z-20"
+              className="absolute top-1/2 -translate-y-1/2 end-4 p-0 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/95 hover:bg-[#111315] text-brand-black hover:text-[#DA9A4E] border border-gray-200 hover:border-[#C98A42] shadow-lg transition-[background-color,color,border-color] duration-200 cursor-pointer z-20"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -181,11 +181,11 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
         {/* Image Counter & Optional Note Labels */}
         {activeTab === 'photos' && (
           <>
-            <div className="absolute bottom-4 left-4 bg-[#111315] px-3 py-1.5 rounded-lg border border-[#C98A42]/45 text-xs text-white font-bold z-20 font-mono tabular-nums shadow-sm" dir="ltr">
+            <div className="absolute bottom-4 left-4 bg-[#111315] px-3 py-1 rounded-lg border border-[#C98A42]/45 text-xs text-white font-bold z-20 font-mono tabular-nums shadow-sm" dir="ltr">
               {currentPhotoIndex + 1} / {images.length}
             </div>
             {badgeNote && (
-              <span className="absolute bottom-4 right-4 z-20 rounded-full bg-[#111315] border border-white/20 px-3 py-1.5 text-xs font-bold font-cairo text-white shadow-sm">
+              <span className="absolute bottom-4 right-4 z-20 rounded-full bg-[#111315] border border-white/20 px-3 py-1 text-xs font-bold font-cairo text-white shadow-sm">
                 {badgeNote}
               </span>
             )}
@@ -202,8 +202,9 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
               <button
                 key={idx}
                 type="button"
+                aria-label={`عرض الصورة ${idx + 1}`}
                 onClick={() => setCurrentPhotoIndex(idx)}
-                className={`relative w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-[transform,border-color,opacity] duration-200 cursor-pointer ${
+                className={`relative p-0 w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-[transform,border-color,opacity] duration-200 cursor-pointer ${
                   isSelected ? 'border-[#C98A42] scale-105 shadow-md shadow-black/20' : 'border-gray-200 opacity-70 hover:opacity-100'
                 }`}
               >
@@ -229,13 +230,14 @@ export default function MediaGallery({ images, videos = [], virtualTour, title, 
               <button
                 key={idx}
                 type="button"
+                aria-label={`عرض الفيديو ${idx + 1}`}
                 onClick={() => setCurrentVideoIndex(idx)}
-                className={`relative w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-[transform,border-color,opacity] duration-200 cursor-pointer flex items-center justify-center bg-gray-100 ${
+                className={`relative p-0 w-20 sm:w-24 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-[transform,border-color,opacity] duration-200 cursor-pointer flex items-center justify-center bg-gray-100 ${
                   isSelected ? 'border-[#C98A42] scale-105 shadow-md shadow-black/20' : 'border-gray-200 opacity-70 hover:opacity-100'
                 }`}
               >
                 <Video className="w-6 h-6 text-[#945E24]" aria-hidden="true" />
-                <span className="absolute bottom-1 right-1 bg-[#111315]/90 text-xs text-white px-1.5 py-0.5 rounded font-mono font-bold">
+                <span className="absolute bottom-1 right-1 bg-[#111315]/90 text-[length:var(--pf-type-label)] text-white px-2 py-0 rounded font-mono font-bold">
                   فيديو {idx + 1}
                 </span>
               </button>

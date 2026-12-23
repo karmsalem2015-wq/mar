@@ -21,7 +21,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
   return (
     <section
       data-pf-full-bleed="true"
-      className="relative w-full min-h-[clamp(26rem,58svh,38rem)] overflow-hidden py-16 md:py-14 bg-[#0D0E11] flex items-center border-y border-[#C98A42]/30"
+      className="relative w-full min-h-[clamp(26rem,58svh,38rem)] overflow-hidden py-12 md:py-16 bg-[#0D0E11] flex items-center border-y border-[#C98A42]/30"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#121212] to-[#050505] z-0"
@@ -41,21 +41,22 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
         id="request-banner-split-grid"
         className="relative mar-container z-10 grid grid-cols-1 md:grid-cols-2 items-center gap-8 lg:gap-12 py-4"
       >
-        <div className="w-full text-center md:text-start space-y-5 z-10 flex flex-col items-center md:items-start">
+        <div className="w-full text-center md:text-start space-y-4 z-10 flex flex-col items-center md:items-start">
           <RevealEyebrow>
-            <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-white/12 border border-white/25 rounded-full font-cairo shadow-sm backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 py-2 px-4 text-xs sm:text-sm font-bold text-white bg-white/12 border border-white/25 rounded-full font-cairo shadow-sm backdrop-blur-sm">
               <KeyRound className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span className="text-white font-bold">خدمة اطلب عقارك المتميزة</span>
             </span>
           </RevealEyebrow>
 
           <RevealTitle delay={0.08}>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-heading leading-tight">
+            <h2 className="mar-section-title font-bold text-white font-heading">
               اطلب عقارك
             </h2>
           </RevealTitle>
 
           <motion.div
+            data-pf-decorative="true"
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
@@ -84,8 +85,8 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
           </motion.div>
 
           <RevealText delay={0.22}>
-            <p className="text-xs sm:text-sm text-[#D8DCE3] font-medium max-w-md leading-[1.85] font-cairo">
-              لا داعي للبحث الطويل والمجهد. حدد مواصفات منزلك أو استثمارك العقاري وسيقوم مستشارونا الماليون والعقاريون بتوفير أفضل الفرص المتوافقة مع تطلعاتك.
+            <p className="text-base text-[#D8DCE3] font-medium max-w-md leading-[1.7] font-cairo text-balance">
+              حدد مواصفات منزلك أو استثمارك المطلوب، وسيرشح لك مستشارونا أفضل الفرص المناسبة لتطلعاتك.
             </p>
           </RevealText>
 
@@ -93,7 +94,7 @@ export default function RequestPropertyBanner({ onOpenInquiry }: RequestProperty
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="btn-premium-gold py-3.5 px-10 text-sm font-bold rounded-full shadow-lg hover:shadow-2xl cursor-pointer min-h-[46px] font-cairo"
+              className="btn-premium-gold pf-control font-bold rounded-full shadow-lg hover:shadow-2xl cursor-pointer font-cairo"
             >
               اطلب الآن
             </button>

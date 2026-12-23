@@ -106,7 +106,7 @@ function StoryCardBody({
       <h2 className="text-balance text-sm font-bold leading-snug text-white font-heading drop-shadow-md">
         {stop.title}
       </h2>
-      <p className="mt-1 line-clamp-2 max-w-xs text-xs leading-relaxed text-white/90 font-cairo drop-shadow-xs">
+      <p className="mt-1 line-clamp-1 text-xs leading-snug text-white/95 font-cairo drop-shadow-xs">
         {stop.description}
       </p>
 
@@ -607,7 +607,7 @@ export default function HeroMobileCinematicSection({
                   animate={{ opacity: 1, y: 0 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6, scale: 0.985 }}
                   transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="pointer-events-auto relative w-full max-w-[20.5rem] overflow-hidden rounded-2xl border border-white/18 bg-black/74 p-3.5 text-right text-white shadow-[0_14px_30px_rgba(0,0,0,0.42)] backdrop-blur-md"
+                  className="pointer-events-auto relative w-full max-w-[21.5rem] overflow-hidden rounded-2xl border border-white/20 bg-black/52 px-3.5 py-2.5 text-right text-white shadow-[0_14px_30px_rgba(0,0,0,0.36)] backdrop-blur-md"
                 >
                   <StoryCardBody
                     stop={displayedStop}

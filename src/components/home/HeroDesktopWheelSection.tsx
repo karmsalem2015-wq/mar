@@ -85,12 +85,12 @@ function StoryCardBody({
         aria-hidden="true"
       />
 
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="mb-1.5 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C98A42]/18 px-2.5 py-0.5 text-xs font-bold text-[#DA9A4E] border border-[#C98A42]/35 font-cairo shadow-xs">
           <span className="size-1.5 rounded-full bg-[#C98A42]" aria-hidden="true" />
           <span>{stop.eyebrow}</span>
         </span>
-        <span className="font-mono text-xs font-bold text-white/75 tabular-nums" dir="ltr">
+        <span className="font-mono text-xs font-bold text-white/80 tabular-nums" dir="ltr">
           {stop.sceneNumber} / 05
         </span>
       </div>
@@ -98,12 +98,12 @@ function StoryCardBody({
       <h2 className="text-balance text-sm sm:text-base md:text-lg font-bold leading-snug text-white font-heading drop-shadow-md">
         {stop.title}
       </h2>
-      <p className="mt-1.5 text-xs sm:text-[0.8125rem] leading-relaxed text-white/90 max-w-xs font-cairo drop-shadow-xs">
+      <p className="mt-1 text-xs sm:text-[0.8125rem] leading-snug text-white/95 font-cairo drop-shadow-xs">
         {stop.description}
       </p>
 
       {stop.actions && (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {stop.actions.map((action) => (
             <StoryAction
               key={`${action.kind}-${action.label}`}
@@ -115,7 +115,7 @@ function StoryCardBody({
       )}
 
       {stop.sceneNumber === '01' && !shouldReduceMotion && (
-        <div className="mt-2.5 flex items-center gap-1.5 border-t border-white/15 pt-2 text-xs text-white/80 font-cairo">
+        <div className="mt-2 flex items-center gap-1.5 border-t border-white/15 pt-1.5 text-xs text-white/85 font-cairo">
           <span
             className="size-4 rounded-full bg-[#C98A42]/20 border border-[#C98A42]/40 flex items-center justify-center text-[#DA9A4E] shrink-0"
             aria-hidden="true"
@@ -440,7 +440,7 @@ export default function HeroDesktopWheelSection({
 
         <div
           data-pf-overlap-ok="true"
-          className="pointer-events-none absolute inset-y-0 right-10 lg:right-16 xl:right-24 z-20 flex items-center"
+          className="pointer-events-none absolute inset-y-0 right-10 lg:right-14 xl:right-20 z-20 flex items-end pb-14 lg:pb-16"
         >
           <AnimatePresence mode="wait" initial={false}>
             {displayedStop && displayedStop.desktopSide === 'right' && !isStoryCompleted && (
@@ -450,7 +450,7 @@ export default function HeroDesktopWheelSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto w-full max-w-[22.5rem] rounded-2xl border border-white/18 hover:border-[#C98A42]/45 bg-black/72 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
+                className="pointer-events-auto w-full max-w-[24rem] rounded-2xl border border-white/20 hover:border-[#C98A42]/50 bg-black/48 px-4 py-3 text-right text-white shadow-[0_14px_32px_rgba(0,0,0,0.38)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
               >
                 <StoryCardBody stop={displayedStop} shouldReduceMotion={shouldReduceMotion} openInquiry={openInquiry} />
               </motion.article>
@@ -460,7 +460,7 @@ export default function HeroDesktopWheelSection({
 
         <div
           data-pf-overlap-ok="true"
-          className="pointer-events-none absolute inset-y-0 left-10 lg:left-16 xl:left-24 z-20 flex items-center"
+          className="pointer-events-none absolute inset-y-0 left-10 lg:left-14 xl:left-20 z-20 flex items-end pb-14 lg:pb-16"
         >
           <AnimatePresence mode="wait" initial={false}>
             {displayedStop && displayedStop.desktopSide === 'left' && !isStoryCompleted && (
@@ -470,7 +470,7 @@ export default function HeroDesktopWheelSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto w-full max-w-[22.5rem] rounded-2xl border border-white/18 hover:border-[#C98A42]/45 bg-black/72 p-4 text-right text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
+                className="pointer-events-auto w-full max-w-[24rem] rounded-2xl border border-white/20 hover:border-[#C98A42]/50 bg-black/48 px-4 py-3 text-right text-white shadow-[0_14px_32px_rgba(0,0,0,0.38)] backdrop-blur-md relative overflow-hidden transition-colors duration-200"
               >
                 <StoryCardBody stop={displayedStop} shouldReduceMotion={shouldReduceMotion} openInquiry={openInquiry} />
               </motion.article>

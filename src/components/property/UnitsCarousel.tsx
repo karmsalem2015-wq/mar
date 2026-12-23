@@ -15,7 +15,7 @@ export default function UnitsCarousel({ properties }: UnitsCarouselProps) {
 
   return (
     <div className="w-full py-4 relative">
-      <RTLContinuousCarousel gap="gap-5 sm:gap-6">
+      <RTLContinuousCarousel gap="gap-4 sm:gap-6">
         {properties.map((prop) => (
           <div
             key={prop.id}

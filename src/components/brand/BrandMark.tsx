@@ -44,13 +44,20 @@ export default function BrandMark({
   src,
 }: BrandMarkProps) {
   const isFooter = variant === 'footer';
-  const logoSrc =
+  const rawLogoSrc =
     src ||
     (isFooter
-      ? BRAND.footerLogo || '/mar-logo-gold.png'
+      ? '/mar-logo-gold-tight.webp'
       : useIcon
         ? BRAND.icon || '/icon.png'
-        : BRAND.headerLogo || '/heder-logo.png');
+        : '/heder-logo.webp');
+
+  const logoSrc =
+    rawLogoSrc === '/heder-logo.png'
+      ? '/heder-logo.webp'
+      : rawLogoSrc === '/mar-logo-gold-tight.png'
+        ? '/mar-logo-gold-tight.webp'
+        : rawLogoSrc;
 
   const isWhite = variant === 'white' || variant === 'footer';
   const isSquareIcon = useIcon || logoSrc === BRAND.icon || logoSrc === '/icon.png';
@@ -61,41 +68,45 @@ export default function BrandMark({
       ? FOOTER_LOGO_SIZE_CLASSES[size]
       : HEADER_LOGO_SIZE_CLASSES[size];
 
+  const intrinsicWidth = isSquareIcon ? 192 : isFooter ? 164 : 246;
+  const intrinsicHeight = isSquareIcon ? 192 : 300;
+  const imageSizes = isSquareIcon ? '96px' : isFooter ? '64px' : '(max-width: 640px) 48px, 64px';
+
   return (
     <Link
       href="/"
       aria-label={`${BRAND.nameAr} — الرئيسية`}
-      className={`group inline-flex items-center gap-2 sm:gap-2.5 transition-opacity duration-200 hover:opacity-95 ${className}`}
+      className={`group inline-flex min-h-11 items-center gap-2 sm:gap-3 transition-opacity duration-200 hover:opacity-95 ${className}`}
     >
       <div className="relative flex shrink-0 items-center">
         <Image
           src={logoSrc}
           alt={`${BRAND.nameAr} - ${BRAND.nameEn}`}
-          width={isFooter || isSquareIcon ? 200 : 380}
-          height={isFooter || isSquareIcon ? 200 : 150}
+          width={intrinsicWidth}
+          height={intrinsicHeight}
+          sizes={imageSizes}
           className={`${sizeClasses} object-contain transition-transform duration-300 group-hover:scale-[1.03]`}
           priority={priority}
-          unoptimized
         />
       </div>
 
       {withArabicText && !compact && (
         <div
-          className={`flex flex-col border-r pr-2 sm:pr-2.5 text-right justify-center select-none ${
+          className={`flex flex-col border-r pr-2 sm:pr-3 text-right justify-center select-none ${
             isWhite ? 'border-[#C98A42]/35' : 'border-gray-200'
           }`}
         >
           <span
-            className={`font-heading text-sm sm:text-base xl:text-lg font-bold leading-tight whitespace-nowrap transition-colors duration-200 ${
-              isWhite ? 'text-[#DA9A4E]' : 'text-brand-black'
+            className={`font-heading text-[length:var(--pf-type-label)] sm:text-[length:var(--pf-type-body)] xl:text-[length:var(--pf-type-lead)] font-bold leading-tight whitespace-nowrap transition-colors duration-200 ${
+              isWhite ? 'text-[#F7D894]' : 'text-brand-black'
             }`}
           >
             {BRAND.nameAr}
           </span>
           {showSubtitle && (
             <span
-              className={`hidden xl:block font-cairo text-xs font-semibold leading-none mt-1 whitespace-nowrap transition-colors ${
-                isWhite ? 'text-white/85' : 'text-[#945E24]'
+              className={`hidden xl:block font-cairo text-[length:var(--pf-type-label)] font-semibold leading-none mt-1 whitespace-nowrap transition-colors ${
+                isWhite ? 'text-white/90' : 'text-[#945E24]'
               }`}
             >
               {BRAND.promiseAr}

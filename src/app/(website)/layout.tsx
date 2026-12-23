@@ -4,8 +4,10 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import InquiryModal from '@/components/layout/InquiryModal';
 import FloatingContact from '@/components/layout/FloatingContact';
+import CompareFloatingDock from '@/components/compare/CompareFloatingDock';
 import { ScrollProgressBar } from '@/components/motion/LuxuryMotion';
 import { getSiteSettings } from '@/app/actions/settings';
+import { buildOrganizationJsonLd, serializeJsonLd } from '@/lib/seo';
 
 export default async function WebsiteLayout({
   children,
@@ -13,14 +15,20 @@ export default async function WebsiteLayout({
   children: React.ReactNode;
 }) {
   const settings = await getSiteSettings();
+  const organizationJsonLd = buildOrganizationJsonLd(settings);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
+      />
       <ScrollProgressBar />
       <Navbar />
       {children}
       <Footer settings={settings} />
       <InquiryModal />
+      <CompareFloatingDock />
       <FloatingContact settings={settings} />
     </>
   );

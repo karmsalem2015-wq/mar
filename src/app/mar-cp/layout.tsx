@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import '@fontsource/cairo/400.css';
+import '@fontsource/cairo/500.css';
+import '@fontsource/cairo/700.css';
 import '../../styles/admin.css';
 import AdminSidebar from '../../components/admin/layout/AdminSidebar';
 import AdminTopbar from '../../components/admin/layout/AdminTopbar';

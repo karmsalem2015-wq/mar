@@ -77,8 +77,7 @@ export const HERO_STORY_STOPS: readonly HeroStoryStop[] = [
     videoProgress: 0.10,
     eyebrow: 'مار العقارية',
     title: 'العنوان الأول للاستثمار',
-    description:
-      'تطوير وبناء عقاري يجمع الرؤية المعاصرة بالخبرة التي تصنع الثقة.',
+    description: 'تطوير عقاري يجمع الرؤية المعاصرة والخبرة الموثوقة.',
     desktopSide: 'right',
   },
   {
@@ -89,8 +88,7 @@ export const HERO_STORY_STOPS: readonly HeroStoryStop[] = [
     videoProgress: 0.30,
     eyebrow: 'خبرة البناء',
     title: 'معرفة هندسية تقود كل خطوة',
-    description:
-      'من الفكرة الأولى إلى المساحة المكتملة، يبدأ الإتقان من قرار مدروس.',
+    description: 'من الفكرة الأولى للتسليم، إتقان يبدأ بقرار مدروس.',
     desktopSide: 'left',
   },
   {
@@ -101,8 +99,7 @@ export const HERO_STORY_STOPS: readonly HeroStoryStop[] = [
     videoProgress: 0.50,
     eyebrow: 'دقة التنفيذ',
     title: 'تفاصيل مدروسة. جودة تُرى.',
-    description:
-      'نوازن بين جمال التصميم ووظيفة المكان لنقدّم تجربة سكنية متكاملة.',
+    description: 'نوازن بين جمال التصميم وجودة التجربة السكنية.',
     desktopSide: 'right',
   },
   {
@@ -113,8 +110,7 @@ export const HERO_STORY_STOPS: readonly HeroStoryStop[] = [
     videoProgress: 0.70,
     eyebrow: 'قيمة تدوم',
     title: 'مساحات ترتقي بطريقة العيش',
-    description:
-      'تصميم واضح، حركة مريحة، واهتمام بكل زاوية تصنع الفرق.',
+    description: 'تصميم مدروس ومساحات مريحة تهتم بأدق التفاصيل.',
     desktopSide: 'left',
   },
   {
@@ -125,8 +121,7 @@ export const HERO_STORY_STOPS: readonly HeroStoryStop[] = [
     videoProgress: 0.87,
     eyebrow: 'ابدأ من هنا',
     title: 'اكتشف مشاريع مار العقارية',
-    description:
-      'تعرّف على مشاريعنا، أو تحدّث مباشرة مع مستشار عقاري.',
+    description: 'تصفح مشاريعنا الآن أو تواصل مع مستشارينا.',
     desktopSide: 'right',
     actions: [
       {

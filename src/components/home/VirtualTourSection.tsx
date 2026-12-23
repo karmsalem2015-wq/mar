@@ -14,7 +14,7 @@ import {
 const PanoramaViewer = dynamic(() => import('@/components/ui/PanoramaViewer'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[360px] sm:h-[440px] skeleton-luxury rounded-2xl flex items-center justify-center text-gray-700 text-xs font-cairo">
+    <div className="w-full h-[360px] sm:h-[440px] skeleton-luxury rounded-2xl flex items-center justify-center text-gray-700 text-sm font-cairo">
       جاري تحميل العرض البانورامي...
     </div>
   ),
@@ -60,10 +60,10 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
         aria-hidden="true"
       />
 
-      <div id="virtual-tour-split-grid" className="relative mar-container z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-start space-y-4 lg:space-y-6 z-10">
+      <div id="virtual-tour-split-grid" className="relative mar-container z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
+        <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-start space-y-4 lg:space-y-6 z-10">
           <RevealEyebrow className="mb-1">
-            <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
+            <span className="inline-flex items-center gap-2 py-2 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
               <ScanEye className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>تجربة غامرة فريدة</span>
             </span>
@@ -74,14 +74,14 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
             </h2>
           </RevealTitle>
           <RevealText delay={0.18}>
-            <p className="mar-section-lead max-w-md font-cairo">
-              عش تجربة التواجد الفعلي داخل أرقى مشاريعنا السكنية. اسحب الصورة البانورامية للمشاهدة حولك واكتشف التفاصيل الهندسية والتشطيبات الفاخرة للغرف المزدوجة والصالات الواسعة.
+            <p className="text-base mar-text-body leading-[1.7] max-w-[29rem] font-cairo text-balance">
+              استكشف مشاريعنا بتجربة بانورامية واقعية، وتفحص التفاصيل الهندسية والتشطيبات الفاخرة قبل زيارتك.
             </p>
           </RevealText>
           <RevealText delay={0.24} className="flex flex-wrap gap-4 pt-2">
             <button
               type="button"
-              className="py-3.5 px-8 text-xs sm:text-sm font-bold btn-premium-gold min-w-[200px] min-h-[44px] font-cairo shadow-sm cursor-pointer rounded-full"
+              className="pf-control font-bold btn-premium-gold min-w-[200px] font-cairo shadow-sm cursor-pointer rounded-full"
               onClick={onOpenInquiry}
             >
               احجز جولة حضورية خاصة
@@ -94,7 +94,7 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 'some', margin: '0px 0px -15% 0px' }}
           transition={{ duration: shouldReduceMotion ? 0.05 : 0.62, ease: LUXURY_EASE }}
-          className="lg:col-span-8 w-full z-10 rounded-3xl overflow-hidden border border-gray-200 shadow-[0_15px_45px_rgba(0,0,0,0.08)] bg-gray-50 p-1.5 hover:border-[#C98A42] hover:shadow-[0_15px_45px_rgba(0,0,0,0.08),0_0_0_1px_rgba(201,138,66,0.3)] transition-[border-color,box-shadow] duration-300"
+          className="lg:col-span-6 xl:col-span-7 w-full z-10 rounded-3xl overflow-hidden border border-gray-200 shadow-[0_15px_45px_rgba(0,0,0,0.08)] bg-gray-50 p-2 hover:border-[#C98A42] hover:shadow-[0_15px_45px_rgba(0,0,0,0.08),0_0_0_1px_rgba(201,138,66,0.3)] transition-[border-color,box-shadow] duration-300"
         >
           {shouldLoadViewer ? (
             <PanoramaViewer
@@ -102,7 +102,7 @@ export default function VirtualTourSection({ onOpenInquiry }: VirtualTourSection
               heightClass="h-[360px] sm:h-[440px]"
             />
           ) : (
-            <div className="w-full h-[360px] sm:h-[440px] bg-gray-100 rounded-2xl flex items-center justify-center text-gray-700 text-xs font-cairo">
+            <div className="w-full h-[360px] sm:h-[440px] bg-gray-100 rounded-2xl flex items-center justify-center text-gray-700 text-sm font-cairo">
               جاري تجهيز العرض البانورامي 360°...
             </div>
           )}

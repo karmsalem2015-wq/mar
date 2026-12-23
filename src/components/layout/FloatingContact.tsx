@@ -45,7 +45,7 @@ export default function FloatingContact({ settings }: FloatingContactProps) {
     <>
       <a
         href={phoneUrl}
-        className="group fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[45] flex size-12 sm:size-13 items-center justify-center rounded-full bg-[#047857] hover:bg-[#065F46] text-white shadow-[0_10px_25px_rgba(4,120,87,0.38)] transition-[transform,background-color,box-shadow] duration-250 hover:scale-105 active:scale-95"
+        className="group fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[45] flex size-12 sm:size-13 items-center justify-center rounded-full bg-[#047857] hover:bg-[#065F46] text-white shadow-[0_10px_25px_rgba(4,120,87,0.38)] transition-[transform,background-color,box-shadow] duration-250 hover:scale-105 active:scale-95"
         title="اتصال هاتفي مباشر"
         aria-label="اتصال هاتفي مباشر"
       >
@@ -62,7 +62,7 @@ export default function FloatingContact({ settings }: FloatingContactProps) {
         href={whatsappUrl || WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="group fixed bottom-5 left-5 sm:bottom-6 sm:left-6 z-[45] flex size-12 sm:size-13 items-center justify-center rounded-full bg-[#117A42] hover:bg-[#0D6235] text-white shadow-[0_10px_25px_rgba(17,122,66,0.38)] transition-[transform,background-color,box-shadow] duration-250 hover:scale-105 active:scale-95"
+        className="group fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[45] flex size-12 sm:size-13 items-center justify-center rounded-full bg-[#117A42] hover:bg-[#0D6235] text-white shadow-[0_10px_25px_rgba(17,122,66,0.38)] transition-[transform,background-color,box-shadow] duration-250 hover:scale-105 active:scale-95"
         title="محادثة واتساب فورية"
         aria-label="محادثة واتساب فورية"
       >

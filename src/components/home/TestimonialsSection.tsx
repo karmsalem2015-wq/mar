@@ -13,7 +13,7 @@ import {
 const TESTIMONIALS = [
   {
     id: 1,
-    quote: 'تجربة ممتازة في التملك مع شركة مار العقارية. الشقة واسعة والتشطيبات الترا سوبر لوكس والموقف الخاص مريح جداً.',
+    quote: 'تجربة ممتازة في التملك مع شركة مار العقارية. الشقة واسعة والتشطيبات الترا سوبر لوكس والموقف الخاص مريح جدا.',
     author: 'أبو محمد',
     project: 'جدة، حي السلامة - مشروع أمل ستارز',
     gender: 'male',
@@ -21,7 +21,7 @@ const TESTIMONIALS = [
   },
   {
     id: 2,
-    quote: 'التعامل مع مار العقارية كان من أرقى التجارب. استلمت شقتي في الرياض بتشطيبات وتفاصيل تفوق التوقعات وخدمة ما بعد البيع متميزة جداً.',
+    quote: 'التعامل مع مار العقارية كان من أرقى التجارب. استلمت شقتي في الرياض بتشطيبات وتفاصيل تفوق التوقعات وخدمة ما بعد البيع متميزة جدا.',
     author: 'نوف الشمري',
     project: 'الرياض، حي الياسمين - مالكة شقة فاخرة',
     gender: 'female',
@@ -29,7 +29,7 @@ const TESTIMONIALS = [
   },
   {
     id: 3,
-    quote: 'برنامج إتمام التمويلي سهل علي الكثير من العقبات في حساب القسط وحساب الدفعة الأولى، التوثيق كان سريع جداً.',
+    quote: 'برنامج إتمام التمويلي سهل علي الكثير من العقبات في حساب القسط وحساب الدفعة الأولى، التوثيق كان سريع جدا.',
     author: 'سالم العتيبي',
     project: 'الرياض، حي الملقا - مستثمر',
     gender: 'male',
@@ -37,7 +37,7 @@ const TESTIMONIALS = [
   },
   {
     id: 4,
-    quote: 'أقدر جداً الشفافية والاحترافية العالية. كمستثمرة، ساعدني فريق مار في اختيار أفضل الفرص العقارية ذات العائد الاستثماري المرتفع.',
+    quote: 'أقدر جدا الشفافية والاحترافية العالية. كمستثمرة، ساعدني فريق مار في اختيار أفضل الفرص العقارية ذات العائد الاستثماري المرتفع.',
     author: 'د. سارة الغامدي',
     project: 'جدة، حي الشاطئ - مستثمرة عقارية',
     gender: 'female',
@@ -45,7 +45,7 @@ const TESTIMONIALS = [
   },
   {
     id: 5,
-    quote: 'فيلا مخطط السعيد رائعة ومطابقة تماماً للمواصفات المعروضة في الموقع. التعامل راقي والضمانات شاملة.',
+    quote: 'فيلا مخطط السعيد رائعة ومطابقة تماما للمواصفات المعروضة في الموقع. التعامل راقي والضمانات شاملة.',
     author: 'خالد الحربي',
     project: 'جدة، مخطط السعيد - مالك فيلا',
     gender: 'male',
@@ -157,8 +157,8 @@ export default function TestimonialsSection() {
     >
       <div className="relative mar-container z-10">
         <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
-          <RevealEyebrow className="mb-3.5">
-            <span className="inline-flex items-center gap-2 py-1.5 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
+          <RevealEyebrow className="mb-4">
+            <span className="inline-flex items-center gap-2 py-2 px-4 text-xs sm:text-sm font-bold text-white bg-[#111315] border border-white/20 rounded-full font-cairo shadow-sm">
               <Quote className="w-3.5 h-3.5 text-[#DA9A4E] shrink-0" aria-hidden="true" />
               <span>آراء عملائنا</span>
             </span>
@@ -178,7 +178,7 @@ export default function TestimonialsSection() {
           className="relative max-w-4xl mx-auto px-2 sm:px-12"
         >
           <div
-            className="group relative mar-card-featured rounded-[2rem] p-6 sm:p-10 md:p-14 overflow-hidden text-center min-h-[340px] sm:min-h-[320px] flex flex-col justify-between"
+            className="group relative mar-card-featured rounded-[2rem] p-6 sm:p-8 md:p-12 overflow-hidden text-center min-h-[340px] sm:min-h-[320px] flex flex-col justify-between"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
@@ -207,7 +207,7 @@ export default function TestimonialsSection() {
                 exit="exit"
                 className="flex flex-col items-center justify-center flex-1"
               >
-                <div className="flex flex-col items-center gap-2.5 mb-4">
+                <div className="flex flex-col items-center gap-3 mb-4">
                   <div className="relative w-16 h-16 rounded-full bg-gradient-to-b from-[#1c1d22] to-[#0d0e11] border-2 border-[#C98A42]/70 ring-4 ring-[#FAF8F4] flex items-center justify-center shadow-md shadow-black/15 overflow-hidden">
                     <AvatarSvg
                       gender={TESTIMONIALS[currentTestimonialIndex].gender as 'male' | 'female'}
@@ -215,22 +215,22 @@ export default function TestimonialsSection() {
                     />
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-brand-black font-heading">
+                    <h3 className="text-[length:var(--pf-type-h3)] font-bold text-brand-black font-heading">
                       {TESTIMONIALS[currentTestimonialIndex].author}
                     </h3>
-                    <p className="text-xs sm:text-sm mar-text-meta mt-0.5 font-cairo">
+                    <p className="text-xs sm:text-sm mar-text-meta mt-1 font-cairo">
                       {TESTIMONIALS[currentTestimonialIndex].project}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex gap-1.5 text-[#945E24] mb-5" aria-label={`تقييم ${TESTIMONIALS[currentTestimonialIndex].rating} من 5`}>
+                <div className="flex gap-1 text-[#945E24] mb-4" aria-label={`تقييم ${TESTIMONIALS[currentTestimonialIndex].rating} من 5`}>
                   {[...Array(TESTIMONIALS[currentTestimonialIndex].rating)].map((_, i) => (
                     <Star key={i} className="w-4.5 h-4.5 fill-[#C98A42] text-[#C98A42]" aria-hidden="true" />
                   ))}
                 </div>
 
-                <p className="text-base md:text-lg text-[#2E333B] leading-[1.85] font-medium max-w-2xl px-2 font-cairo">
+                <p className="text-[length:var(--pf-type-lead)] text-[#2E333B] leading-[1.85] font-medium max-w-[29rem] px-2 font-cairo">
                   &ldquo;{TESTIMONIALS[currentTestimonialIndex].quote}&rdquo;
                 </p>
               </motion.div>
@@ -241,7 +241,7 @@ export default function TestimonialsSection() {
             <button
               type="button"
               onClick={handlePrev}
-              className="md:absolute md:top-1/2 md:-start-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
+              className="md:absolute md:top-1/2 md:-start-6 md:-translate-y-1/2 mx-2 md:mx-0 p-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
               aria-label="التقييم السابق"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
@@ -250,7 +250,7 @@ export default function TestimonialsSection() {
             <button
               type="button"
               onClick={handleNext}
-              className="md:absolute md:top-1/2 md:-end-6 md:-translate-y-1/2 mx-2 md:mx-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
+              className="md:absolute md:top-1/2 md:-end-6 md:-translate-y-1/2 mx-2 md:mx-0 p-0 w-12 h-12 rounded-full bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#DA9A4E] hover:bg-[#111315] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-[transform,background-color,color,border-color] duration-200 cursor-pointer z-10 min-w-[44px] min-h-[44px]"
               aria-label="التقييم التالي"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -258,7 +258,7 @@ export default function TestimonialsSection() {
           </div>
 
           <div className="flex items-center justify-center mt-8">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-gray-200/90 bg-white/95 px-3 py-1.5 shadow-[0_4px_25px_rgba(0,0,0,0.05)]">
+            <div className="inline-flex items-center gap-0 rounded-full border border-gray-200/90 bg-white/95 px-2 py-0 shadow-[0_4px_25px_rgba(0,0,0,0.05)]">
               {TESTIMONIALS.map((t, idx) => {
                 const isActive = idx === currentTestimonialIndex;
                 return (
@@ -266,7 +266,7 @@ export default function TestimonialsSection() {
                     key={t.id}
                     type="button"
                     onClick={() => goToIndex(idx)}
-                    className="group relative flex min-h-[28px] min-w-[28px] items-center justify-center cursor-pointer px-1 focus-visible:outline-2 focus-visible:outline-[#C98A42] rounded-full"
+                    className="group relative flex min-h-[45px] min-w-[45px] p-0 items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C98A42] rounded-full"
                     aria-label={`التقييم ${idx + 1}`}
                     aria-current={isActive ? 'true' : undefined}
                   >

@@ -218,7 +218,7 @@ export default function RTLContinuousCarousel({
           onClick={handlePrev}
           aria-label="العنصر السابق"
           title="السابق"
-          className="flex w-10 h-10 rounded-full bg-white text-[#111315] hover:bg-[#111315] hover:text-[#C98A42] border border-gray-200 hover:border-[#C98A42] shadow-sm hover:shadow-md items-center justify-center transition-[transform,background-color,color,border-color,box-shadow] duration-200 cursor-pointer hover:scale-105 active:scale-95 min-w-[40px] min-h-[40px]"
+          className="flex p-0 w-11 h-11 rounded-full bg-white text-[#111315] hover:bg-[#111315] hover:text-[#C98A42] border border-gray-200 hover:border-[#C98A42] shadow-sm hover:shadow-md items-center justify-center transition-[transform,background-color,color,border-color,box-shadow] duration-200 cursor-pointer hover:scale-105 active:scale-95 min-w-[44px] min-h-[44px]"
         >
           <ChevronRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
         </button>
@@ -228,7 +228,7 @@ export default function RTLContinuousCarousel({
           onClick={handleNext}
           aria-label="العنصر التالي"
           title="التالي"
-          className="flex w-10 h-10 rounded-full bg-white text-[#111315] hover:bg-[#111315] hover:text-[#C98A42] border border-gray-200 hover:border-[#C98A42] shadow-sm hover:shadow-md items-center justify-center transition-[transform,background-color,color,border-color,box-shadow] duration-200 cursor-pointer hover:scale-105 active:scale-95 min-w-[40px] min-h-[40px]"
+          className="flex p-0 w-11 h-11 rounded-full bg-white text-[#111315] hover:bg-[#111315] hover:text-[#C98A42] border border-gray-200 hover:border-[#C98A42] shadow-sm hover:shadow-md items-center justify-center transition-[transform,background-color,color,border-color,box-shadow] duration-200 cursor-pointer hover:scale-105 active:scale-95 min-w-[44px] min-h-[44px]"
         >
           <ChevronLeft className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
         </button>

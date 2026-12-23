@@ -276,17 +276,17 @@ export default function RTLCarousel({
               </span>
             )}
             {title && (
-              <h3 className="text-lg sm:text-xl font-extrabold text-brand-black font-cairo">
+              <h3 className="text-[length:var(--pf-type-h3)] font-bold text-brand-black font-cairo">
                 {title}
               </h3>
             )}
           </div>
 
           {/* Controls Bar: Counter, Play/Pause, Arrows */}
-          <div className="flex items-center gap-2.5 ms-auto">
+          <div className="flex items-center gap-3 ms-auto">
             {/* Live Numeric Counter */}
             {showCounter && count > 0 && (
-              <div className="px-3 py-1.5 rounded-xl bg-gray-100/90 border border-gray-200/80 text-xs font-mono font-bold text-gray-700 flex items-center gap-1">
+              <div className="px-3 py-1 rounded-xl bg-gray-100/90 border border-gray-200/80 text-xs font-mono font-bold text-gray-700 flex items-center gap-1">
                 <span className="text-[#C98A42]">
                   {String(currentIndex + 1).padStart(2, '0')}
                 </span>
@@ -300,7 +300,7 @@ export default function RTLCarousel({
               <button
                 type="button"
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="p-2 rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-600 hover:text-[#C98A42] shadow-xs transition-colors cursor-pointer"
+                className="p-0 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-600 hover:text-[#C98A42] shadow-xs transition-colors cursor-pointer"
                 title={isPlaying ? 'إيقاف التشغيل التلقائي' : 'تشغيل العرض التلقائي'}
                 aria-label={isPlaying ? 'إيقاف العرض التلقائي' : 'تشغيل العرض التلقائي'}
               >
@@ -310,7 +310,7 @@ export default function RTLCarousel({
 
             {/* Navigation Buttons */}
             {showArrows && count > 1 && (
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {/* Previous Button (Right Arrow in RTL) */}
                 <button
                   type="button"
@@ -318,7 +318,7 @@ export default function RTLCarousel({
                   disabled={!canScrollPrev}
                   aria-label="العنصر السابق"
                   title="السابق"
-                  className="p-2.5 rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#C98A42] hover:bg-[#111315] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-95 min-w-[40px] min-h-[40px] flex items-center justify-center"
+                  className="p-0 w-11 h-11 rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#C98A42] hover:bg-[#111315] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-95 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
                   <ChevronRight className="w-4 h-4 stroke-[2.5]" />
                 </button>
@@ -330,7 +330,7 @@ export default function RTLCarousel({
                   disabled={!canScrollNext}
                   aria-label="العنصر التالي"
                   title="التالي"
-                  className="p-2.5 rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#C98A42] hover:bg-[#111315] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-95 min-w-[40px] min-h-[40px] flex items-center justify-center"
+                  className="p-0 w-11 h-11 rounded-xl bg-white border border-gray-200 hover:border-[#C98A42] text-gray-700 hover:text-[#C98A42] hover:bg-[#111315] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-95 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
                   <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
                 </button>
@@ -400,7 +400,7 @@ export default function RTLCarousel({
       {/* Luxury Interactive Dots / Floating Pagination Dock */}
       {showDots && count > 1 && (
         <div className="flex items-center justify-center mt-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gray-200/90 bg-white/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
+          <div className="inline-flex items-center gap-0 rounded-full border border-gray-200/90 bg-white/90 px-2 py-0 shadow-sm backdrop-blur-md">
             {childrenArray.map((_, idx) => {
               const isActive = idx === currentIndex;
               return (
@@ -408,7 +408,7 @@ export default function RTLCarousel({
                   key={idx}
                   type="button"
                   onClick={() => scrollToIndex(idx)}
-                  className="group relative flex h-5 items-center justify-center cursor-pointer p-0.5 focus:outline-none"
+                  className="group relative flex min-h-[44px] min-w-[44px] items-center justify-center cursor-pointer p-0 focus-visible:outline-2 focus-visible:outline-[#C98A42] rounded-full"
                   aria-label={`انتقال إلى العنصر ${idx + 1}`}
                 >
                   <motion.span

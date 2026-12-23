@@ -471,19 +471,73 @@ export async function getHomePropertiesPage(offset = 0, limit = 12) {
   }
 }
 
+function scoreHomeProject(proj: any, hasRealImage: boolean): number {
+  let score = 0;
+  if (proj.featured) score += 1000;
+  if (hasRealImage) score += 250;
+  if ((proj.available_units || 0) > 0) score += 150;
+  if (typeof proj.description === 'string' && proj.description.trim().length > 10) score += 100;
+  if (typeof proj.brochure_url === 'string' && proj.brochure_url.trim().length > 0) score += 60;
+  if (typeof proj.completion_date === 'string' && proj.completion_date.trim().length > 0) score += 30;
+  score += Math.min(Number(proj.total_units) || 0, 20) * 5;
+  if ((proj.price_min || 0) > 0) score += 20;
+  return score;
+}
+
 export async function getHomeProjectsPreview(limit = 14) {
   if (!USE_DATABASE) return PROJECTS.slice(0, limit);
   try {
     const supabase = getSupabasePublicClient() as any;
-    const { data, error } = await supabase
-      .from('projects')
-      .select('*')
-      .eq('published', true)
-      .order('featured', { ascending: false })
-      .order('created_at', { ascending: false })
-      .limit(limit);
+    const candidateLimit = Math.max(limit * 4, 60);
+
+    const [{ data, error }, { data: thumbRows }] = await Promise.all([
+      supabase
+        .from('projects')
+        .select('*')
+        .eq('published', true)
+        .order('featured', { ascending: false })
+        .order('available_units', { ascending: false })
+        .order('total_units', { ascending: false })
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false })
+        .limit(candidateLimit),
+      supabase
+        .from('properties')
+        .select('project_id, thumbnail, images')
+        .eq('published', true)
+        .not('project_id', 'is', null)
+        .neq('thumbnail', '')
+        .limit(100),
+    ]);
+
     if (error) throw error;
-    return data || [];
+    const rows = data || [];
+
+    const fallbackThumbByProject = new Map<string, string>();
+    for (const row of thumbRows || []) {
+      if (!row?.project_id || fallbackThumbByProject.has(row.project_id)) continue;
+      const thumb =
+        (typeof row.thumbnail === 'string' && row.thumbnail.trim()) ||
+        (Array.isArray(row.images) && typeof row.images[0] === 'string' && row.images[0].trim()) ||
+        '';
+      if (thumb) fallbackThumbByProject.set(row.project_id, thumb);
+    }
+
+    const enriched = rows.map((proj: any) => {
+      const ownImage =
+        (typeof proj.hero_image === 'string' && proj.hero_image.trim()) ||
+        (Array.isArray(proj.gallery) && typeof proj.gallery[0] === 'string' && proj.gallery[0].trim()) ||
+        '';
+      const resolvedHero = ownImage || fallbackThumbByProject.get(proj.id) || '';
+      return {
+        ...proj,
+        hero_image: resolvedHero,
+        _homeScore: scoreHomeProject(proj, Boolean(resolvedHero)),
+      };
+    });
+
+    enriched.sort((a: any, b: any) => b._homeScore - a._homeScore);
+    return enriched.slice(0, limit).map(({ _homeScore, ...proj }: any) => proj);
   } catch (err: any) {
     console.error('Database error in getHomeProjectsPreview:', err?.message || err);
     return [];
