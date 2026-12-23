@@ -54,7 +54,8 @@ export default function SmoothScrollProvider({
       smoothWheel: true,
       // Let tour gestures stay inside the hero and do not animate the page
       // when the pointer is over the fixed header or another control.
-      prevent: () => Boolean(document.querySelector('#mar-story[data-mar-tour-active="true"]')),
+      prevent: () => document.documentElement.dataset.marTourLock === 'true' &&
+        Boolean(document.querySelector('#mar-story[data-mar-tour-active="true"]')),
       wheelMultiplier: 0.95,
       touchMultiplier: 1.15,
       infinite: false,

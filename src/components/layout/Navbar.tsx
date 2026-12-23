@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Building2, BriefcaseBusiness, Home, Info, Menu, Phone, X, ArrowDown } from 'lucide-react';
 import BrandMark from '@/components/brand/BrandMark';
 import { useInquiryStore } from '@/store/useInquiryStore';
+import { hasDismissedTour, rememberTourDismissed, unlockHeroTour } from '@/components/home/heroTourSession';
 
 const NAV_LINKS = [
   { href: '/', label: 'الرئيسية', icon: Home },
@@ -23,12 +24,13 @@ export default function Navbar() {
   const [isPastHero, setIsPastHero] = useState(false);
   const [isTourCompleted, setIsTourCompleted] = useState(false);
   const scrollRafRef = useRef<number | null>(null);
+  const previousPathRef = useRef(pathname);
   const openInquiry = useInquiryStore((state) => state.open);
 
   const handleSkipTour = () => {
-    (window as Window & { __MAR_HERO_SKIPPED__?: boolean }).__MAR_HERO_SKIPPED__ = true;
+    rememberTourDismissed();
     // Unlock immediately, even if the hero is still hydrating.
-    document.getElementById('mar-story')?.removeAttribute('data-mar-tour-active');
+    unlockHeroTour();
     window.dispatchEvent(new Event('mar:tour-skip'));
     setIsTourCompleted(true);
     window.dispatchEvent(new Event('mar:tour-complete'));
@@ -109,10 +111,12 @@ export default function Navbar() {
 
   useEffect(() => {
     setShowMobileMenu(false);
-    setIsTourCompleted(false);
-    if (pathname !== '/') {
-      (window as Window & { __MAR_HERO_SKIPPED__?: boolean }).__MAR_HERO_SKIPPED__ = false;
+    if (previousPathRef.current === '/' && pathname !== '/') {
+      rememberTourDismissed();
+      unlockHeroTour();
     }
+    previousPathRef.current = pathname;
+    setIsTourCompleted(hasDismissedTour());
   }, [pathname]);
 
   return (

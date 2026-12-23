@@ -6,6 +6,7 @@ import HeroDesktopWheelSection from './HeroDesktopWheelSection';
 import HeroMobileCinematicSection from './HeroMobileCinematicSection';
 import type { DesktopHeroHlsTransport } from './desktopHeroHls';
 import HeroPoster, { DESKTOP_MEDIA_QUERY } from './HeroPoster';
+import { hasDismissedTour, rememberTourDismissed, unlockHeroTour } from './heroTourSession';
 const DESKTOP_FINAL_FRAME = '/media/hero/frames/desktop/frame_0381.webp';
 // Smooth 1.5x cadence: zero dropped frames on 60Hz/120Hz displays & mobile decoders
 const DESKTOP_CONTINUOUS_PLAYBACK_RATE = 1.5;
@@ -73,6 +74,79 @@ export default function HeroCinematicSection({ searchBar }: HeroCinematicSection
     if (!video.paused) video.pause();
     video.playbackRate = DESKTOP_CONTINUOUS_PLAYBACK_RATE;
     setDesktopHintMode(desktopStartedRef.current ? 'resume' : 'start');
+  }, []);
+
+  // Wait for scroll restoration/deep-link navigation before locking anything.
+  // The lock belongs to the first tour at the top of the homepage only.
+  useEffect(() => {
+    let dismissed = false;
+    let frame = 0;
+    const complete = () => {
+      dismissed = true;
+      rememberTourDismissed();
+      unlockHeroTour();
+    };
+    const dismiss = () => {
+      if (dismissed) return;
+      complete();
+      window.dispatchEvent(new Event('mar:tour-skip'));
+    };
+    const evaluatePosition = () => {
+      if (document.hidden || dismissed) return;
+      const hero = document.getElementById('mar-story');
+      if (!hero) return;
+      let anchor: HTMLElement | null = null;
+      try {
+        if (location.hash) anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      } catch { /* invalid fragment */ }
+      const awayFromHero = window.scrollY > 60 || hero.getBoundingClientRect().bottom <= 80 ||
+        Boolean(anchor && anchor !== hero && !hero.contains(anchor));
+      if (hasDismissedTour() || awayFromHero) {
+        dismiss();
+        return;
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          hero.dataset.marTourActive === 'true') {
+        document.documentElement.dataset.marTourLock = 'true';
+      }
+    };
+    let restored = false;
+    const onScroll = () => {
+      if (restored && window.scrollY > 60) dismiss();
+    };
+    const afterRestore = () => {
+      if (!restored) { restored = true; evaluatePosition(); }
+    };
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(afterRestore);
+    });
+    const timer = window.setTimeout(evaluatePosition, 150);
+    const onPageHide = () => {
+      if (document.documentElement.dataset.marTourLock === 'true') {
+        rememberTourDismissed();
+        unlockHeroTour();
+      }
+    };
+    window.addEventListener('mar:tour-complete', complete);
+    window.addEventListener('mar:tour-skip', complete);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('hashchange', evaluatePosition);
+    window.addEventListener('pageshow', evaluatePosition);
+    window.addEventListener('pagehide', onPageHide);
+    document.addEventListener('visibilitychange', evaluatePosition);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      document.documentElement.removeAttribute('data-mar-tour-lock');
+      window.removeEventListener('mar:tour-complete', complete);
+      window.removeEventListener('mar:tour-skip', complete);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('hashchange', evaluatePosition);
+      window.removeEventListener('pageshow', evaluatePosition);
+      window.removeEventListener('pagehide', onPageHide);
+      document.removeEventListener('visibilitychange', evaluatePosition);
+    };
   }, []);
 
   useEffect(() => {

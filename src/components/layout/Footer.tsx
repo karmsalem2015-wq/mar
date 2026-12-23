@@ -101,6 +101,7 @@ export default function Footer({ settings }: FooterProps) {
 
   return (
     <footer
+      id="mar-site-footer"
       className="relative overflow-hidden bg-[#0D0F12] text-white border-t border-white/10"
       dir="rtl"
     >

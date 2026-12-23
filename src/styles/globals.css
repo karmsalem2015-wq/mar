@@ -1020,11 +1020,10 @@ article h4,
   margin-bottom: 0 !important;
 }
 
-/* The tour owns scrolling until it completes or is skipped, including the
-   server-rendered poster before the interactive video has loaded. */
+/* Lock only when the first visit is actually at the hero. Never lock SSR/restored sections. */
 @media (prefers-reduced-motion: no-preference) {
-  html:has(#mar-story[data-mar-tour-active="true"]),
-  html:has(#mar-story[data-mar-tour-active="true"]) body {
+  html[data-mar-tour-lock="true"]:has(#mar-story[data-mar-tour-active="true"]),
+  html[data-mar-tour-lock="true"]:has(#mar-story[data-mar-tour-active="true"]) body {
     overflow: hidden;
     overscroll-behavior: none;
   }

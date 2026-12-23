@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import InquiryModal from '@/components/layout/InquiryModal';
 import FloatingContact from '@/components/layout/FloatingContact';
 import CompareFloatingDock from '@/components/compare/CompareFloatingDock';
+import FooterAwareFloatingControls from '@/components/layout/FooterAwareFloatingControls';
 import { ScrollProgressBar } from '@/components/motion/LuxuryMotion';
 import { getSiteSettings } from '@/app/actions/settings';
 import { buildOrganizationJsonLd, serializeJsonLd } from '@/lib/seo';
@@ -28,8 +29,10 @@ export default async function WebsiteLayout({
       {children}
       <Footer settings={settings} />
       <InquiryModal />
-      <CompareFloatingDock />
-      <FloatingContact settings={settings} />
+      <FooterAwareFloatingControls>
+        <CompareFloatingDock />
+        <FloatingContact settings={settings} />
+      </FooterAwareFloatingControls>
     </>
   );
 }

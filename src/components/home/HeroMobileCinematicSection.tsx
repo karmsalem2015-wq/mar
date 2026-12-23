@@ -17,6 +17,25 @@ import {
 
 const SWIPE_THRESHOLD_PX = 22;
 const MOBILE_PLAYBACK_RATE = 1.5;
+const INITIAL_BUFFER_SECONDS = 8;
+const RESUME_BUFFER_SECONDS = 6;
+
+function bufferedAhead(video: HTMLVideoElement) {
+  for (let i = 0; i < video.buffered.length; i++) {
+    if (video.buffered.start(i) <= video.currentTime + 0.1 &&
+        video.buffered.end(i) >= video.currentTime) {
+      return Math.max(0, video.buffered.end(i) - video.currentTime);
+    }
+  }
+  return 0;
+}
+
+function bufferTarget(video: HTMLVideoElement, seconds: number) {
+  const remaining = Number.isFinite(video.duration) && video.duration > 0
+    ? video.duration - video.currentTime
+    : seconds;
+  return Math.max(0, Math.min(seconds, remaining - 0.1));
+}
 
 type HintMode = 'start' | 'resume' | null;
 
@@ -144,6 +163,8 @@ export default function HeroMobileCinematicSection({
   const playPendingRef = useRef(false);
   const playAttemptRef = useRef(0);
   const hasStartedRef = useRef(false);
+  const playbackIntentRef = useRef(false);
+  const hasPlayedRef = useRef(false);
   const waitingEventsRef = useRef(0);
   const stalledEventsRef = useRef(0);
   const playStartsRef = useRef(0);
@@ -226,9 +247,12 @@ export default function HeroMobileCinematicSection({
 
   const pauseForTouch = useCallback(() => {
     const video = videoRef.current;
+    playbackIntentRef.current = false;
     playPendingRef.current = false;
     playAttemptRef.current += 1;
     if (!video || tourCompletedRef.current) return;
+    video.dataset.heroIntent = 'false';
+    setIsBuffering(false);
 
     if (!video.paused) {
       video.pause();
@@ -243,49 +267,74 @@ export default function HeroMobileCinematicSection({
     }
   }, [stopUiLoop, syncPresentation]);
 
+  // Buffer several segments before the first play, and only restart after
+  // enough more media is available following network starvation. Preserve
+  // explicit user pause/skip and the approved 1.5x cinematic cadence.
+  const queuePlayback = useCallback((seconds: number, rebuffer = false) => {
+    const video = videoRef.current;
+    const transport = transportRef.current;
+    if (!video || !transport || tourCompletedRef.current ||
+        !playbackIntentRef.current || playPendingRef.current) return;
+    const attempt = ++playAttemptRef.current;
+    playPendingRef.current = true;
+    setIsBuffering(true);
+    setHintMode(null);
+    if (rebuffer && !video.paused) video.pause();
+    const valid = () => attempt === playAttemptRef.current && playbackIntentRef.current &&
+      !tourCompletedRef.current && video.isConnected;
+    const waitForBuffer = async () => {
+      while (valid()) {
+        if (video.readyState >= 2 && bufferedAhead(video) + 0.08 >= bufferTarget(video, seconds)) return true;
+        if (video.ended) return false;
+        await new Promise<void>(resolve => window.setTimeout(resolve, 150));
+      }
+      return false;
+    };
+    void (async () => {
+      if (!await transport.prepare() || !valid()) return;
+      if (!await waitForBuffer() || !valid()) return;
+      video.playbackRate = MOBILE_PLAYBACK_RATE;
+      try {
+        await video.play();
+      } catch (error) {
+        // Source transitions can interrupt play. Retry one transient abort
+        // only while the visitor still intends playback.
+        if (!valid() || !(error instanceof DOMException) || error.name !== 'AbortError') throw error;
+        if (!await waitForBuffer() || !valid()) return;
+        await video.play();
+      }
+      if (valid()) startUiLoop();
+    })().catch(() => {
+      if (!valid()) return;
+      playbackIntentRef.current = false;
+      video.dataset.heroIntent = 'false';
+      setIsBuffering(false);
+      setHintMode('resume');
+    }).finally(() => {
+      if (attempt === playAttemptRef.current) playPendingRef.current = false;
+    });
+  }, [startUiLoop]);
+
   const startPlayback = useCallback(() => {
     const video = videoRef.current;
-    if (
-      !video ||
-      !transportRef.current ||
-      videoFailed ||
-      tourCompletedRef.current ||
-      playPendingRef.current
-    ) return;
-
+    if (!video || !transportRef.current || videoFailed || tourCompletedRef.current ||
+        playPendingRef.current) return;
     hasStartedRef.current = true;
+    playbackIntentRef.current = true;
     setHintMode(null);
     video.dataset.heroIntent = 'true';
     video.preload = 'auto';
     video.playbackRate = MOBILE_PLAYBACK_RATE;
-    startUiLoop();
-
     if (!video.paused) return;
-
-    const attempt = ++playAttemptRef.current;
-    playPendingRef.current = true;
     playStartsRef.current += 1;
-    setIsBuffering(video.readyState < 3);
-    const transport = transportRef.current;
-    void transport.prepare().then((ready) => {
-      if (!ready || attempt !== playAttemptRef.current || tourCompletedRef.current || !video.isConnected) return;
-      video.playbackRate = MOBILE_PLAYBACK_RATE;
-      return video.play();
-    }).then(() => {
-      if (attempt !== playAttemptRef.current || tourCompletedRef.current) return;
-      playPendingRef.current = false;
-      startUiLoop();
-    }).catch(() => {
-      if (attempt !== playAttemptRef.current || tourCompletedRef.current) return;
-      playPendingRef.current = false;
-      setIsBuffering(false);
-      setHintMode('resume');
-    });
-  }, [startUiLoop, videoFailed]);
+    queuePlayback(hasPlayedRef.current ? RESUME_BUFFER_SECONDS : INITIAL_BUFFER_SECONDS);
+  }, [queuePlayback, videoFailed]);
 
   const completeTour = useCallback(() => {
     if (tourCompletedRef.current) return;
     tourCompletedRef.current = true;
+    playbackIntentRef.current = false;
+    playAttemptRef.current += 1;
     playPendingRef.current = false;
     setHintMode(null);
     stopUiLoop();
@@ -382,7 +431,7 @@ export default function HeroMobileCinematicSection({
       touchStartYRef.current = touch?.clientY ?? null;
 
       const video = videoRef.current;
-      if (video && !video.paused) {
+      if (video && (!video.paused || playPendingRef.current)) {
         pauseForTouch();
       }
     };
@@ -472,6 +521,9 @@ export default function HeroMobileCinematicSection({
 
   useEffect(() => {
     return () => {
+      playbackIntentRef.current = false;
+      playAttemptRef.current += 1;
+      playPendingRef.current = false;
       stopUiLoop();
       const video = videoRef.current;
       if (video && !video.paused) video.pause();
@@ -483,7 +535,12 @@ export default function HeroMobileCinematicSection({
       setLoadingPercent(null);
       return;
     }
-    const sample = () => setLoadingPercent(transportRef.current?.readProgress() ?? null);
+    const sample = () => {
+      const video = videoRef.current;
+      if (!video) return;
+      const target = bufferTarget(video, INITIAL_BUFFER_SECONDS);
+      setLoadingPercent(target > 0 ? Math.max(0, Math.min(100, Math.floor(bufferedAhead(video) / target * 100))) : null);
+    };
     sample();
     const timer = window.setInterval(sample, 125);
     return () => window.clearInterval(timer);
@@ -550,8 +607,7 @@ export default function HeroMobileCinematicSection({
               startUiLoop();
             }}
             onPause={() => {
-              setIsBuffering(false);
-              playPendingRef.current = false;
+              if (!playPendingRef.current) setIsBuffering(false);
               stopUiLoop();
               syncPresentation();
             }}
@@ -565,15 +621,22 @@ export default function HeroMobileCinematicSection({
             }}
             onWaiting={(event) => {
               waitingEventsRef.current += 1;
-              if (event.currentTarget.dataset.heroIntent === 'true') setIsBuffering(true);
+              if (!playbackIntentRef.current) return;
+              setIsBuffering(true);
+              if (hasPlayedRef.current && !playPendingRef.current) queuePlayback(RESUME_BUFFER_SECONDS, true);
             }}
             onPlaying={() => {
               if (tourCompletedRef.current) return;
+              hasPlayedRef.current = true;
               setIsVideoReady(true);
               setIsBuffering(false);
             }}
-            onStalled={() => {
+            onStalled={(event) => {
               stalledEventsRef.current += 1;
+              if (playbackIntentRef.current && hasPlayedRef.current &&
+                  event.currentTarget.readyState < 3 && !playPendingRef.current) {
+                queuePlayback(RESUME_BUFFER_SECONDS, true);
+              }
             }}
             onEnded={() => completeTour()}
             onError={() => {
@@ -611,7 +674,7 @@ export default function HeroMobileCinematicSection({
             <div
               className="mt-2 h-1 overflow-hidden rounded-full bg-white/15"
               role="progressbar"
-              aria-label="جاهزية المقطع الحالي"
+              aria-label="جاهزية بدء الجولة"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={loadingPercent ?? undefined}
@@ -621,6 +684,12 @@ export default function HeroMobileCinematicSection({
                 style={{ width: `${loadingPercent ?? 0}%` }}
               />
             </div>
+          </div>
+        )}
+
+        {isBuffering && isVideoReady && !videoFailed && !isStoryCompleted && (
+          <div role="status" className="pointer-events-none absolute right-4 top-20 z-30 rounded-full border border-[#E6B657]/35 bg-[#111315]/90 px-3.5 py-1.5 text-xs text-white backdrop-blur-md font-cairo">
+            جارٍ استكمال تحميل الجولة…
           </div>
         )}
 
