@@ -105,3 +105,14 @@ for (const v of [
   addVariant(dir, v.width + '/index.m3u8', v.width, v.height);
 }
 fs.writeFileSync(path.join(optimized, 'master.m3u8'), master.join('\n') + '\n');
+
+// The current mobile tour prioritizes picture quality: keep the existing
+// five-tier master available to older cached clients, but offer 480p+ only.
+const hqMaster = master.slice(0, 3);
+for (let i = 3; i < master.length; i += 2) {
+  if (/(?:^|,)RESOLUTION=(?:480x854|720x1280|1080x1920),/.test(master[i])) {
+    hqMaster.push(master[i], master[i + 1]);
+  }
+}
+if (hqMaster.length !== 9) throw new Error('Expected three high-quality HLS levels');
+fs.writeFileSync(path.join(optimized, 'master-hq.m3u8'), hqMaster.join('\n') + '\n');

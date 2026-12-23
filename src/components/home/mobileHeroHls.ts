@@ -1,6 +1,6 @@
 import type Hls from 'hls.js';
 
-export const MOBILE_HLS_PLAYLIST = '/media/hero/mobile-hls-abr-v2/master.m3u8';
+export const MOBILE_HLS_PLAYLIST = '/media/hero/mobile-hls-abr-v2/master-hq.m3u8';
 
 export function createMobileHeroHls(
   video: HTMLVideoElement,
@@ -82,7 +82,8 @@ export function createMobileHeroHls(
       mode = 'hls';
       video.dataset.heroTransport = 'hls';
       const player = new HlsPlayer({
-        startLevel: -1,
+        startLevel: 0,
+        testBandwidth: false,
         abrEwmaDefaultEstimate: 160_000,
         abrEwmaDefaultEstimateMax: 10_000_000,
         abrBandWidthFactor: 0.75,
